@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AethelGeo Analogue Explorer</title>
+<title>AethelGeo Analogue Explorer | NASA Space Apps 2026</title> 
+<meta
+name="description" content="Comparing candidate Earth sites in Azerbaijan
+with Moon and Mars targets by terrain and other characteristics, with
+every input labelled by reliability.">
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <style>
 :root{--bg:#0a1428;--panel:#101e38;--panel2:#15264a;--ink:#e4edf7;--mute:#8da2bd;--line:#223458;--cy:#22d3ee;--tq:#2dd4bf;--or:#f59e0b;--ok:#4ade80;--bad:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -65,7 +69,9 @@ footer{max-width:1080px;margin:40px auto 0;padding:20px 16px 40px;color:var(--mu
 <section id="home">
 <h1>AETHELGEO Analogue Explorer</h1>
 <p style="font-size:20px;color:var(--cy);margin:0 0 12px">Exploring Terrestrial Analogues for Lunar and Martian Habitats</p>
-<p class="lead">We ask whether geological and topographical settings in Azerbaijan can serve as Earth analogues for selected regions of the Moon and Mars, and we show exactly how every similarity score is built, with the quality of each input labelled.</p>
+<p class="lead">We ask which places in Azerbaijan resemble candidate Moon and Mars sites, how
+closely, and where the analogy breaks down. Every similarity score shows how it was
+built and how reliable each input is</p>
 <div class="row"><a class="btn pri" href="#earth">Explore Locations</a><a class="btn" href="#compare">Start Comparing</a></div>
 <svg viewBox="0 0 640 150" width="100%" style="max-width:640px;margin:18px 0" role="img" aria-label="Schematic of Earth, Moon and Mars, not to scale">
 <line x1="60" y1="70" x2="580" y2="70" stroke="var(--line)" stroke-dasharray="4 5"/>
@@ -78,12 +84,14 @@ footer{max-width:1080px;margin:40px auto 0;padding:20px 16px 40px;color:var(--mu
 <section id="earth">
 <h2>Earth Explorer</h2>
 <p class="lead">Candidate analogue sites in Azerbaijan. Select a marker to see its data and how reliable each part is.</p>
-<div class="g2"><div class="card"><svg id="emap" viewBox="0 0 400 270" width="100%" role="group" aria-label="Plot of site coordinates"></svg><p class="mute" style="margin:6px 0 0">Schematic plot of site coordinates (no basemap or borders). A web map needs tile servers, which are not available in this hosted page.</p></div><div class="card" id="einfo"></div></div>
+<div class="g2"><div class="card"><svg id="emap" viewBox="0 0 400 270" width="100%" role="group" aria-label="Plot of site coordinates"></svg><p class="mute" style="margin:6px 0 0">Schematic plot of candidate site locations (no basemap). An interactive terrain map
+is planned.</p></div><div class="card" id="einfo"></div></div>
 </section>
 
 <section id="planets">
 <h2>Moon &amp; Mars Explorer</h2>
-<p class="lead">Planetary comparison sites. Metrics are currently demo values until extracted from LOLA and MOLA data.</p>
+<p class="lead">Planetary comparison sites. Metrics are currently demo values until extracted from LOLA and MOLA data. The Moon site (Shackleton rim) and the Mars site (Jezero Crater) are candidate
+comparison targets. Their boundaries are not final</p>
 <div class="tabs" id="ptabs"></div>
 <div class="g2"><div class="card" id="pinfo"></div><div><div class="ph" id="pph"></div><div class="card" style="margin-top:14px"><h3>Why it interests habitat research</h3><p id="pwhy" style="margin:0"></p></div></div></div>
 </section>
@@ -97,9 +105,26 @@ footer{max-width:1080px;margin:40px auto 0;padding:20px 16px 40px;color:var(--mu
 <h3 style="margin-top:16px">Weights</h3><div id="sliders"></div>
 <div class="row"><button class="pri" id="cmp" type="button">Compare</button><button id="rw" type="button">Reset weights</button></div></div>
 <div class="card" aria-live="polite" id="res"></div></div>
-<div class="g2" style="margin-top:14px"><div class="card"><h3>Terrain metrics, side by side</h3><div id="mbars"></div></div><div class="card"><h3>Similarity radar</h3><svg id="radar" viewBox="0 0 240 210" width="100%" style="max-width:300px" role="img" aria-label="Radar chart of category scores"></svg></div></div>
-<div class="card" style="margin-top:14px"><h3>Category comparison</h3><div class="tw"><table id="tbl"></table></div></div>
-<div class="card" style="margin-top:14px"><h3>Why are these locations similar?</h3><div id="why"></div></div>
+<div class="card" style="margin-top:14px">
+  <h3>Similarity radar</h3>
+  <p class="mute">
+    The radar shows only categories that have data. Missing categories are left out, never scored as zero.
+  </p>
+  <svg id="radar" viewBox="0 0 240 210" width="100%" style="max-width:300px" role="img" aria-label="Radar chart of category scores"></svg>
+</div>
+<div class="card" style="margin-top:14px">
+  <h3>Where the analogy holds, and where it breaks down</h3>
+
+  <p class="mute">
+    No Earth site can reproduce every condition of the Moon or Mars.
+    Earth cannot reproduce reduced gravity, the lunar vacuum, the thin
+    Martian atmosphere or the radiation environments. A high similarity
+    score therefore means similar values for the selected measurements,
+    not that the place is a proven analogue.
+  </p>
+
+  <div id="why"></div>
+</div>
 <div class="card" style="margin-top:14px"><h3>Data (JSON)</h3><p class="mute" style="margin-top:0">Import: paste data and press Apply. Export: press Copy current data, then paste it into a file. Use null for a value that is not available. Confidence: measured, literature, unverified or demo.</p><textarea id="json" spellcheck="false" aria-label="JSON data"></textarea><div class="row"><button class="pri" id="apply" type="button">Apply data</button><button id="exp" type="button">Copy current data</button><button id="expc" type="button">Show comparison result</button></div><div id="msg" class="mute"></div></div>
 </section>
 
@@ -125,7 +150,7 @@ footer{max-width:1080px;margin:40px auto 0;padding:20px 16px 40px;color:var(--mu
 <tr><td><a href="https://dataspace.copernicus.eu" target="_blank" rel="noopener">Copernicus Data Space</a></td><td>Sentinel imagery of Azerbaijan</td><td class="part">not integrated</td></tr></table></div></div>
 </section>
 
-<section id="about"><h2>About the Project</h2><p class="lead">AETHELGEO is a student team project for the NASA Space Apps Challenge 2026, challenge “Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars”. All current numbers are demo values and are not scientific results. AI tools assisted with code and drafting.</p></section>
+<section id="about"><h2>About the Project</h2><p class="lead">AETHELGEO is a student team project for the NASA Space Apps Challenge 2026, challenge “Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars”. All current numbers are demo values and are not scientific results. What we built during the hackathon: We developed the research and comparison content of our pre-existing interface prototype by bringing together geological studies, regional geological maps and Earth observation references for Dashkasan, Goygol, the Ganja surroundings and Gobustan. Our research drew on materials from the Institute of Geology and Geophysics of ANAS, published studies on the Dashkasan skarn-iron deposits, official Azerbaijani geological and environmental sources, and satellite imagery from Copernicus Sentinel-2 and Google Earth. For planetary context, we consulted NASA and USGS resources, including lunar and Martian terrain references and Mars orbital imagery. We also integrated our Blender-created 3D habitat model into the website and clarified the comparison methodology, data reliability labels and scientific limitations. Pre-existing: the initial website interface prototype. AI tools assisted with code and drafting.</p></section>
 <footer>Conceptual research prototype. Not affiliated with or endorsed by NASA.</footer>
 
 <script>
