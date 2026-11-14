@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AZERSPACE Analogue Explorer</title>
+<title>AethelGeo Analogue Explorer</title>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <style>
 :root{--bg:#0a1428;--panel:#101e38;--panel2:#15264a;--ink:#e4edf7;--mute:#8da2bd;--line:#223458;--cy:#22d3ee;--tq:#2dd4bf;--or:#f59e0b;--ok:#4ade80;--bad:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -222,7 +222,7 @@ function out(txt,m){$("json").value=txt;$("json").select();try{navigator.clipboa
 $("exp").onclick=function(){out(JSON.stringify(DATA,null,2),"Current data shown.")};
 $("expc").onclick=function(){render();out(JSON.stringify(LAST,null,2),"Comparison result shown (this is output, not an input file).")};
 load();
-
+  
 </script>
 </body>
 </html>
