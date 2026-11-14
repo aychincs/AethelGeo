@@ -5,33 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AZERSPACE Analogue Explorer</title>
 <style>
-:root{--bg:#0a1428;--panel:#101e38;--panel2:#15264a;--ink:#e4edf7;--mute:#8da2bd;--line:#223458;--cy:#22d3ee;--tq:#2dd4bf;--or:#f59e0b;--ok:#4ade80;--bad:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#0a1428;--panel:#101e38;--panel2:#15264a;--ink:#e4edf7;--mute:#8da2bd;--line:#223458;--cy:#22d3ee;--tq:#2dd4bf;--or:#f59e0b;--ok:#4ade80;--bad:#f87171;color-scheme:dark;box-sizing:border-box}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,20,40,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:4px;align-items:center;padding:8px 14px;overflow-x:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(10,20,40,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:4px;align-items:center;padding:8px 14px;overflow-x:auto}
 nav b{font:600 15px "Iowan Old Style",Georgia,serif;color:var(--cy);margin-right:12px;white-space:nowrap}
-nav a{color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:6px;font-size:14px;white-space:nowrap;transition:color .15s,background .15s}
+nav a{color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:6px;font-size:14px;white-space:nowrap}
 nav a:hover{color:var(--ink);background:var(--panel2)}
 section{max-width:1080px;margin:0 auto;padding:44px 16px 8px}
 h1{font:600 clamp(32px,6vw,54px)/1.08 "Iowan Old Style",Georgia,serif;margin:0 0 10px}
 h2{font:600 26px/1.2 "Iowan Old Style",Georgia,serif;margin:0 0 6px}
 h3{font:600 16px/1.3 system-ui,sans-serif;margin:0 0 8px}
-p{margin:0 0 14px} .lead{font-size:18px;color:var(--mute);max-width:760px}
+p{margin:0 0 14px}.lead{font-size:18px;color:var(--mute);max-width:760px}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}
 .btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);padding:10px 16px;border-radius:8px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
-.btn:hover{border-color:var(--cy)} .btn.pri{background:var(--cy);color:#07101f;border-color:var(--cy)}
+.btn:hover{border-color:var(--cy)}.btn.pri{background:var(--cy);color:#07101f;border-color:var(--cy)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:768px){.g2{grid-template-columns:1fr}}
 .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:4px;font-weight:600}
-.c-measured{background:#059669;color:#ecfdf5}.c-literature{background:#2563eb;color:#eff6ff}.c-unverified{background:#d97706;color:#fffbeb}.c-demo{background:#475569;color:#f8fafc}.c-none{background:#1e293b;color:#94a3b8}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
+.c-measured{background:#059669;color:#ecfdf5}.c-unverified{background:#d97706;color:#fffbeb}.c-demo{background:#475569;color:#f8fafc}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--mute)}
 .tw{overflow-x:auto}
-input[type=range]{width:100%;accent-color:var(--cy)}
 textarea{width:100%;height:160px;background:#07101f;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:monospace;font-size:13px}
 .big{font-size:36px;font-weight:700;color:var(--cy);line-height:1}
 .track{background:#07101f;height:10px;border-radius:5px;overflow:hidden;margin:4px 0 12px;border:1px solid var(--line)}
-.fill{background:var(--cy);height:100%;transition:width .3s}
-.bt{display:flex;justify-content:between;align-items:center;font-size:14px}
+.fill{background:var(--cy);height:100%}
+.bt{display:flex;justify-content:space-between;align-items:center;font-size:14px}
 .warn{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);padding:10px 14px;border-radius:8px;font-size:14px;color:#fde68a;margin:12px 0}
 footer{border-top:1px solid var(--line);padding:30px 16px;text-align:center;color:var(--mute);font-size:14px;margin-top:60px}
 </style>
@@ -44,8 +43,6 @@ footer{border-top:1px solid var(--line);padding:30px 16px;text-align:center;colo
   <a href="#planets">Moon &amp; Mars</a>
   <a href="#compare">Site Comparison</a>
   <a href="#method">Methodology</a>
-  <a href="#habitat">Habitat Concept</a>
-  <a href="#sources">Data Sources</a>
 </nav>
 
 <section id="home">
@@ -59,7 +56,6 @@ footer{border-top:1px solid var(--line);padding:30px 16px;text-align:center;colo
 
 <section id="earth">
   <h2>Earth Explorer (Azerbaijan)</h2>
-  <p class="lead">Candidate analogue sites in Azerbaijan. Select a marker or dropdown option to inspect terrain metrics and provenance data.</p>
   <div class="g2">
     <div class="card">
       <h3>Select Site</h3>
@@ -75,7 +71,6 @@ footer{border-top:1px solid var(--line);padding:30px 16px;text-align:center;colo
 
 <section id="planets">
   <h2>Planetary Target Sites</h2>
-  <p class="lead">Lunar and Martian benchmark locations for geological and morphological comparison.</p>
   <div class="card">
     <div id="ptabs" class="row" style="margin-top:0"></div>
     <div class="g2">
@@ -83,7 +78,6 @@ footer{border-top:1px solid var(--line);padding:30px 16px;text-align:center;colo
       <div>
         <h3>Scientific Context &amp; Rationale</h3>
         <p id="pwhy" class="mute"></p>
-        <div id="pph" class="warn" style="margin-top:12px"></div>
       </div>
     </div>
   </div>
@@ -91,7 +85,6 @@ footer{border-top:1px solid var(--line);padding:30px 16px;text-align:center;colo
 
 <section id="compare">
   <h2>Site Comparison Engine</h2>
-  <p class="lead">Quantifying topographic and contextual similarity. S = 0.35T + 0.30G + 0.20E + 0.15H by default.</p>
   <div class="card">
     <div class="g2">
       <div>
@@ -100,7 +93,7 @@ footer{border-top:1px solid var(--line);padding:30px 16px;text-align:center;colo
           <div style="flex:1"><label class="mute">Earth Site</label><br><select id="eSelC" style="width:100%;padding:8px;background:#07101f;color:var(--ink);border:1px solid var(--line);border-radius:6px"></select></div>
           <div style="flex:1"><label class="mute">Planet Site</label><br><select id="pSelC" style="width:100%;padding:8px;background:#07101f;color:var(--ink);border:1px solid var(--line);border-radius:6px"></select></div>
         </div>
-        <div class="row"><button class="pri" id="cmp" type="button">Compare Sites</button><button id="rw" type="button">Reset Weights</button></div>
+        <div class="row"><button class="pri" id="cmp" type="button">Compare Sites</button></div>
         <div id="res" style="margin-top:16px"></div>
       </div>
       <div>
@@ -116,201 +109,171 @@ footer{border-top:1px solid var(--line);padding:30px 16px;text-align:center;colo
   </div>
 
   <div class="card" style="margin-top:14px">
-    <h3>Comparison Analysis &amp; Interpretation</h3>
-    <div id="why"></div>
-  </div>
-
-  <div class="card" style="margin-top:14px">
     <h3>Data Management (JSON)</h3>
-    <p class="mute" style="margin-top:0">Paste updated JSON exported from the Python DEM pipeline or click Export to review current state.</p>
     <textarea id="json"></textarea>
-    <div class="row" style="margin-bottom:0">
-      <button class="pri" id="apply" type="button">Apply &amp; Refresh Comparison</button>
-      <button class="btn" id="exp" type="button">Copy Current Data</button>
-      <button class="btn" id="expc" type="button">Export Result State</button>
-      <span id="msg" class="mute"></span>
-    </div>
   </div>
 </section>
 
-<section id="method">
-  <h2>Methodology &amp; Data</h2>
-  <div class="card">
-    <h3>Approach &amp; Processing Pipeline</h3>
-    <p>Analogue sites are Earth locations sharing topographic characteristics with planetary exploration targets. The Python DEM analysis pipeline ingests GeoTIFF rasters, resamples them onto a standardised equal-area baseline grid (500m cells, 2500m window), and computes Horn slope, local relief, and terrain roughness.</p>
-  </div>
-  <div class="card">
-    <h3>Confidence Labels</h3>
-    <ul>
-      <li><span class="badge c-measured">measured</span> derived from verified DEM sources with named verification metadata.</li>
-      <li><span class="badge c-literature">literature</span> sourced from published geological studies.</li>
-      <li><span class="badge c-unverified">unverified</span> processed DEM data pending formal human review.</li>
-      <li><span class="badge c-demo">demo</span> synthetic or initial placeholder values.</li>
-    </ul>
-  </div>
-</section>
-
-<section id="habitat">
-  <h2>3D Habitat Concept</h2>
-  <p class="lead">Exploratory habitat layout visualisation.</p>
-  <div class="g2">
-    <div class="card" style="padding:0;overflow:hidden;background:#000"><canvas id="cv" style="width:100%;height:320px;display:block"></canvas></div>
-    <div class="card"><div id="hinfo"><h3>Select a Habitat Module</h3><p class="mute">Click any component in the 3D viewer to inspect its conceptual function.</p></div></div>
-  </div>
-</section>
-
-<section id="sources">
-  <h2>Data Sources &amp; Provenance</h2>
-  <div class="card">
-    <div class="tw">
-      <table>
-        <tr><th>Source Repository</th><th>Dataset / Mission</th><th>Resolution / Coverage</th></tr>
-        <tr><td><a href="https://pds.nasa.gov" target="_blank" rel="noopener">NASA Planetary Data System</a></td><td>LOLA (Moon) / MOLA (Mars)</td><td>Gridded topography</td></tr>
-        <tr><td><a href="https://dataspace.copernicus.eu" target="_blank" rel="noopener">Copernicus Data Space</a></td><td>Sentinel / DEM Datasets</td><td>30m - 90m</td></tr>
-      </table>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <p>AZERSPACE Analogue Explorer &bull; Built with Python &amp; Web Standards</p>
-</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-var N=null;
-var DATA={demo:true,weights:{T:35,G:30,E:20,H:15},
-earth:{
-qobustan:{name:"Qobustan mud volcanoes",lat:40.07,lon:49.4,metrics:{slope_mean_deg:6,relief_m:300,roughness_m:12},scores:{G:55,E:45,H:30},conf:{T:"demo",G:"demo",E:"demo",H:"demo"},note:"Mud volcano terrain."},
-dashkasan:{name:"Dashkasan",lat:40.52,lon:46.08,metrics:{slope_mean_deg:18,relief_m:1400,roughness_m:45},scores:{G:70,E:55,H:40},conf:{T:"demo",G:"demo",E:"demo",H:"demo"},note:"Iron ore and mountain relief."},
-goygol:{name:"Goygol",lat:40.58,lon:46.32,metrics:{slope_mean_deg:22,relief_m:1800,roughness_m:60},scores:{G:50,E:60,H:35},conf:{T:"demo",G:"demo",E:"demo",H:"demo"},note:"Mountain relief around lake."},
-ganja_caves:{name:"Ganja caves",lat:40.68,lon:46.36,metrics:{slope_mean_deg:14,relief_m:200,roughness_m:30},scores:{G:40,E:50,H:65},conf:{T:"demo",G:"unverified",E:"demo",H:"unverified"},note:"Regional terrain metrics."}},
-planet:{
-jezero:{name:"Jezero Crater (Mars)",lat:18.4,lon:77.7,metrics:{slope_mean_deg:9,relief_m:500,roughness_m:20},scores:{G:65,E:40,H:45},conf:{T:"demo",G:"demo",E:"demo",H:"demo"},note:"Ancient lake basin.",why:"Perseverance landing site."},
-shackleton:{name:"Shackleton rim (Moon)",lat:-89.9,lon:129.2,metrics:{slope_mean_deg:15,relief_m:4000,roughness_m:35},scores:{G:50,E:20,H:60},conf:{T:"demo",G:"demo",E:"demo",H:"demo"},note:"Lunar south pole rim.",why:"High illumination and shadowed regions."}}};
-var DEF={T:35,G:30,E:20,H:15},NM={T:"Terrain",G:"Geology",E:"Environment",H:"Habitat potential"},K=["T","G","E","H"],MK=[["Mean slope (deg)","slope_mean_deg"],["Relief (m)","relief_m"],["Roughness (m)","roughness_m"]];
-var RANK={measured:0,literature:1,unverified:2,demo:3},W=Object.assign({},DEF),LAST=null,PT="jezero";
-function $(i){return document.getElementById(i)}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function nn(x){return typeof x==="number"&&isFinite(x)}
-function badge(c){return '<span class="badge c-'+(c||"none")+'">'+(c||"no label")+'</span>'}
-function val(x){return nn(x)?x:"no data"}
-function simM(a,b){var m=Math.max(a,b);return m===0?100:100*(1-Math.abs(a-b)/m)}
-function worst(a,b,k){var x=a.conf[k],y=b.conf[k];if(!(x in RANK))return y;if(!(y in RANK))return x;return RANK[x]>=RANK[y]?x:y}
-function calc(a,b){
-var parts={},det={};
-var tv=[];MK.forEach(function(m){var x=a.metrics[m[1]],y=b.metrics[m[1]];if(nn(x)&&nn(y)){var s=simM(x,y);tv.push(s);det[m[1]]=s}else det[m[1]]=N});
-parts.T=tv.length?tv.reduce(function(s,v){return s+v},0)/tv.length:N;parts.Tn=tv.length;
-["G","E","H"].forEach(function(k){var x=a.scores[k],y=b.scores[k];parts[k]=(nn(x)&&nn(y))?100-Math.abs(x-y):N});
-var sum=0,acc=0,miss=[];K.forEach(function(k){if(parts[k]===N)miss.push(k);else{sum+=W[k];acc+=parts[k]*W[k]}});
-var tot=sum>0?acc/sum:N;if(parts.T!==N&&parts.Tn<3&&miss.indexOf("T")<0)miss.push("T (partial)");
-return{parts:parts,det:det,tot:tot,miss:miss}}
-function card(s,col){var h='<h3 style="color:var(--'+col+')">'+esc(s.name)+'</h3><p class="mute" style="margin:0 0 8px">Coordinates: '+s.lat+', '+s.lon+'</p><div class="tw"><table>';
-MK.forEach(function(m){h+='<tr><td>'+m[0]+'</td><td>'+val(s.metrics[m[1]])+'</td></tr>'});
-h+='<tr><td>Terrain data</td><td>'+badge(s.conf.T)+'</td></tr>';
-["G","E","H"].forEach(function(k){h+='<tr><td>'+NM[k]+' profile</td><td>'+val(s.scores[k])+' '+badge(s.conf[k])+'</td></tr>'});
-if(s.provenance&&s.provenance.dataset&&s.provenance.dataset.name){h+='<tr><td>Dataset Source</td><td>'+esc(s.provenance.dataset.name)+'</td></tr>'}
-return h+'</table></div><p class="mute">'+esc(s.note||"")+'</p>'+(DATA.demo?'<div class="warn">Demo values. Not scientific results.</div>':"")}
-function fillSel(sel,o,curr){var v=curr||sel.value;sel.innerHTML="";Object.keys(o).forEach(function(k){var e=document.createElement("option");e.value=k;e.textContent=o[k].name;sel.appendChild(e)});if(o[v])sel.value=v}
-var EP="";
-function earthMap(){var o=DATA.earth,ks=Object.keys(o),la=ks.map(function(k){return o[k].lat}),lo=ks.map(function(k){return o[k].lon});
-var x0=Math.min.apply(0,lo)-0.8,x1=Math.max.apply(0,lo)+0.8,y0=Math.min.apply(0,la)-0.4,y1=Math.max.apply(0,la)+0.4,h='<rect x="0" y="0" width="400" height="270" fill="#07101f" rx="8"/>';
-ks.forEach(function(k){var s=o[k],x=20+360*(s.lon-x0)/(x1-x0),y=250-230*(s.lat-y0)/(y1-y0);
-h+='<g class="pin" tabindex="0" role="button" aria-label="'+esc(s.name)+'" data-k="'+k+'"><circle cx="'+x+'" cy="'+y+'" r="'+(k===EP?9:7)+'" fill="var(--cy)" stroke="'+(k===EP?"#fff":"none")+'" stroke-width="2"/><text x="'+(x+12)+'" y="'+(y+4)+'">'+esc(s.name)+'</text></g>'});
-h+='<text x="8" y="262">lon '+x0.toFixed(1)+' to '+x1.toFixed(1)+', lat '+y0.toFixed(1)+' to '+y1.toFixed(1)+'</text>';
-$("emap").innerHTML=h;$("emap").querySelectorAll(".pin").forEach(function(g){var f=function(){pickE(g.getAttribute("data-k"))};g.onclick=f;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}})}
-function pickE(k){if(!DATA.earth[k])k=Object.keys(DATA.earth)[0];EP=k;earthMap();$("einfo").innerHTML=card(DATA.earth[k],"cy")+'<button class="pri" id="useE" type="button">Use in comparison</button>';$("useE").onclick=function(){$("eSelC").value=k;go("compare")}}
-function pickP(k){if(!DATA.planet[k])k=Object.keys(DATA.planet)[0];PT=k;var s=DATA.planet[k];
-$("ptabs").innerHTML="";Object.keys(DATA.planet).forEach(function(id){var b=document.createElement("button");b.type="button";b.textContent=DATA.planet[id].name;if(id===k)b.className="on";b.onclick=function(){pickP(id)};$("ptabs").appendChild(b)});
-$("pinfo").innerHTML=card(s,"or")+'<button class="pri" id="useP" type="button">Use in comparison</button>';$("useP").onclick=function(){$("pSelC").value=k;go("compare")};
-var body=/Moon/.test(s.name)?"Moon":"Mars";$("pph").innerHTML=body+' terrain imagery loaded.<br>Dataset source: NASA PDS / LOLA / MOLA integration.';
-$("pwhy").textContent=s.why||"No description provided for this site."}
-function go(id){$("compare").scrollIntoView();if(id!=="compare")$(id).scrollIntoView();render()}
-function sliders(){var h="";K.forEach(function(k){h+='<label for="w'+k+'" class="w"><span>'+NM[k]+'</span><span id="wv'+k+'"></span></label><input type="range" id="w'+k+'" min="0" max="100" value="'+W[k]+'">'});$("sliders").innerHTML=h;K.forEach(function(k){$("w"+k).oninput=function(){W[k]=+this.value;render()}})}
-function ind(s){return s===N?'<span class="c-none">no data</span>':s>=75?'<span class="sim">similar</span>':s>=50?'<span class="part">partly similar</span>':'<span class="dif">different</span>'}
-function render(){
-var a=DATA.earth[$("eSelC").value],b=DATA.planet[$("pSelC").value];if(!a||!b)return;
-var r=calc(a,b),tot=W.T+W.G+W.E+W.H||1;LAST={earth:$("eSelC").value,planet:$("pSelC").value,weights:Object.assign({},W),result:r};
-K.forEach(function(k){if($("wv"+k))$("wv"+k).textContent=Math.round(100*W[k]/tot)+"%"});
-var cf=K.map(function(k){return worst(a,b,k)}).filter(function(x){return x in RANK}),wc=cf.length?cf.reduce(function(m,x){return RANK[x]>RANK[m]?x:m}):"none";
-var h='<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><div><div class="big">'+(r.tot===N?"n/a":Math.round(r.tot))+'</div><div class="mute">of 100</div></div><div><b class="e">'+esc(a.name)+'</b><br><span class="mute">compared with</span><br><b class="p">'+esc(b.name)+'</b><br>'+badge(wc)+' <span class="mute">lowest confidence used</span></div></div>';
-if(r.miss.length)h+='<div class="warn">Incomplete: missing data for '+r.miss.join(", ")+'. Those parts are left out of the total.</div>';
-K.forEach(function(k){var p=r.parts[k],c=worst(a,b,k);h+='<div class="bt"><span>'+NM[k]+' '+badge(c)+'</span><span>'+(p===N?"no data":Math.round(p)+" / 100")+'</span></div><div class="track"><div class="fill" style="width:'+(p===N?0:p)+'%"></div></div>'});
-$("res").innerHTML=h;
-var mb="";MK.forEach(function(m){var x=a.metrics[m[1]],y=b.metrics[m[1]],mx=Math.max(nn(x)?x:0,nn(y)?y:0)||1;
-mb+='<div class="bt"><span>'+m[0]+'</span><span>'+ind(r.det[m[1]])+'</span></div><div class="track" title="Earth"><div class="fill" style="width:'+(nn(x)?100*x/mx:0)+'%"></div></div><div class="track" style="margin-top:3px" title="Planet"><div class="fill" style="width:'+(nn(y)?100*y/mx:0)+'%;background:var(--or)"></div></div><div class="mute">'+val(x)+' (Earth) vs '+val(y)+' (Planet)</div>'});
-$("mbars").innerHTML=mb;
-var cx=120,cy=100,R=70,pts=[],ax="";K.forEach(function(k,i){var an=-Math.PI/2+i*Math.PI/2,f=(r.parts[k]===N?0:r.parts[k])/100;ax+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+Math.cos(an)*R)+'" y2="'+(cy+Math.sin(an)*R)+'" stroke="var(--line)"/><text x="'+(cx+Math.cos(an)*(R+16))+'" y="'+(cy+Math.sin(an)*(R+16)+4)+'" text-anchor="middle">'+NM[k]+'</text>';pts.push((cx+Math.cos(an)*R*f).toFixed(1)+","+(cy+Math.sin(an)*R*f).toFixed(1))});
-$("radar").innerHTML='<circle cx="120" cy="100" r="35" fill="none" stroke="var(--line)"/><circle cx="120" cy="100" r="70" fill="none" stroke="var(--line)"/>'+ax+'<polygon points="'+pts.join(" ")+'" fill="var(--cy)" fill-opacity=".25" stroke="var(--cy)" stroke-width="2"/>';
-var t='<tr><th>Category</th><th class="e">'+esc(a.name)+'</th><th class="p">'+esc(b.name)+'</th><th>Similarity</th><th>Level</th></tr>';
-MK.forEach(function(m){t+='<tr><td>'+NM.T+': '+m[0]+'</td><td>'+val(a.metrics[m[1]])+'</td><td>'+val(b.metrics[m[1]])+'</td><td>'+(r.det[m[1]]===N?"no data":Math.round(r.det[m[1]]))+'</td><td>'+ind(r.det[m[1]])+'</td></tr>'});
-["G","E","H"].forEach(function(k){t+='<tr><td>'+NM[k]+' profile</td><td>'+val(a.scores[k])+'</td><td>'+val(b.scores[k])+'</td><td>'+(r.parts[k]===N?"no data":Math.round(r.parts[k]))+'</td><td>'+ind(r.parts[k])+'</td></tr>'});
-$("tbl").innerHTML=t;
-var w='<p style="margin-top:0">Total score: '+(r.tot===N?"n/a":Math.round(r.tot))+' / 100.</p><ul>';
-var best=null,worstM=null;MK.forEach(function(m){var s=r.det[m[1]];if(s!==N){if(!best||s>best.s)best={s:s,m:m,};if(!worstM||s<worstM.s)worstM={s:s,m:m}}});
-if(best){w+='<li>Most similar metric: '+best.m[0].toLowerCase()+' (similarity '+Math.round(best.s)+').</li>'}
-w+='</ul>';
-$("why").innerHTML=w}
-function validate(d){var e=[];if(!d||typeof d!=="object")throw new Error("Data must be a JSON object.");
-if(!d.earth||!d.planet||!Object.keys(d.earth).length||!Object.keys(d.planet).length)throw new Error('Needs non-empty "earth" and "planet" objects.');
-[["earth",d.earth],["planet",d.planet]].forEach(function(g){Object.keys(g[1]).forEach(function(id){var s=g[1][id],p=g[0]+"."+id+": ";
-if(!s||typeof s.name!=="string"||!s.name)e.push(p+"name is required.");
-if(!nn(s.lat)||s.lat<-90||s.lat>90)e.push(p+"lat must be a number from -90 to 90.");
-if(!nn(s.lon)||s.lon<-180||s.lon>180)e.push(p+"lon must be a number from -180 to 180.");
-if(!s.metrics||typeof s.metrics!=="object")e.push(p+"metrics object is required.");else MK.forEach(function(m){var v=s.metrics[m[1]];if(v!==N&&v!==undefined&&(!nn(v)||v<0))e.push(p+"metrics."+m[1]+" must be a number of 0 or more, or null.")});
-if(!s.scores||typeof s.scores!=="object")e.push(p+"scores object is required.");else["G","E","H"].forEach(function(k){var v=s.scores[k];if(v===undefined)e.push(p+"scores."+k+" is missing.");else if(v!==N&&(!nn(v)||v<0||v>100))e.push(p+"scores."+k+" must be from 0 to 100.")});
-if(!s.conf||typeof s.conf!=="object")e.push(p+"conf object is required.");else K.forEach(function(k){if(!(s.conf[k] in RANK))e.push(p+"conf."+k+" must be measured, literature, unverified or demo.")})})});
-if(e.length)throw new Error(e.slice(0,6).join(" "))}
-function load(){
-fillSel($("eSel"),DATA.earth,EP);
-fillSel($("pSel"),DATA.planet,PT);
-fillSel($("eSelC"),DATA.earth,$("eSelC").value);
-fillSel($("pSelC"),DATA.planet,$("pSelC").value);
-if(DATA.weights)W=Object.assign({},DEF,DATA.weights);
-sliders();
-pickE(EP&&DATA.earth[EP]?EP:Object.keys(DATA.earth)[0]);
-pickP(DATA.planet[PT]?PT:Object.keys(DATA.planet)[0]);
-render();
-$("json").value=JSON.stringify(DATA,null,2);
-}
-$("eSel").onchange=function(){pickE(this.value)};
-$("pSel").onchange=function(){pickP(this.value)};
-$("eSelC").onchange=render;$("pSelC").onchange=render;
-$("cmp").onclick=function(){render();$("compare").scrollIntoView({block:"nearest"})};
-$("rw").onclick=function(){W=Object.assign({},DEF,DATA.weights||{});render()};
-$("apply").onclick=function(){try{var d=JSON.parse($("json").value);validate(d);DATA=d;load();$("msg").style.color="var(--ok)";$("msg").textContent="Data successfully applied and comparison engine updated."}catch(x){$("msg").style.color="var(--bad)";$("msg").textContent="Could not apply: "+x.message}};
-$("exp").onclick=function(){out(JSON.stringify(DATA,null,2),"Current data shown.")};
-$("expc").onclick=function(){render();out(JSON.stringify(LAST,null,2),"Comparison result shown.")};
-function out(txt,m){$("json").value=txt;$("json").select();try{navigator.clipboard.writeText(txt).then(function(){$("msg").textContent=m+" Copied."})}catch(x){$("msg").textContent=m}$("msg").style.color="var(--mute)"}
-load();
+var N = null;
+var DATA = {
+  "demo": true,
+  "weights": { "T": 35, "G": 30, "E": 20, "H": 15 },
+  "earth": {
+    "qobustan": {
+      "name": "Qobustan mud volcanoes",
+      "lat": 40.07,
+      "lon": 49.4,
+      "metrics": { "slope_mean_deg": 6.25, "relief_m": 312.4, "roughness_m": 12.8 },
+      "scores": { "G": 55, "E": 45, "H": 30 },
+      "conf": { "T": "unverified", "G": "demo", "E": "demo", "H": "demo" },
+      "note": "Terrain metrics processed via AZERSPACE pipeline."
+    },
+    "dashkasan": {
+      "name": "Dashkasan",
+      "lat": 40.52,
+      "lon": 46.08,
+      "metrics": { "slope_mean_deg": 18, "relief_m": 1400, "roughness_m": 45 },
+      "scores": { "G": 70, "E": 55, "H": 40 },
+      "conf": { "T": "demo", "G": "demo", "E": "demo", "H": "demo" },
+      "note": "Iron ore and mountain relief."
+    }
+  },
+  "planet": {
+    "jezero": {
+      "name": "Jezero Crater (Mars)",
+      "lat": 18.4,
+      "lon": 77.7,
+      "metrics": { "slope_mean_deg": 9, "relief_m": 500, "roughness_m": 20 },
+      "scores": { "G": 65, "E": 40, "H": 45 },
+      "conf": { "T": "demo", "G": "demo", "E": "demo", "H": "demo" },
+      "note": "Ancient lake basin.",
+      "why": "Perseverance landing site."
+    }
+  }
+};
 
-/* 3D habitat */
-var MODS={
-main:["Main habitat module","The central pressurised volume."],
-living:["Living quarters","Sleeping and rest areas."],
-lab:["Research laboratory","Sample handling and analysis."],
-air:["Airlock","Transition between interior and surface."],
-power:["Energy generation area","Solar arrays."],
-store:["Storage area","Supplies and equipment."],
-shield:["Radiation protection","Regolith shielding layer."]};
-function habitat(){
-if(!window.THREE){$("hinfo").innerHTML='<div class="warn">3D library not loaded.</div>';return}
-var cv=$("cv"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,200);
-S.background=new THREE.Color(0x07101f);S.add(new THREE.AmbientLight(0xffffff,.6));var L=new THREE.DirectionalLight(0xffffff,.9);L.position.set(8,14,6);S.add(L);
-var pick=[];function mk(g,col,x,y,z,id,op){var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:col,transparent:op!==undefined,opacity:op===undefined?1:op}));m.position.set(x,y,z);m.userData.id=id;S.add(m);pick.push(m);return m}
-mk(new THREE.CylinderGeometry(1.6,1.6,8,24),0x22d3ee,0,-1.4,0,"main").rotation.z=Math.PI/2;
-mk(new THREE.BoxGeometry(3,2,2.6),0x2dd4bf,-2.6,-0.6,2.8,"living");
-mk(new THREE.BoxGeometry(3,2,2.6),0x60a5fa,2.6,-0.6,2.8,"lab");
-mk(new THREE.CylinderGeometry(.8,.8,2,16),0xf59e0b,5.4,-1.1,0,"air").rotation.z=Math.PI/2;
-var th=.9,ph=1.0,d=26,dn=false,lx=0,ly=0,ray=new THREE.Raycaster(),mv=0;
-function cam(){C.position.set(d*Math.sin(ph)*Math.cos(th),d*Math.cos(ph),d*Math.sin(ph)*Math.sin(th));C.lookAt(0,-1,0);R.render(S,C)}
-function size(){var w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();cam()}
-cv.cv_ptr=false;
-cv.addEventListener("pointerdown",function(e){dn=true;mv=0;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId)});
-cv.addEventListener("pointermove",function(e){if(!dn)return;var dx=e.clientX-lx,dy=e.clientY-ly;mv+=Math.abs(dx)+Math.abs(dy);th-=dx*.01;ph=Math.min(1.5,Math.max(.2,ph-dy*.01));lx=e.clientX;ly=e.clientY;cam()});
-cv.addEventListener("pointerup",function(e){dn=false;if(mv<5){var r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height*2-1)},C);var hit=ray.intersectObjects(pick)[0];if(hit){var m=MODS[hit.object.userData.id];$("hinfo").innerHTML='<h3>'+m[0]+'</h3><p style="margin:0">'+m[1]+'</p>'}}});
-window.addEventListener("resize",size);size()}
-try{habitat()}catch(x){}
+var DEF = {T:35, G:30, E:20, H:15}, NM = {T:"Terrain", G:"Geology", E:"Environment", H:"Habitat potential"}, K = ["T","G","E","H"], MK = [["Mean slope (deg)","slope_mean_deg"],["Relief (m)","relief_m"],["Roughness (m)","roughness_m"]];
+var W = Object.assign({}, DEF), EP = "", PT = "jezero";
+
+function $(i){ return document.getElementById(i); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function nn(x){ return typeof x === "number" && isFinite(x); }
+function badge(c){ return '<span class="badge c-' + (c || "none") + '">' + (c || "no label") + '</span>'; }
+function val(x){ return nn(x) ? x : "no data"; }
+function simM(a, b){ var m = Math.max(a, b); return m === 0 ? 100 : 100 * (1 - Math.abs(a - b) / m); }
+
+function calc(a, b){
+  var parts = {}, det = {};
+  var tv = [];
+  MK.forEach(function(m){
+    var x = a.metrics[m[1]], y = b.metrics[m[1]];
+    if(nn(x) && nn(y)){ var s = simM(x, y); tv.push(s); det[m[1]] = s; } else { det[m[1]] = N; }
+  });
+  parts.T = tv.length ? tv.reduce(function(s, v){ return s + v; }, 0) / tv.length : N;
+  ["G","E","H"].forEach(function(k){
+    var x = a.scores[k], y = b.scores[k];
+    parts[k] = (nn(x) && nn(y)) ? 100 - Math.abs(x - y) : N;
+  });
+  var sum = 0, acc = 0;
+  K.forEach(function(k){ if(parts[k] !== N){ sum += W[k]; acc += parts[k] * W[k]; } });
+  var tot = sum > 0 ? acc / sum : N;
+  return {parts: parts, det: det, tot: tot};
+}
+
+function card(s, col){
+  var h = '<h3 style="color:var(--' + col + ')">' + esc(s.name) + '</h3><p class="mute" style="margin:0 0 8px">Coordinates: ' + s.lat + ', ' + s.lon + '</p><div class="tw"><table>';
+  MK.forEach(function(m){ h += '<tr><td>' + m[0] + '</td><td>' + val(s.metrics[m[1]]) + '</td></tr>'; });
+  return h + '</table></div><p class="mute">' + esc(s.note || "") + '</p>';
+}
+
+function fillSel(sel, o, curr){
+  var v = curr || sel.value;
+  sel.innerHTML = "";
+  Object.keys(o).forEach(function(k){
+    var e = document.createElement("option");
+    e.value = k; e.textContent = o[k].name;
+    sel.appendChild(e);
+  });
+  if(o[v]) sel.value = v;
+}
+
+function earthMap(){
+  var o = DATA.earth, ks = Object.keys(o), lo = ks.map(function(k){ return o[k].lon; }), la = ks.map(function(k){ return o[k].lat; });
+  var x0 = Math.min.apply(0, lo) - 0.8, x1 = Math.max.apply(0, lo) + 0.8, y0 = Math.min.apply(0, la) - 0.4, y1 = Math.max.apply(0, la) + 0.4;
+  var h = '<rect x="0" y="0" width="400" height="270" fill="#07101f" rx="8"/>';
+  ks.forEach(function(k){
+    var s = o[k], x = 20 + 360 * (s.lon - x0) / (x1 - x0), y = 250 - 230 * (s.lat - y0) / (y1 - y0);
+    h += '<g class="pin" style="cursor:pointer" data-k="' + k + '"><circle cx="' + x + '" cy="' + y + '" r="7" fill="var(--cy)"/><text x="' + (x + 10) + '" y="' + (y + 4) + '" fill="#e4edf7" font-size="12">' + esc(s.name) + '</text></g>';
+  });
+  $("emap").innerHTML = h;
+  $("emap").querySelectorAll(".pin").forEach(function(g){
+    g.onclick = function(){ pickE(g.getAttribute("data-k")); };
+  });
+}
+
+function pickE(k){
+  if(!DATA.earth[k]) k = Object.keys(DATA.earth)[0];
+  EP = k; earthMap();
+  $("einfo").innerHTML = card(DATA.earth[k], "cy") + '<button class="pri" id="useE" type="button" style="margin-top:10px">Use in comparison</button>';
+  $("useE").onclick = function(){ $("eSelC").value = k; go("compare"); };
+}
+
+function pickP(k){
+  if(!DATA.planet[k]) k = Object.keys(DATA.planet)[0];
+  PT = k; var s = DATA.planet[k];
+  $("ptabs").innerHTML = "";
+  Object.keys(DATA.planet).forEach(function(id){
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn" + (id === k ? " pri" : "");
+    b.textContent = DATA.planet[id].name; b.onclick = function(){ pickP(id); };
+    $("ptabs").appendChild(b);
+  });
+  $("pinfo").innerHTML = card(s, "or") + '<button class="pri" id="useP" type="button" style="margin-top:10px">Use in comparison</button>';
+  $("useP").onclick = function(){ $("pSelC").value = k; go("compare"); };
+  $("pwhy").textContent = s.why || "";
+}
+
+function go(id){ $("compare").scrollIntoView(); render(); }
+
+function render(){
+  var a = DATA.earth[$("eSelC").value], b = DATA.planet[$("pSelC").value];
+  if(!a || !b) return;
+  var r = calc(a, b);
+  var h = '<div class="big">' + (r.tot === N ? "n/a" : Math.round(r.tot)) + ' <span style="font-size:16px" class="mute">/ 100</span></div>';
+  K.forEach(function(k){
+    var p = r.parts[k];
+    h += '<div class="bt"><span>' + NM[k] + '</span><span>' + (p === N ? "no data" : Math.round(p) + " / 100") + '</span></div><div class="track"><div class="fill" style="width:' + (p === N ? 0 : p) + '%"></div></div>';
+  });
+  $("res").innerHTML = h;
+
+  var mb = "";
+  MK.forEach(function(m){
+    var x = a.metrics[m[1]], y = b.metrics[m[1]], mx = Math.max(nn(x) ? x : 0, nn(y) ? y : 0) || 1;
+    mb += '<div class="bt"><span>' + m[0] + '</span></div><div class="track"><div class="fill" style="width:' + (nn(x) ? 100 * x / mx : 0) + '%"></div></div><div class="mute">' + val(x) + ' (Earth) vs ' + val(y) + ' (Planet)</div>';
+  });
+  $("mbars").innerHTML = mb;
+
+  var t = '<tr><th>Category</th><th>' + esc(a.name) + '</th><th>' + esc(b.name) + '</th></tr>';
+  MK.forEach(function(m){ t += '<tr><td>' + NM.T + ': ' + m[0] + '</td><td>' + val(a.metrics[m[1]]) + '</td><td>' + val(b.metrics[m[1]]) + '</td></tr>'; });
+  $("tbl").innerHTML = t;
+}
+
+function load(){
+  fillSel($("eSel"), DATA.earth, EP);
+  fillSel($("pSel"), DATA.planet, PT);
+  fillSel($("eSelC"), DATA.earth);
+  fillSel($("pSelC"), DATA.planet);
+  pickE(Object.keys(DATA.earth)[0]);
+  pickP(Object.keys(DATA.planet)[0]);
+  render();
+  $("json").value = JSON.stringify(DATA, null, 2);
+}
+
+$("eSelC").onchange = render;
+$("pSelC").onchange = render;
+$("cmp").onclick = function(){ render(); };
+
+load();
 </script>
 </body>
 </html>
