@@ -57,6 +57,7 @@ svg text{fill:var(--mute);font-size:11px}
 ul{margin:6px 0;padding-left:20px}a{color:var(--cy)}
 footer{max-width:1080px;margin:40px auto 0;padding:20px 16px 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 </style>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
 <body>
 <nav aria-label="Main"><b>AZERSPACE</b><a href="#home">Home</a><a href="#earth">Earth Explorer</a><a href="#planets">Moon &amp; Mars Explorer</a><a href="#compare">Site Comparison</a><a href="#habitat">3D Habitat</a><a href="#method">Methodology &amp; Data</a><a href="#about">About the Project</a></nav>
@@ -104,16 +105,11 @@ footer{max-width:1080px;margin:40px auto 0;padding:20px 16px 40px;color:var(--mu
 
 <section id="habitat">
 <h2>3D Habitat</h2>
-<p class="lead">A conceptual layout only. It is not an existing, engineered or NASA-approved habitat. Drag to rotate, scroll or pinch to zoom, click a module for details.</p>
-<div class="g3" style="grid-template-columns:1fr"><canvas id="cv" aria-label="Interactive 3D conceptual habitat"></canvas><div class="card" id="hinfo"><h3>Select a module</h3><p class="mute" style="margin:0">Click any part of the model.</p></div></div>
-<div class="card" style="margin-top:14px">
-<h3>Blender Habitat Model</h3>
-<p class="mute" style="margin-top:0">Interactive 3D model. Drag to rotate, scroll or pinch to zoom. Conceptual design only; not an engineered or NASA-approved habitat.</p>
-<model-viewer src="./azerspace_analogue.glb" alt="AZERSPACE conceptual habitat 3D model" camera-controls auto-rotate shadow-intensity="1" exposure="1" style="width:100%;height:520px;background:#07101f;border:1px solid var(--line);border-radius:10px;" loading="eager">
-<div slot="poster" style="color:#8da2bd;padding:24px;text-align:center">Loading 3D habitat model…</div>
+<p class="lead">Explore the AZERSPACE Blender habitat model. Drag to rotate and scroll or pinch to zoom. This is a conceptual design only; it is not an engineered or NASA-approved habitat.</p>
+<model-viewer src="./azerspace_analogue.glb" alt="AZERSPACE conceptual habitat Blender 3D model" camera-controls auto-rotate shadow-intensity="1" exposure="1" interaction-prompt="auto" style="display:block;width:100%;height:560px;background:#07101f;border:1px solid var(--line);border-radius:12px;" loading="eager">
+<div slot="poster" style="color:#8da2bd;padding:24px;text-align:center">Loading AZERSPACE 3D habitat model…</div>
 </model-viewer>
-<p class="mute" style="font-size:12px;margin-bottom:0">If the model does not appear, check that <code>azerspace_analogue.glb</code> is uploaded to the same GitHub/Netlify root folder as <code>index.html</code>.</p>
-</div>
+<p class="mute" style="font-size:12px;margin-top:10px">Conceptual Blender model. Not an engineered or NASA-approved habitat.</p>
 </section>
 
 <section id="method">
@@ -132,7 +128,6 @@ footer{max-width:1080px;margin:40px auto 0;padding:20px 16px 40px;color:var(--mu
 <section id="about"><h2>About the Project</h2><p class="lead">AZERSPACE is a student team project for the NASA Space Apps Challenge 2026, challenge “Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars”. All current numbers are demo values and are not scientific results. AI tools assisted with code and drafting.</p></section>
 <footer>Conceptual research prototype. Not affiliated with or endorsed by NASA.</footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 var N=null;
 var DATA={demo:true,weights:{T:35,G:30,E:20,H:15},
@@ -228,38 +223,6 @@ $("exp").onclick=function(){out(JSON.stringify(DATA,null,2),"Current data shown.
 $("expc").onclick=function(){render();out(JSON.stringify(LAST,null,2),"Comparison result shown (this is output, not an input file).")};
 load();
 
-/* 3D habitat */
-var MODS={
-main:["Main habitat module","The central pressurised volume, shown partly buried. Concept only; sizes are not engineered."],
-living:["Living quarters","Sleeping, eating and rest areas for a small crew."],
-lab:["Research laboratory","Space for sample handling and experiments, such as examining rock samples."],
-air:["Airlock","Transition between the pressurised interior and the outside surface."],
-power:["Energy generation area","Solar panels at the surface. Storage and distribution are not modelled."],
-store:["Storage area","Supplies and equipment, kept inside the protected volume."],
-shield:["Radiation protection concept","A layer of regolith or rock over the modules, idea only. The needed thickness has not been calculated."]};
-function habitat(){
-if(!window.THREE){$("hinfo").innerHTML='<div class="warn">The 3D library could not load. Check your connection and reload.</div>';return}
-var cv=$("cv"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,200);
-S.background=new THREE.Color(0x07101f);S.add(new THREE.AmbientLight(0xffffff,.6));var L=new THREE.DirectionalLight(0xffffff,.9);L.position.set(8,14,6);S.add(L);
-var pick=[];function mk(g,col,x,y,z,id,op){var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:col,transparent:op!==undefined,opacity:op===undefined?1:op,roughness:.7}));m.position.set(x,y,z);m.userData.id=id;S.add(m);pick.push(m);return m}
-var gr=mk(new THREE.BoxGeometry(24,4,16),0x4a4f5a,0,-2,0,"shield",.35);gr.userData.id=null;pick.pop();
-var main=mk(new THREE.CylinderGeometry(1.6,1.6,8,24),0x22d3ee,0,-1.4,0,"main");main.rotation.z=Math.PI/2;
-mk(new THREE.BoxGeometry(3,2,2.6),0x2dd4bf,-2.6,-0.6,2.8,"living");
-mk(new THREE.BoxGeometry(3,2,2.6),0x60a5fa,2.6,-0.6,2.8,"lab");
-var al=mk(new THREE.CylinderGeometry(.8,.8,2,16),0xf59e0b,5.4,-1.1,0,"air");al.rotation.z=Math.PI/2;
-mk(new THREE.BoxGeometry(2.4,1.6,2.4),0x94a3b8,-3.2,-1.2,-2.8,"store");
-mk(new THREE.BoxGeometry(5,.1,2.4),0x1e3a8a,-7,.35,3.5,"power");mk(new THREE.BoxGeometry(5,.1,2.4),0x1e3a8a,-7,.35,-3.5,"power");
-var sh=mk(new THREE.SphereGeometry(5.2,24,12,0,Math.PI*2,0,Math.PI/2),0x8b8f99,0,-1.4,0,"shield",.28);sh.scale.set(1.15,.45,.8);
-var th=.9,ph=1.0,d=26,dn=false,lx=0,ly=0,ray=new THREE.Raycaster(),mv=0;
-function cam(){C.position.set(d*Math.sin(ph)*Math.cos(th),d*Math.cos(ph),d*Math.sin(ph)*Math.sin(th));C.lookAt(0,-1,0);R.render(S,C)}
-function size(){var w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();cam()}
-cv.addEventListener("pointerdown",function(e){dn=true;mv=0;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId)});
-cv.addEventListener("pointermove",function(e){if(!dn)return;var dx=e.clientX-lx,dy=e.clientY-ly;mv+=Math.abs(dx)+Math.abs(dy);th-=dx*.01;ph=Math.min(1.5,Math.max(.2,ph-dy*.01));lx=e.clientX;ly=e.clientY;cam()});
-cv.addEventListener("pointerup",function(e){dn=false;if(mv<5){var r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height*2-1)},C);var hit=ray.intersectObjects(pick)[0];if(hit){var m=MODS[hit.object.userData.id];$("hinfo").innerHTML='<h3>'+m[0]+'</h3><p style="margin:0">'+m[1]+'</p><p class="mute" style="margin:8px 0 0">Conceptual design, not an existing or NASA-approved habitat.</p>'}}});
-cv.addEventListener("wheel",function(e){e.preventDefault();d=Math.min(50,Math.max(10,d+e.deltaY*.02));cam()},{passive:false});
-var pts={};cv.addEventListener("touchmove",function(e){if(e.touches.length===2){var q=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pts.q)d=Math.min(50,Math.max(10,d-(q-pts.q)*.05));pts.q=q;cam()}},{passive:true});cv.addEventListener("touchend",function(){pts={}});
-window.addEventListener("resize",size);size()}
-try{habitat()}catch(x){$("hinfo").innerHTML='<div class="warn">3D view could not start on this device: '+esc(x.message)+'</div>'}
 </script>
 </body>
 </html>
