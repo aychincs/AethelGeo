@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AZERSPACE Analogue Explorer</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <style>
 :root{--bg:#0a1428;--panel:#101e38;--panel2:#15264a;--ink:#e4edf7;--mute:#8da2bd;--line:#223458;--cy:#22d3ee;--tq:#2dd4bf;--or:#f59e0b;--ok:#4ade80;--bad:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -52,7 +53,7 @@ svg text{fill:var(--mute);font-size:11px}
 #cv{width:100%;height:420px;display:block;border-radius:10px;background:#07101f;border:1px solid var(--line);touch-action:none;cursor:grab}
 .pin{cursor:pointer}.pin:hover circle,.pin:focus circle{stroke:#fff;stroke-width:2}
 .tabs{display:flex;gap:8px;margin-bottom:10px}.tabs .on{background:var(--or);color:#2a1700;border-color:var(--or)}
-.meta-box{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:rgba(7,16,31,.45)}.meta-box summary{cursor:pointer;color:var(--cy);font-weight:600}.meta-box pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--mute);margin:8px 0 0}.ph{border:1px dashed var(--or);border-radius:10px;padding:24px;text-align:center;color:var(--or);font-size:14px;background:repeating-linear-gradient(45deg,transparent 0 12px,rgba(245,158,11,.05) 12px 24px)}
+.ph{border:1px dashed var(--or);border-radius:10px;padding:24px;text-align:center;color:var(--or);font-size:14px;background:repeating-linear-gradient(45deg,transparent 0 12px,rgba(245,158,11,.05) 12px 24px)}
 ul{margin:6px 0;padding-left:20px}a{color:var(--cy)}
 footer{max-width:1080px;margin:40px auto 0;padding:20px 16px 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 </style>
@@ -98,13 +99,21 @@ footer{max-width:1080px;margin:40px auto 0;padding:20px 16px 40px;color:var(--mu
 <div class="g2" style="margin-top:14px"><div class="card"><h3>Terrain metrics, side by side</h3><div id="mbars"></div></div><div class="card"><h3>Similarity radar</h3><svg id="radar" viewBox="0 0 240 210" width="100%" style="max-width:300px" role="img" aria-label="Radar chart of category scores"></svg></div></div>
 <div class="card" style="margin-top:14px"><h3>Category comparison</h3><div class="tw"><table id="tbl"></table></div></div>
 <div class="card" style="margin-top:14px"><h3>Why are these locations similar?</h3><div id="why"></div></div>
-<div class="card" style="margin-top:14px"><h3>Data (JSON)</h3><p class="mute" style="margin-top:0">Import: paste data and press Apply. Export: press Copy current data, then paste it into a file. Use null for a value that is not available. Confidence: measured, literature, unverified or demo. Optional per-site fields: provenance and metrics_meta.</p><textarea id="json" spellcheck="false" aria-label="JSON data"></textarea><div class="row"><button class="pri" id="apply" type="button">Apply data</button><button id="exp" type="button">Copy current data</button><button id="expc" type="button">Show comparison result</button></div><div id="msg" class="mute"></div></div>
+<div class="card" style="margin-top:14px"><h3>Data (JSON)</h3><p class="mute" style="margin-top:0">Import: paste data and press Apply. Export: press Copy current data, then paste it into a file. Use null for a value that is not available. Confidence: measured, literature, unverified or demo.</p><textarea id="json" spellcheck="false" aria-label="JSON data"></textarea><div class="row"><button class="pri" id="apply" type="button">Apply data</button><button id="exp" type="button">Copy current data</button><button id="expc" type="button">Show comparison result</button></div><div id="msg" class="mute"></div></div>
 </section>
 
 <section id="habitat">
 <h2>3D Habitat</h2>
 <p class="lead">A conceptual layout only. It is not an existing, engineered or NASA-approved habitat. Drag to rotate, scroll or pinch to zoom, click a module for details.</p>
 <div class="g3" style="grid-template-columns:1fr"><canvas id="cv" aria-label="Interactive 3D conceptual habitat"></canvas><div class="card" id="hinfo"><h3>Select a module</h3><p class="mute" style="margin:0">Click any part of the model.</p></div></div>
+<div class="card" style="margin-top:14px">
+<h3>Blender Habitat Model</h3>
+<p class="mute" style="margin-top:0">Interactive 3D model. Drag to rotate, scroll or pinch to zoom. Conceptual design only; not an engineered or NASA-approved habitat.</p>
+<model-viewer src="./azerspace_analogue.glb" alt="AZERSPACE conceptual habitat 3D model" camera-controls auto-rotate shadow-intensity="1" exposure="1" style="width:100%;height:520px;background:#07101f;border:1px solid var(--line);border-radius:10px;" loading="eager">
+<div slot="poster" style="color:#8da2bd;padding:24px;text-align:center">Loading 3D habitat model…</div>
+</model-viewer>
+<p class="mute" style="font-size:12px;margin-bottom:0">If the model does not appear, check that <code>azerspace_analogue.glb</code> is uploaded to the same GitHub/Netlify root folder as <code>index.html</code>.</p>
+</div>
 </section>
 
 <section id="method">
@@ -152,16 +161,11 @@ parts.T=tv.length?tv.reduce(function(s,v){return s+v},0)/tv.length:N;parts.Tn=tv
 var sum=0,acc=0,miss=[];K.forEach(function(k){if(parts[k]===N)miss.push(k);else{sum+=W[k];acc+=parts[k]*W[k]}});
 var tot=sum>0?acc/sum:N;if(parts.T!==N&&parts.Tn<3&&miss.indexOf("T")<0)miss.push("T (partial)");
 return{parts:parts,det:det,tot:tot,miss:miss}}
-function metadataBlock(title,obj){if(obj===undefined||obj===null)return "";var txt;try{txt=JSON.stringify(obj,null,2)}catch(e){txt=String(obj)}return '<details class="meta-box"><summary>'+title+'</summary><pre>'+esc(txt)+'</pre></details>'}
 function card(s,col){var h='<h3 style="color:var(--'+col+')">'+esc(s.name)+'</h3><p class="mute" style="margin:0 0 8px">Coordinates: '+s.lat+', '+s.lon+'</p><div class="tw"><table>';
 MK.forEach(function(m){h+='<tr><td>'+m[0]+'</td><td>'+val(s.metrics[m[1]])+'</td></tr>'});
 h+='<tr><td>Terrain data</td><td>'+badge(s.conf.T)+'</td></tr>';
 ["G","E","H"].forEach(function(k){h+='<tr><td>'+NM[k]+' profile</td><td>'+val(s.scores[k])+' '+badge(s.conf[k])+'</td></tr>'});
-h+='</table></div><p class="mute">'+esc(s.note||"")+'</p>';
-h+=metadataBlock("Data provenance / source",s.provenance);
-h+=metadataBlock("DEM processing metadata",s.metrics_meta);
-if(DATA.demo||s.conf.T==="demo"||s.conf.T==="unverified")h+='<div class="warn">'+(s.conf.T==="demo"||DATA.demo?'Demo values. Not scientific results.':'Terrain data are unverified; do not treat them as validated results.')+'</div>';
-return h}
+return h+'</table></div><p class="mute">'+esc(s.note||"")+'</p>'+(DATA.demo?'<div class="warn">Demo values. Not scientific results.</div>':"")}
 function fillSel(sel,o){var v=sel.value;sel.innerHTML="";Object.keys(o).forEach(function(k){var e=document.createElement("option");e.value=k;e.textContent=o[k].name;sel.appendChild(e)});if(o[v])sel.value=v}
 var EP="";
 function earthMap(){var o=DATA.earth,ks=Object.keys(o),la=ks.map(function(k){return o[k].lat}),lo=ks.map(function(k){return o[k].lon});
@@ -179,11 +183,6 @@ $("pwhy").textContent=s.why||"No description provided for this site."}
 function go(id){$("compare").scrollIntoView();if(id!=="compare")$(id).scrollIntoView();render()}
 function sliders(){var h="";K.forEach(function(k){h+='<label for="w'+k+'" class="w"><span>'+NM[k]+'</span><span id="wv'+k+'"></span></label><input type="range" id="w'+k+'" min="0" max="100" value="'+W[k]+'">'});$("sliders").innerHTML=h;K.forEach(function(k){$("w"+k).oninput=function(){W[k]=+this.value;render()}})}
 function ind(s){return s===N?'<span class="c-none">no data</span>':s>=75?'<span class="sim">similar</span>':s>=50?'<span class="part">partly similar</span>':'<span class="dif">different</span>'}
-function metadataDifferences(a,b){
-var out=[],keys=["baseline_m","window_m","aoi_size_m","resolution_m","vertical_units","method"];
-function get(o,k){if(!o||typeof o!=="object")return undefined;if(o[k]!==undefined)return o[k];for(var q in o){if(o[q]&&typeof o[q]==="object"){var v=get(o[q],k);if(v!==undefined)return v}}return undefined}
-keys.forEach(function(k){var x=get(a.metrics_meta,k),y=get(b.metrics_meta,k);if(x!==undefined&&y!==undefined&&String(x)!==String(y))out.push(k+": "+x+" vs "+y)});
-return out}
 function render(){
 var a=DATA.earth[$("eSel").value],b=DATA.planet[$("pSel").value];if(!a||!b)return;
 var r=calc(a,b),tot=W.T+W.G+W.E+W.H||1;LAST={earth:$("eSel").value,planet:$("pSel").value,weights:Object.assign({},W),result:r};
@@ -191,7 +190,6 @@ K.forEach(function(k){$("wv"+k).textContent=Math.round(100*W[k]/tot)+"%"});
 var cf=K.map(function(k){return worst(a,b,k)}).filter(function(x){return x in RANK}),wc=cf.length?cf.reduce(function(m,x){return RANK[x]>RANK[m]?x:m}):"none";
 var h='<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><div><div class="big">'+(r.tot===N?"n/a":Math.round(r.tot))+'</div><div class="mute">of 100</div></div><div><b class="e">'+esc(a.name)+'</b><br><span class="mute">compared with</span><br><b class="p">'+esc(b.name)+'</b><br>'+badge(wc)+' <span class="mute">lowest confidence used</span></div></div>';
 if(r.miss.length)h+='<div class="warn">Incomplete: missing data for '+r.miss.join(", ")+'. Those parts are left out of the total, not scored as zero.</div>';
-var md=metadataDifferences(a,b);if(md.length)h+='<div class="warn">DEM metadata differ between these sites ('+esc(md.join("; "))+'). Terrain comparison may not be directly comparable. Check the source datasets and processing settings before interpreting the score.</div>';
 if(wc==="demo"||wc==="unverified")h+='<div class="warn">This score uses '+wc+' inputs. It is not a validated scientific conclusion.</div>';
 K.forEach(function(k){var p=r.parts[k],c=worst(a,b,k);h+='<div class="bt"><span>'+NM[k]+' '+badge(c)+(k==="T"&&r.parts.Tn&&r.parts.Tn<3?' <span class="mute">('+r.parts.Tn+' of 3 metrics)</span>':"")+'</span><span>'+(p===N?"no data":Math.round(p)+" / 100")+'</span></div><div class="track"><div class="fill" style="width:'+(p===N?0:p)+'%"></div></div>'});
 $("res").innerHTML=h;
