@@ -80,7 +80,7 @@ built and how reliable each input is</p>
 <svg viewBox="0 0 640 150" width="100%" style="max-width:640px;margin:18px 0" role="img" aria-label="Schematic of Earth, Moon and Mars, not to scale">
 <line x1="60" y1="70" x2="580" y2="70" stroke="var(--line)" stroke-dasharray="4 5"/>
 <circle cx="110" cy="70" r="46" fill="#0e4f66" stroke="var(--cy)" stroke-width="2"/><circle cx="270" cy="70" r="14" fill="#5b6b82" stroke="#9fb0c7"/><circle cx="470" cy="70" r="26" fill="#7a3b1c" stroke="var(--or)" stroke-width="2"/>
-<text x="110" y="138" text-anchor="middle">Earth: Azerbaijan sites</text><text x="270" y="108" text-anchor="middle">Moon: Shackleton rim</text><text x="470" y="118" text-anchor="middle">Mars: Jezero Crater</text>
+<text x="110" y="138" text-anchor="middle">Earth: Azerbaijan sites</text><text x="270" y="108" text-anchor="middle">Moon: Shackleton rim</text><text x="470" y="118" text-anchor="middle">Mars: Acidalia Planitia</text>
 <text x="320" y="18" text-anchor="middle">Schematic only, not to scale</text></svg>
 <div class="card"><h3>Why terrestrial analogues matter</h3><p style="margin:0">Testing equipment and habitat ideas on the Moon or Mars is expensive and rare. Places on Earth that resemble parts of those worlds in terrain, geology or environment let researchers practise and test cheaply. The harder question is which places really resemble which, and by how much. This tool makes that comparison explicit and shows its limits.</p></div>
 </section>
@@ -93,7 +93,7 @@ built and how reliable each input is</p>
 
 <section id="planets">
 <h2>Moon &amp; Mars Explorer</h2>
-<p class="lead">Planetary comparison sites. Metrics are currently demo values until extracted from LOLA and MOLA data. The Moon site (Lunar Highlands) and the Mars site (Jezero Crater) are candidate
+<p class="lead">Planetary comparison sites. Metrics are currently demo values until extracted from LOLA and MOLA data. The Moon site (Lunar Highlands) and the Mars site (Acidalia Planitia) are candidate
 comparison targets. Their boundaries are not final</p>
 <div class="tabs" id="ptabs"></div>
 <div class="g2"><div class="card" id="pinfo"></div><div><div id="pmap" role="application" aria-label="Moon and Mars map"></div><div class="ph" id="pph" style="display:none;margin-top:10px"></div><p class="mute" style="margin:6px 0 0">Candidate comparison targets, not final selections. Markers are approximate. Imagery: NASA Trek (Moon: LRO WAC mosaic, Mars: MOLA shaded relief).</p><div class="card" style="margin-top:14px"><h3>Why it interests habitat research</h3><p id="pwhy" style="margin:0"></p></div></div></div>
@@ -184,7 +184,7 @@ var PLABEL={Slope_distribution:"Slope distribution overlap",Relief_p95_p5_m:"Rel
 /* Existing demo entries kept from the original prototype (not in the data files). */
 var GANJA={id:"ganja_caves",name:"Ganja caves",lat:40.68,lon:46.36,demo:true,note:"Demo entry from the original prototype. Coordinates and origin of the caves are not confirmed, and not shown to be a lava tube. Not in the analysis data, so it has no comparison result."};
 var PLAN={
- jezero:{name:"Jezero Crater (Mars)",body:"Mars",lat:18.4,lon:77.7,metrics:{slope_mean_deg:9,relief_m:500,roughness_m:20},note:"Ancient lake basin with a river delta.",why:"General knowledge, to be verified against sources: the crater held a lake in the past and is where the Perseverance rover landed, so its geology is unusually well studied."},
+ jezero:{name:"Acidalia Planitia (Mars)",body:"Mars",lat:18.4,lon:77.7,metrics:{slope_mean_deg:9,relief_m:500,roughness_m:20},note:"Ancient lake basin with a river delta.",why:"General knowledge, to be verified against sources: the crater held a lake in the past and is where the Perseverance rover landed, so its geology is unusually well studied."},
  shackleton:{name:"Shackleton rim (Moon)",body:"Moon",lat:-89.9,lon:129.2,metrics:{slope_mean_deg:15,relief_m:4000,roughness_m:35},note:"Crater rim at the lunar south pole.",why:"General knowledge, to be verified against sources: it lies at the south pole, where some terrain has near-constant sunlight and nearby craters are permanently shadowed, which matters for power and possible ice."}};
 var MK=[["Mean slope (deg)","slope_mean_deg"],["Relief (m)","relief_m"],["Roughness (m)","roughness_m"]];
 var SITES={},RES=[],META=null,STATS=null,DATA_ERR="",W=Object.assign({},CAT_DEF_W),LAST=null,EP="",PT="jezero";
