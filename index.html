@@ -9,6 +9,7 @@ name="description" content="Comparing candidate Earth sites in Azerbaijan
 with Moon and Mars targets by terrain and other characteristics, with
 every input labelled by reliability.">
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{--bg:#0a1428;--panel:#101e38;--panel2:#15264a;--ink:#e4edf7;--mute:#8da2bd;--line:#223458;--cy:#22d3ee;--tq:#2dd4bf;--or:#f59e0b;--ok:#4ade80;--bad:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -60,6 +61,9 @@ svg text{fill:var(--mute);font-size:11px}
 .ph{border:1px dashed var(--or);border-radius:10px;padding:24px;text-align:center;color:var(--or);font-size:14px;background:repeating-linear-gradient(45deg,transparent 0 12px,rgba(245,158,11,.05) 12px 24px)}
 ul{margin:6px 0;padding-left:20px}a{color:var(--cy)}
 footer{max-width:1080px;margin:40px auto 0;padding:20px 16px 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.g2>*,.g3>*{min-width:0}
+#eleaf,#pmap{height:380px;position:relative;z-index:0;border-radius:10px;border:1px solid var(--line);background:#07101f}
+.leaflet-container{font:inherit}.leaflet-tooltip{background:var(--panel);color:var(--ink);border-color:var(--line)}
 </style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
@@ -83,9 +87,8 @@ built and how reliable each input is</p>
 
 <section id="earth">
 <h2>Earth Explorer</h2>
-<p class="lead">Candidate analogue sites in Azerbaijan. Select a marker to see its data and how reliable each part is.</p>
-<div class="g2"><div class="card"><svg id="emap" viewBox="0 0 400 270" width="100%" role="group" aria-label="Plot of site coordinates"></svg><p class="mute" style="margin:6px 0 0">Schematic plot of candidate site locations (no basemap). An interactive terrain map
-is planned.</p></div><div class="card" id="einfo"></div></div>
+<p class="lead">Candidate analogue sites in Azerbaijan. Select an outline or marker to see its data and how reliable each part is.</p>
+<div class="g2"><div class="card"><div id="eleaf" role="application" aria-label="Terrain map of candidate sites"></div><svg id="emap" viewBox="0 0 400 270" width="100%" role="group" aria-label="Plot of site coordinates"></svg><p class="mute" style="margin:6px 0 0" id="emapnote">Loading map...</p></div><div class="card" id="einfo"></div></div>
 </section>
 
 <section id="planets">
@@ -93,39 +96,31 @@ is planned.</p></div><div class="card" id="einfo"></div></div>
 <p class="lead">Planetary comparison sites. Metrics are currently demo values until extracted from LOLA and MOLA data. The Moon site (Shackleton rim) and the Mars site (Jezero Crater) are candidate
 comparison targets. Their boundaries are not final</p>
 <div class="tabs" id="ptabs"></div>
-<div class="g2"><div class="card" id="pinfo"></div><div><div class="ph" id="pph"></div><div class="card" style="margin-top:14px"><h3>Why it interests habitat research</h3><p id="pwhy" style="margin:0"></p></div></div></div>
+<div class="g2"><div class="card" id="pinfo"></div><div><div id="pmap" role="application" aria-label="Moon and Mars map"></div><div class="ph" id="pph" style="display:none;margin-top:10px"></div><p class="mute" style="margin:6px 0 0">Candidate comparison targets, not final selections. Markers are approximate. Imagery: NASA Trek (Moon: LRO WAC mosaic, Mars: MOLA shaded relief).</p><div class="card" style="margin-top:14px"><h3>Why it interests habitat research</h3><p id="pwhy" style="margin:0"></p></div></div></div>
 </section>
 
 <section id="compare">
 <h2>Site Comparison</h2>
-<p class="lead">S = 0.35T + 0.30G + 0.20E + 0.15H by default. Missing data is never scored as zero: a category without data is left out and the result is marked incomplete.</p>
+<p class="lead">Scores come from the analysis output (data/results_v2.json). S is the weighted mean of the categories that have data (default weights: Terrain 25, Geology 25, Environment 20, Resources 15, Operations 15). Missing data is never scored as zero: a category without data is left out and the result is marked Incomplete. <span id="upd"></span></p>
 <div class="g3"><div class="card">
 <label for="eSel">Earth site (Azerbaijan)</label><select id="eSel"></select>
-<label for="pSel">Moon or Mars site</label><select id="pSel"></select>
+<label for="pSel">Moon or Mars target</label><select id="pSel"></select>
 <h3 style="margin-top:16px">Weights</h3><div id="sliders"></div>
 <div class="row"><button class="pri" id="cmp" type="button">Compare</button><button id="rw" type="button">Reset weights</button></div></div>
 <div class="card" aria-live="polite" id="res"></div></div>
-<div class="card" style="margin-top:14px">
+<div class="g2" style="margin-top:14px"><div class="card">
   <h3>Similarity radar</h3>
-  <p class="mute">
-    The radar shows only categories that have data. Missing categories are left out, never scored as zero.
-  </p>
-  <svg id="radar" viewBox="0 0 240 210" width="100%" style="max-width:300px" role="img" aria-label="Radar chart of category scores"></svg>
+  <p class="mute">The radar shows only categories that have data. Missing categories are left out, never scored as zero.</p>
+  <svg id="radar" viewBox="0 0 240 215" width="100%" style="max-width:320px" role="img" aria-label="Radar chart of category scores"></svg>
+  <p class="mute" id="radarnote" style="margin:0"></p>
 </div>
-<div class="card" style="margin-top:14px">
+<div class="card">
   <h3>Where the analogy holds, and where it breaks down</h3>
-
-  <p class="mute">
-    No Earth site can reproduce every condition of the Moon or Mars.
-    Earth cannot reproduce reduced gravity, the lunar vacuum, the thin
-    Martian atmosphere or the radiation environments. A high similarity
-    score therefore means similar values for the selected measurements,
-    not that the place is a proven analogue.
-  </p>
-
+  <p class="mute">No Earth site can reproduce every condition of the Moon or Mars. Earth cannot reproduce reduced gravity, the lunar vacuum, the thin Martian atmosphere or the radiation environments. A high similarity score therefore means similar values for the selected measurements, not that the place is a proven analogue.</p>
   <div id="why"></div>
-</div>
-<div class="card" style="margin-top:14px"><h3>Data (JSON)</h3><p class="mute" style="margin-top:0">Import: paste data and press Apply. Export: press Copy current data, then paste it into a file. Use null for a value that is not available. Confidence: measured, literature, unverified or demo.</p><textarea id="json" spellcheck="false" aria-label="JSON data"></textarea><div class="row"><button class="pri" id="apply" type="button">Apply data</button><button id="exp" type="button">Copy current data</button><button id="expc" type="button">Show comparison result</button></div><div id="msg" class="mute"></div></div>
+</div></div>
+<div class="card" style="margin-top:14px"><h3>Metrics</h3><div class="tw"><table id="tbl"></table></div><div id="lim"></div><div id="notes" style="margin-top:10px"></div></div>
+<div class="card" style="margin-top:14px"><h3>Data (JSON)</h3><p class="mute" style="margin-top:0">Import: paste data and press Apply (this session only). Export: press Copy current data, then paste it into a file. Use null for a value that is not available. Confidence: measured, literature, unverified or demo.</p><textarea id="json" spellcheck="false" aria-label="JSON data"></textarea><div class="row"><button class="pri" id="apply" type="button">Apply data</button><button id="exp" type="button">Copy current data</button><button id="expc" type="button">Show comparison result</button></div><div id="msg" class="mute"></div></div>
 </section>
 
 <section id="habitat">
@@ -150,9 +145,9 @@ comparison targets. Their boundaries are not final</p>
 <section id="method">
 <h2>Methodology &amp; Data</h2>
 <div class="g2">
-<div class="card"><h3>Approach</h3><p>Analogue sites are Earth locations that share selected characteristics with a target on another world, so methods can be tested before flight. We compare four categories: Terrain (T), Geology (G), Environment (E) and Habitat potential (H).</p><p>Terrain uses three numbers (mean slope, relief, roughness). For each, similarity is 100 × (1 − |a − b| / max(a, b)), and T is the mean of the available ones. G, E and H are expert profile scores from 0 to 100, with similarity 100 − |a − b|.</p><p style="margin:0">The total is the weighted mean of the categories that have data. Weights are normalised to 100% and are a judgement call, so the user can change them.</p></div>
-<div class="card"><h3>Confidence labels</h3><ul><li><span class="badge c-measured">measured</span> derived by us from a dataset</li><li><span class="badge c-literature">literature</span> taken from a cited publication</li><li><span class="badge c-unverified">unverified</span> not yet confirmed</li><li><span class="badge c-demo">demo</span> placeholder, not a result</li></ul><h3 style="margin-top:14px">Limitations</h3><ul><li>A high score means similar numbers, not proven analogue suitability.</li><li>Datasets differ in resolution, so values must be resampled to a common scale before comparison.</li><li>Orbital imagery cannot show cave interiors or exact rock chemistry.</li><li>G, E and H scores are subjective until backed by sources.</li></ul></div></div>
-<div class="card" style="margin-top:14px"><h3>Data sources (none integrated yet)</h3><div class="tw"><table><tr><th>Source</th><th>Planned use</th><th>Status</th></tr>
+<div class="card"><h3>Approach</h3><p>Analogue sites are Earth locations that share selected characteristics with a target on another world, so methods can be tested before flight. We compare five categories: Terrain, Geology, Environment, Resources and Operations.</p><p>Terrain is built from the overlap of slope distributions, the ratio of relief (p95 − p5) and slope spread. Operations uses the share of area with slope below 15°. A numeric parameter scores 100 × (1 − |Earth − Planet| / reference range). List parameters (landforms, processes) use Jaccard similarity. Only parameters with Basis = Observed enter the total; Basis = Hypothesis is shown separately.</p><p style="margin:0">The total is the weighted mean of the categories that have data. Weights are normalised to 100% and are a team judgement. The sliders let the user change them, and the analysis file reports how much the total moves when each weight changes by 20%.</p></div>
+<div class="card"><h3>Confidence labels</h3><ul><li><span class="badge c-measured">measured</span> derived by us from a dataset</li><li><span class="badge c-literature">literature</span> taken from a cited publication</li><li><span class="badge c-unverified">unverified</span> not yet confirmed</li><li><span class="badge c-demo">demo</span> placeholder, not a result</li></ul><h3 style="margin-top:14px">Limitations</h3><ul><li>A high score means similar numbers, not proven analogue suitability.</li><li>Datasets differ in resolution, so values must be resampled to a common scale before comparison.</li><li>Orbital imagery cannot show cave interiors or exact rock chemistry.</li><li>Environment and Resources currently have little or no data, so all results are Incomplete and cannot be compared directly with complete results.</li><li>The Moon and Mars DEMs are placeholders (demo), so every pair result is labelled Demo.</li></ul></div></div>
+<div class="card" style="margin-top:14px"><h3>Data sources (none integrated yet)</h3><p class="mute" style="margin-top:0">No sources file (sources.csv) was provided, so this table is unchanged. Earth terrain values in the Earth Explorer are derived from NASADEM (NASA/LP DAAC) at 200 m; its status here will be set when a sources file is supplied.</p><div class="tw"><table><tr><th>Source</th><th>Planned use</th><th>Status</th></tr>
 <tr><td><a href="https://pds.nasa.gov" target="_blank" rel="noopener">NASA Planetary Data System</a></td><td>LOLA (Moon) and MOLA (Mars) topography</td><td class="part">not integrated</td></tr>
 <tr><td><a href="https://astrogeology.usgs.gov" target="_blank" rel="noopener">USGS Astrogeology</a></td><td>Planetary geologic maps</td><td class="part">not integrated</td></tr>
 <tr><td><a href="https://trek.nasa.gov" target="_blank" rel="noopener">NASA Trek</a></td><td>Planetary map layers</td><td class="part">not integrated</td></tr>
@@ -163,101 +158,211 @@ comparison targets. Their boundaries are not final</p>
 <section id="about"><h2>About the Project</h2><p class="lead">AETHELGEO is a student team project for the NASA Space Apps Challenge 2026, challenge “Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars”. All current numbers are demo values and are not scientific results. What we built during the hackathon: We developed the research and comparison content of our pre-existing interface prototype by bringing together geological studies, regional geological maps and Earth observation references for Dashkasan, Goygol, the Ganja surroundings and Gobustan. Our research drew on materials from the Institute of Geology and Geophysics of AMEA, published studies on the Dashkasan skarn-iron deposits, official Azerbaijani geological and environmental sources, and satellite imagery from Copernicus Sentinel-2 and Google Earth. For planetary context, we consulted NASA and USGS resources, including lunar and Martian terrain references and Mars orbital imagery. We also integrated our Blender-created 3D habitat model into the website and clarified the comparison methodology, data reliability labels and scientific limitations. Pre-existing: the initial website interface prototype. AI tools assisted with code and drafting.</p></section>
 <footer>Conceptual research prototype. Not affiliated with or endorsed by NASA.</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 var N=null;
-var DATA={demo:true,weights:{T:35,G:30,E:20,H:15},
-earth:{
-qobustan:{name:"Qobustan mud volcanoes",lat:40.07,lon:49.4,metrics:{slope_mean_deg:6,relief_m:300,roughness_m:12},scores:{G:55,E:45,H:30},conf:{T:"demo",G:"demo",E:"demo",H:"demo"},note:"Mud volcano terrain. Cite literature on Martian mud volcanism before claiming any link."},
-dashkasan:{name:"Dashkasan",lat:40.52,lon:46.08,metrics:{slope_mean_deg:18,relief_m:1400,roughness_m:45},scores:{G:70,E:55,H:40},conf:{T:"demo",G:"demo",E:"demo",H:"demo"},note:"Iron ore and mountain relief."},
-goygol:{name:"Goygol",lat:40.58,lon:46.32,metrics:{slope_mean_deg:22,relief_m:1800,roughness_m:60},scores:{G:50,E:60,H:35},conf:{T:"demo",G:"demo",E:"demo",H:"demo"},note:"Mountain relief around a landslide-dammed lake."},
-ganja_caves:{name:"Ganja caves",lat:40.68,lon:46.36,metrics:{slope_mean_deg:14,relief_m:200,roughness_m:30},scores:{G:40,E:50,H:65},conf:{T:"demo",G:"unverified",E:"demo",H:"unverified"},note:"Coordinates and origin of the caves are not confirmed. Not shown to be a lava tube."}},
-planet:{
-jezero:{name:"Jezero Crater (Mars)",lat:18.4,lon:77.7,metrics:{slope_mean_deg:9,relief_m:500,roughness_m:20},scores:{G:65,E:40,H:45},conf:{T:"demo",G:"demo",E:"demo",H:"demo"},note:"Ancient lake basin with a river delta.",why:"General knowledge, to be verified against sources: the crater held a lake in the past and is where the Perseverance rover landed, so its geology is unusually well studied."},
-shackleton:{name:"Shackleton rim (Moon)",lat:-89.9,lon:129.2,metrics:{slope_mean_deg:15,relief_m:4000,roughness_m:35},scores:{G:50,E:20,H:60},conf:{T:"demo",G:"demo",E:"demo",H:"demo"},note:"Crater rim at the lunar south pole.",why:"General knowledge, to be verified against sources: it lies at the south pole, where some terrain has near-constant sunlight and nearby craters are permanently shadowed, which matters for power and possible ice."}}};
-var DEF={T:35,G:30,E:20,H:15},NM={T:"Terrain",G:"Geology",E:"Environment",H:"Habitat potential"},K=["T","G","E","H"],MK=[["Mean slope (deg)","slope_mean_deg"],["Relief (m)","relief_m"],["Roughness (m)","roughness_m"]];
-var RANK={measured:0,literature:1,unverified:2,demo:3},W=Object.assign({},DEF),LAST=null,PT="jezero";
+/* ---------- Config (no secrets in the repository) ---------- */
+var CFG={
+ DATA:"data/",
+ STADIA_KEY:"", /* optional: a Stadia Maps key for the Stamen Terrain basemap. Empty = OpenTopoMap. */
+ /* NASA Trek layers. Layer names, file extension and native zoom must be checked in a browser. */
+ TREK:{
+  Moon:{url:"https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/{z}/{y}/{x}.jpg",nz:7,attr:"Moon: LRO WAC mosaic, NASA/GSFC/Arizona State University, via NASA Trek"},
+  Mars:{url:"https://trek.nasa.gov/tiles/Mars/EQ/Mars_MGS_MOLA_ClrShade_merge_global_463m/1.0.0/default/default028mm/{z}/{y}/{x}.jpg",nz:6,attr:"Mars: MOLA colour shaded relief, NASA/MOLA Science Team, via NASA Trek"}
+ }
+};
+/* Results use AZ_DASHKESAN_01 and AZ_GOBUSTAN_01; the geo files use AZ_DASKESEN_01 and AZ_QOBUSTAN_01.
+   The team confirmed these are the same sites. */
+var ALIAS={AZ_DASHKESAN_01:"AZ_DASKESEN_01",AZ_GOBUSTAN_01:"AZ_QOBUSTAN_01"};
+var STATKEY={AZ_QOBUSTAN_01:"qobustan",AZ_GOYGOL_01:"goygol",AZ_DASKESEN_01:"daskesen"};
+var SNAME={AZ_QOBUSTAN_01:"Qobustan mud volcanoes",AZ_GOYGOL_01:"Goygol",AZ_DASKESEN_01:"Dashkasan"};
+var CATS=["Terrain","Geology","Environment","Resources","Operations"];
+var CAT_DEF_W={Terrain:25,Geology:25,Environment:20,Resources:15,Operations:15};
+var PNAME={Mars:"Mars (demo DEM)",Moon:"Moon (demo DEM)"};
+var PLABEL={Slope_distribution:"Slope distribution overlap",Relief_p95_p5_m:"Relief (p95 \u2212 p5)",Slope_std_deg:"Slope std",
+ "Traversable_area_slope<15deg_pct":"Traversable area (slope < 15\u00b0)",Landform_types:"Landform types",Formation_process:"Formation process"};
+/* Existing demo entries kept from the original prototype (not in the data files). */
+var GANJA={id:"ganja_caves",name:"Ganja caves",lat:40.68,lon:46.36,demo:true,note:"Demo entry from the original prototype. Coordinates and origin of the caves are not confirmed, and not shown to be a lava tube. Not in the analysis data, so it has no comparison result."};
+var PLAN={
+ jezero:{name:"Jezero Crater (Mars)",body:"Mars",lat:18.4,lon:77.7,metrics:{slope_mean_deg:9,relief_m:500,roughness_m:20},note:"Ancient lake basin with a river delta.",why:"General knowledge, to be verified against sources: the crater held a lake in the past and is where the Perseverance rover landed, so its geology is unusually well studied."},
+ shackleton:{name:"Shackleton rim (Moon)",body:"Moon",lat:-89.9,lon:129.2,metrics:{slope_mean_deg:15,relief_m:4000,roughness_m:35},note:"Crater rim at the lunar south pole.",why:"General knowledge, to be verified against sources: it lies at the south pole, where some terrain has near-constant sunlight and nearby craters are permanently shadowed, which matters for power and possible ice."}};
+var MK=[["Mean slope (deg)","slope_mean_deg"],["Relief (m)","relief_m"],["Roughness (m)","roughness_m"]];
+var SITES={},RES=[],META=null,STATS=null,DATA_ERR="",W=Object.assign({},CAT_DEF_W),LAST=null,EP="",PT="jezero";
+
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function nn(x){return typeof x==="number"&&isFinite(x)}
-function badge(c){return '<span class="badge c-'+(c||"none")+'">'+(c||"no label")+'</span>'}
+function badge(c){c=c?String(c).toLowerCase():"";return '<span class="badge c-'+(c||"none")+'">'+(c||"no label")+'</span>'}
 function val(x){return nn(x)?x:"no data"}
-function simM(a,b){var m=Math.max(a,b);return m===0?100:100*(1-Math.abs(a-b)/m)}
-function worst(a,b,k){var x=a.conf[k],y=b.conf[k];if(!(x in RANK))return y;if(!(y in RANK))return x;return RANK[x]>=RANK[y]?x:y}
-function calc(a,b){
-var parts={},det={};
-var tv=[];MK.forEach(function(m){var x=a.metrics[m[1]],y=b.metrics[m[1]];if(nn(x)&&nn(y)){var s=simM(x,y);tv.push(s);det[m[1]]=s}else det[m[1]]=N});
-parts.T=tv.length?tv.reduce(function(s,v){return s+v},0)/tv.length:N;parts.Tn=tv.length;
-["G","E","H"].forEach(function(k){var x=a.scores[k],y=b.scores[k];parts[k]=(nn(x)&&nn(y))?100-Math.abs(x-y):N});
-var sum=0,acc=0,miss=[];K.forEach(function(k){if(parts[k]===N)miss.push(k);else{sum+=W[k];acc+=parts[k]*W[k]}});
-var tot=sum>0?acc/sum:N;if(parts.T!==N&&parts.Tn<3&&miss.indexOf("T")<0)miss.push("T (partial)");
-return{parts:parts,det:det,tot:tot,miss:miss}}
-function card(s,col){var h='<h3 style="color:var(--'+col+')">'+esc(s.name)+'</h3><p class="mute" style="margin:0 0 8px">Coordinates: '+s.lat+', '+s.lon+'</p><div class="tw"><table>';
-MK.forEach(function(m){h+='<tr><td>'+m[0]+'</td><td>'+val(s.metrics[m[1]])+'</td></tr>'});
-h+='<tr><td>Terrain data</td><td>'+badge(s.conf.T)+'</td></tr>';
-["G","E","H"].forEach(function(k){h+='<tr><td>'+NM[k]+' profile</td><td>'+val(s.scores[k])+' '+badge(s.conf[k])+'</td></tr>'});
-return h+'</table></div><p class="mute">'+esc(s.note||"")+'</p>'+(DATA.demo?'<div class="warn">Demo values. Not scientific results.</div>':"")}
-function fillSel(sel,o){var v=sel.value;sel.innerHTML="";Object.keys(o).forEach(function(k){var e=document.createElement("option");e.value=k;e.textContent=o[k].name;sel.appendChild(e)});if(o[v])sel.value=v}
-var EP="";
-function earthMap(){var o=DATA.earth,ks=Object.keys(o),la=ks.map(function(k){return o[k].lat}),lo=ks.map(function(k){return o[k].lon});
-var x0=Math.min.apply(0,lo)-0.8,x1=Math.max.apply(0,lo)+0.8,y0=Math.min.apply(0,la)-0.4,y1=Math.max.apply(0,la)+0.4,h='<rect x="0" y="0" width="400" height="270" fill="#07101f" rx="8"/>';
-ks.forEach(function(k){var s=o[k],x=20+360*(s.lon-x0)/(x1-x0),y=250-230*(s.lat-y0)/(y1-y0);
-h+='<g class="pin" tabindex="0" role="button" aria-label="'+esc(s.name)+'" data-k="'+k+'"><circle cx="'+x+'" cy="'+y+'" r="'+(k===EP?9:7)+'" fill="var(--cy)" stroke="'+(k===EP?"#fff":"none")+'" stroke-width="2"/><text x="'+(x+12)+'" y="'+(y+4)+'">'+esc(s.name)+'</text></g>'});
-h+='<text x="8" y="262">lon '+x0.toFixed(1)+' to '+x1.toFixed(1)+', lat '+y0.toFixed(1)+' to '+y1.toFixed(1)+'</text>';
-$("emap").innerHTML=h;$("emap").querySelectorAll(".pin").forEach(function(g){var f=function(){pickE(g.getAttribute("data-k"))};g.onclick=f;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}})}
-function pickE(k){if(!DATA.earth[k])k=Object.keys(DATA.earth)[0];EP=k;earthMap();$("einfo").innerHTML=card(DATA.earth[k],"cy")+'<button class="pri" id="useE" type="button">Use in comparison</button>';$("useE").onclick=function(){$("eSel").value=k;go("compare")}}
-function pickP(k){if(!DATA.planet[k])k=Object.keys(DATA.planet)[0];PT=k;var s=DATA.planet[k];
-$("ptabs").innerHTML="";Object.keys(DATA.planet).forEach(function(id){var b=document.createElement("button");b.type="button";b.textContent=DATA.planet[id].name;if(id===k)b.className="on";b.onclick=function(){pickP(id)};$("ptabs").appendChild(b)});
-$("pinfo").innerHTML=card(s,"or")+'<button class="pri" id="useP" type="button">Use in comparison</button>';$("useP").onclick=function(){$("pSel").value=k;go("compare")};
-var body=/Moon/.test(s.name)?"Moon":"Mars";$("pph").innerHTML=body+' terrain imagery not loaded.<br>Placeholder: real maps need LOLA/MOLA data or NASA Trek tiles, which are not integrated yet.';
-$("pwhy").textContent=s.why||"No description provided for this site."}
+function r1(x){return nn(x)?x.toFixed(1):"n/a"}
+function fv(x){if(nn(x))return String(Math.round(x*100)/100);if(typeof x==="string")return esc(x.replace(/;/g,"; "));return '<span class="c-none">n/a</span>'}
+function pl(p){return PLABEL[p]||p.replace(/_/g," ")}
+/* Notes in the data files are in Azerbaijani; translated here for the English interface. */
+function en(s){var m;if(typeof s!=="string")return s;
+ if((m=s.match(/^Planet DEM-i (\d+)x kobudla\u015fd\u0131r\u0131ld\u0131 \((\d+) m\)$/)))return"Planet DEM coarsened "+m[1]+"x ("+m[2]+" m)";
+ if(/^DEM sah\u0259l\u0259rinin \u00f6l\u00e7\u00fcs\u00fc 2x-d\u0259n \u00e7ox f\u0259rql\u0259nir/.test(s))return"DEM areas differ in size by more than 2x: the relief comparison may be affected";
+ if((m=s.match(/^Buraxıldı \(m\u0259lumat yoxdur\): (.+)$/)))return"Skipped (no data): "+m[1];
+ if((m=s.match(/^Buraxıldı \(Earth_Items v\u0259 ya Planet_Items bo\u015fdur\): (.+)$/)))return"Skipped (Earth_Items or Planet_Items is empty): "+m[1];
+ return s+" (original text, not translated)"}
+var META_NOTE="The overall score only expresses agreement on the selected parameters. Incomplete results must not be compared directly with complete results.";
+function sid(resultId){return ALIAS[resultId]||resultId}
+function rid(siteId){var k=Object.keys(ALIAS).filter(function(a){return ALIAS[a]===siteId})[0];return k||siteId}
+function resFor(siteId,planet){return RES.filter(function(r){return sid(r.Site_ID)===siteId&&r.Planet_Target===planet})[0]}
+
+/* ---------- Data loading ---------- */
+function getJSON(f){return fetch(CFG.DATA+f).then(function(r){if(!r.ok)throw new Error(f+" HTTP "+r.status);return r.json()})}
+function build(geo,res,stats){
+ STATS=stats;META=res.meta;RES=res.results;
+ geo.features.forEach(function(f){var id=f.properties.id,s=SITES[id]||(SITES[id]={id:id,name:SNAME[id]||id});
+  if(f.properties.kind==="earth_aoi")s.poly=f;
+  if(f.properties.kind==="center"){s.lon=f.geometry.coordinates[0];s.lat=f.geometry.coordinates[1]}});
+ W=Object.assign({},META&&META.weights?Object.keys(META.weights).reduce(function(o,k){o[k]=Math.round(META.weights[k]*100);return o},{}):CAT_DEF_W)}
+function fallbackSites(){/* only when data files cannot be loaded: demo coordinates from the original prototype */
+ SITES={AZ_QOBUSTAN_01:{id:"AZ_QOBUSTAN_01",name:"Qobustan mud volcanoes",lat:40.07,lon:49.4},AZ_DASKESEN_01:{id:"AZ_DASKESEN_01",name:"Dashkasan",lat:40.52,lon:46.08},AZ_GOYGOL_01:{id:"AZ_GOYGOL_01",name:"Goygol",lat:40.58,lon:46.32}}}
+
+/* ---------- Earth Explorer ---------- */
+function earthList(){var a=Object.keys(SITES).map(function(k){return SITES[k]});a.push(GANJA);return a}
+function earthMap(){var o=earthList(),la=o.map(function(s){return s.lat}),lo=o.map(function(s){return s.lon});
+ var x0=Math.min.apply(0,lo)-0.8,x1=Math.max.apply(0,lo)+0.8,y0=Math.min.apply(0,la)-0.4,y1=Math.max.apply(0,la)+0.4,h='<rect x="0" y="0" width="400" height="270" fill="#07101f" rx="8"/>';
+ o.forEach(function(s){var x=20+360*(s.lon-x0)/(x1-x0),y=250-230*(s.lat-y0)/(y1-y0),k=s.id;
+  h+='<g class="pin" tabindex="0" role="button" aria-label="'+esc(s.name)+'" data-k="'+k+'"><circle cx="'+x+'" cy="'+y+'" r="'+(k===EP?9:7)+'" fill="'+(s.demo?"var(--or)":"var(--cy)")+'" stroke="'+(k===EP?"#fff":"none")+'" stroke-width="2"/><text x="'+(x+12)+'" y="'+(y+4)+'">'+esc(s.name)+'</text></g>'});
+ h+='<text x="8" y="262">lon '+x0.toFixed(1)+' to '+x1.toFixed(1)+', lat '+y0.toFixed(1)+' to '+y1.toFixed(1)+'</text>';
+ $("emap").innerHTML=h;$("emap").querySelectorAll(".pin").forEach(function(g){var f=function(){pickE(g.getAttribute("data-k"))};g.onclick=f;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}})}
+function earthCard(s){
+ if(s.demo)return '<h3 class="e" style="color:var(--or)">'+esc(s.name)+'</h3><p class="mute" style="margin:0 0 8px">Coordinates: '+s.lat+', '+s.lon+' '+badge("demo")+'</p><p class="mute">'+esc(s.note)+'</p><div class="warn">Demo entry. Not scientific results.</div>';
+ var st=STATS&&STATS[STATKEY[s.id]],h='<h3 style="color:var(--cy)">'+esc(s.name)+'</h3><p class="mute" style="margin:0 0 8px">Centre: '+s.lat+', '+s.lon+' &middot; ID '+esc(s.id)+'</p>';
+ if(st){var rows=[["Elevation range (m)",r1(st.z_min)+" to "+r1(st.z_max)],["Relief (m)",r1(st.relief_m)],["Mean slope (deg)",r1(st.slope_mean)],["Slope std (deg)",r1(st.slope_std)],["Area with slope below 10\u00b0 (%)",r1(st.pct_below_10deg)],["DEM resolution (m)",st.resolution_m]];
+  h+='<div class="tw"><table>';rows.forEach(function(r){h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+badge(null)+'</td></tr>'});h+='</table></div><p class="mute">Derived from NASADEM (NASA/LP DAAC) at 200 m. The data files give no reliability label for these values, so none is shown.</p>'}
+ else h+='<div class="warn">No terrain statistics available for this site in the data files.</div>';
+ var rs=RES.filter(function(r){return sid(r.Site_ID)===s.id});
+ if(rs.length){h+='<h3 style="margin-top:12px">Comparison results</h3><div class="tw"><table><tr><th>Target</th><th>Score</th><th>Status</th><th>Label</th></tr>';
+  rs.forEach(function(r){h+='<tr><td>'+esc(PNAME[r.Planet_Target]||r.Planet_Target)+'</td><td>'+r1(r.Overall)+'</td><td>'+esc(r.Status)+'</td><td>'+badge(r.Confidence)+'</td></tr>'});h+='</table></div>'}
+ else h+='<p class="mute">No comparison results for this site in the data files.</p>';
+ return h+'<div class="warn">Comparison results are Demo: the Moon and Mars DEMs are placeholders.</div>'}
+function pickE(k){if(!SITES[k]&&k!==GANJA.id)k=Object.keys(SITES)[0];EP=k;var s=k===GANJA.id?GANJA:SITES[k];
+ earthMap();styleEarth();
+ $("einfo").innerHTML=earthCard(s)+(s.demo?"":'<button class="pri" id="useE" type="button">Use in comparison</button>');
+ if(!s.demo)$("useE").onclick=function(){$("eSel").value=k;go("compare")}}
+var EMAP=null,ELAY={};
+function styleEarth(){Object.keys(ELAY).forEach(function(k){var on=k===EP;ELAY[k].setStyle({color:on?"#ffffff":"#22d3ee",weight:on?3:2,fillOpacity:on?.28:.12})})}
+function initEarthMap(){
+ if(!window.L)return false;
+ try{
+  EMAP=L.map("eleaf",{scrollWheelZoom:false});
+  var base,loaded=0;
+  if(CFG.STADIA_KEY){base=L.tileLayer("https://tiles.stadiamaps.com/tiles/stamen_terrain/{z}/{x}/{y}{r}.png?api_key="+encodeURIComponent(CFG.STADIA_KEY),{maxZoom:18,attribution:'&copy; <a href="https://stadiamaps.com/">Stadia Maps</a> &copy; <a href="https://stamen.com/">Stamen Design</a> &copy; <a href="https://openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'})}
+  else{base=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,subdomains:"abc",attribution:'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'})}
+  base.on("tileload",function(){loaded++});base.addTo(EMAP);
+  EMAP.setView([40.3,47.2],7);
+  $("emapnote").textContent="Loading site outlines...";
+  setTimeout(function(){if(!loaded){$("emap").style.display="";$("emapnote").textContent="Basemap tiles could not be loaded, so the schematic plot is shown as well."}},8000);
+  return true}catch(e){return false}}
+
+/* ---------- Moon & Mars Explorer ---------- */
+var PMAP=null,PBASE=null,PMARK={},PBODY="";
+function pcard(s){var h='<h3 style="color:var(--or)">'+esc(s.name)+'</h3><p class="mute" style="margin:0 0 8px">Coordinates: '+s.lat+', '+s.lon+' (approximate)</p><div class="tw"><table>';
+ MK.forEach(function(m){h+='<tr><td>'+m[0]+'</td><td>'+val(s.metrics[m[1]])+' '+badge("demo")+'</td></tr>'});
+ return h+'</table></div><p class="mute">'+esc(s.note)+'</p><div class="warn">Demo values. Candidate comparison target, not a final selection. No boundary data is available yet.</div>'}
+function setBody(b){if(!PMAP||PBODY===b)return;PBODY=b;if(PBASE)PMAP.removeLayer(PBASE);var c=CFG.TREK[b],loaded=0,err=0;
+ PBASE=L.tileLayer(c.url,{tileSize:256,noWrap:true,maxNativeZoom:c.nz,maxZoom:c.nz+1,minZoom:0,attribution:c.attr+" (NASA imagery; not endorsed by NASA)"});
+ PBASE.on("tileload",function(){loaded++});PBASE.on("tileerror",function(){err++});PBASE.addTo(PMAP);
+ $("pph").style.display="none";
+ setTimeout(function(){if(PBODY===b&&!loaded){$("pph").style.display="";$("pph").innerHTML=b+' tiles could not be loaded from NASA Trek ('+err+' errors). The layer name or tile path may need checking.'}},8000)}
+function initPlanetMap(){
+ if(!window.L)return false;
+ try{PMAP=L.map("pmap",{crs:L.CRS.EPSG4326,center:[0,0],zoom:1,minZoom:0,maxZoom:7,maxBounds:[[-90,-180],[90,180]],scrollWheelZoom:false,worldCopyJump:false});
+  Object.keys(PLAN).forEach(function(k){var s=PLAN[k];PMARK[k]=L.circleMarker([s.lat,s.lon],{radius:8,color:"#fff",weight:2,fillColor:"#f59e0b",fillOpacity:.9}).addTo(PMAP).bindTooltip(s.name);PMARK[k].on("click",function(){pickP(k)})});
+  return true}catch(e){return false}}
+function pickP(k){if(!PLAN[k])k="jezero";PT=k;var s=PLAN[k];
+ $("ptabs").innerHTML="";Object.keys(PLAN).forEach(function(id){var b=document.createElement("button");b.type="button";b.textContent=PLAN[id].name;if(id===k)b.className="on";b.onclick=function(){pickP(id)};$("ptabs").appendChild(b)});
+ $("pinfo").innerHTML=pcard(s)+'<button class="pri" id="useP" type="button">Compare '+s.body+' results</button>';
+ $("useP").onclick=function(){$("pSel").value=s.body;go("compare")};
+ if(PMAP){setBody(s.body);PMAP.setView([s.lat,s.lon],s.body==="Moon"?2:3);Object.keys(PMARK).forEach(function(i){PMARK[i].setStyle({fillColor:i===k?"#f59e0b":"#8da2bd"})})}
+ else{$("pph").style.display="";$("pph").innerHTML=s.body+' terrain imagery not loaded.<br>Placeholder: the interactive map needs the Leaflet library and NASA Trek tiles.'}
+ $("pwhy").textContent=s.why||"No description provided for this site."}
+
+/* ---------- Site Comparison ---------- */
 function go(id){$("compare").scrollIntoView();if(id!=="compare")$(id).scrollIntoView();render()}
-function sliders(){var h="";K.forEach(function(k){h+='<label for="w'+k+'" class="w"><span>'+NM[k]+'</span><span id="wv'+k+'"></span></label><input type="range" id="w'+k+'" min="0" max="100" value="'+W[k]+'">'});$("sliders").innerHTML=h;K.forEach(function(k){$("w"+k).oninput=function(){W[k]=+this.value;render()}})}
-function ind(s){return s===N?'<span class="c-none">no data</span>':s>=75?'<span class="sim">similar</span>':s>=50?'<span class="part">partly similar</span>':'<span class="dif">different</span>'}
+function defaultW(){return CATS.every(function(c){return W[c]===CAT_DEF_W[c]||(META&&META.weights&&Math.round(META.weights[c]*100)===W[c])})}
+function sliders(){var h="";CATS.forEach(function(k){h+='<label for="w'+k+'" class="w"><span>'+k+'</span><span id="wv'+k+'"></span></label><input type="range" id="w'+k+'" min="0" max="100" value="'+W[k]+'">'});$("sliders").innerHTML=h;CATS.forEach(function(k){$("w"+k).oninput=function(){W[k]=+this.value;render()}})}
+function calc(r){var sum=0,acc=0,all=0,miss=[];CATS.forEach(function(c){var s=r.Category_scores[c];all+=W[c];if(nn(s)){sum+=W[c];acc+=s*W[c]}else miss.push(c)});return{tot:sum>0?acc/sum:N,cov:all>0?100*sum/all:N,miss:miss}}
+function ind(s){return s===N||s===undefined?'<span class="c-none">no data</span>':s>=75?'<span class="sim">similar</span>':s>=50?'<span class="part">partly similar</span>':'<span class="dif">different</span>'}
+function paramLine(p){return '<li><b>'+esc(pl(p.Parameter))+'</b> ('+esc(p.Category)+'): score '+r1(p.Score)+(nn(p.Earth_Value)||nn(p.Planet_Value)?', Earth '+fv(p.Earth_Value)+' vs planet '+fv(p.Planet_Value)+(p.Unit&&p.Unit!=="% overlap"&&p.Unit!=="Jaccard"?' '+esc(p.Unit):""):"")+'</li>'}
 function render(){
-var a=DATA.earth[$("eSel").value],b=DATA.planet[$("pSel").value];if(!a||!b)return;
-var r=calc(a,b),tot=W.T+W.G+W.E+W.H||1;LAST={earth:$("eSel").value,planet:$("pSel").value,weights:Object.assign({},W),result:r};
-K.forEach(function(k){$("wv"+k).textContent=Math.round(100*W[k]/tot)+"%"});
-var cf=K.map(function(k){return worst(a,b,k)}).filter(function(x){return x in RANK}),wc=cf.length?cf.reduce(function(m,x){return RANK[x]>RANK[m]?x:m}):"none";
-var h='<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><div><div class="big">'+(r.tot===N?"n/a":Math.round(r.tot))+'</div><div class="mute">of 100</div></div><div><b class="e">'+esc(a.name)+'</b><br><span class="mute">compared with</span><br><b class="p">'+esc(b.name)+'</b><br>'+badge(wc)+' <span class="mute">lowest confidence used</span></div></div>';
-if(r.miss.length)h+='<div class="warn">Incomplete: missing data for '+r.miss.join(", ")+'. Those parts are left out of the total, not scored as zero.</div>';
-if(wc==="demo"||wc==="unverified")h+='<div class="warn">This score uses '+wc+' inputs. It is not a validated scientific conclusion.</div>';
-K.forEach(function(k){var p=r.parts[k],c=worst(a,b,k);h+='<div class="bt"><span>'+NM[k]+' '+badge(c)+(k==="T"&&r.parts.Tn&&r.parts.Tn<3?' <span class="mute">('+r.parts.Tn+' of 3 metrics)</span>':"")+'</span><span>'+(p===N?"no data":Math.round(p)+" / 100")+'</span></div><div class="track"><div class="fill" style="width:'+(p===N?0:p)+'%"></div></div>'});
-$("res").innerHTML=h;
-var mb="";MK.forEach(function(m){var x=a.metrics[m[1]],y=b.metrics[m[1]],mx=Math.max(nn(x)?x:0,nn(y)?y:0)||1;
-mb+='<div class="bt"><span>'+m[0]+'</span><span>'+ind(r.det[m[1]])+'</span></div><div class="track" title="Earth"><div class="fill" style="width:'+(nn(x)?100*x/mx:0)+'%"></div></div><div class="track" style="margin-top:3px" title="Planet"><div class="fill" style="width:'+(nn(y)?100*y/mx:0)+'%;background:var(--or)"></div></div><div class="mute">'+val(x)+' (Earth, blue) vs '+val(y)+' (planet, orange)</div>'});
-$("mbars").innerHTML=mb;
-var cx=120,cy=100,R=70,pts=[],ax="";K.forEach(function(k,i){var an=-Math.PI/2+i*Math.PI/2,f=(r.parts[k]===N?0:r.parts[k])/100;ax+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+Math.cos(an)*R)+'" y2="'+(cy+Math.sin(an)*R)+'" stroke="var(--line)"/><text x="'+(cx+Math.cos(an)*(R+16))+'" y="'+(cy+Math.sin(an)*(R+16)+4)+'" text-anchor="middle">'+NM[k]+'</text>';pts.push((cx+Math.cos(an)*R*f).toFixed(1)+","+(cy+Math.sin(an)*R*f).toFixed(1))});
-$("radar").innerHTML='<circle cx="120" cy="100" r="35" fill="none" stroke="var(--line)"/><circle cx="120" cy="100" r="70" fill="none" stroke="var(--line)"/>'+ax+'<polygon points="'+pts.join(" ")+'" fill="var(--cy)" fill-opacity=".25" stroke="var(--cy)" stroke-width="2"/>';
-var t='<tr><th>Category</th><th class="e">'+esc(a.name)+'</th><th class="p">'+esc(b.name)+'</th><th>Similarity</th><th>Level</th></tr>';
-MK.forEach(function(m){t+='<tr><td>'+NM.T+': '+m[0]+'</td><td>'+val(a.metrics[m[1]])+'</td><td>'+val(b.metrics[m[1]])+'</td><td>'+(r.det[m[1]]===N?"no data":Math.round(r.det[m[1]]))+'</td><td>'+ind(r.det[m[1]])+'</td></tr>'});
-["G","E","H"].forEach(function(k){t+='<tr><td>'+NM[k]+' profile</td><td>'+val(a.scores[k])+'</td><td>'+val(b.scores[k])+'</td><td>'+(r.parts[k]===N?"no data":Math.round(r.parts[k]))+'</td><td>'+ind(r.parts[k])+'</td></tr>'});
-$("tbl").innerHTML=t;
-var w='<p style="margin-top:0">The total of '+(r.tot===N?"n/a":Math.round(r.tot))+' is the weighted mean of '+(4-r.miss.filter(function(x){return x.indexOf("(")<0}).length)+' of 4 categories, using the current weights.</p><ul>';
-var best=null,worstM=null;MK.forEach(function(m){var s=r.det[m[1]];if(s!==N){if(!best||s>best.s)best={s:s,m:m,};if(!worstM||s<worstM.s)worstM={s:s,m:m}}});
-if(best){w+='<li>Most similar terrain metric: '+best.m[0].toLowerCase()+' ('+val(a.metrics[best.m[1]])+' vs '+val(b.metrics[best.m[1]])+', similarity '+Math.round(best.s)+').</li>';if(worstM.m!==best.m)w+='<li>Least similar terrain metric: '+worstM.m[0].toLowerCase()+' ('+val(a.metrics[worstM.m[1]])+' vs '+val(b.metrics[worstM.m[1]])+', similarity '+Math.round(worstM.s)+').</li>'}else w+='<li>No terrain metrics are available for both sites.</li>';
-["G","E","H"].forEach(function(k){w+='<li>'+NM[k]+': '+(r.parts[k]===N?'no comparable data, so it is excluded.':'profile scores '+a.scores[k]+' and '+b.scores[k]+' differ by '+Math.abs(a.scores[k]-b.scores[k])+' points ('+worst(a,b,k)+' data).')+'</li>'});
-w+='</ul><p class="mute" style="margin-bottom:0">A high score means the listed numbers are close. It does not show that a site is a suitable analogue, which needs validated data and expert review.</p>';
-$("why").innerHTML=w}
-function validate(d){var e=[];if(!d||typeof d!=="object")throw new Error("Data must be a JSON object.");
-if(!d.earth||!d.planet||!Object.keys(d.earth).length||!Object.keys(d.planet).length)throw new Error('Needs non-empty "earth" and "planet" objects.');
-[["earth",d.earth],["planet",d.planet]].forEach(function(g){Object.keys(g[1]).forEach(function(id){var s=g[1][id],p=g[0]+"."+id+": ";
-if(!s||typeof s.name!=="string"||!s.name)e.push(p+"name is required.");
-if(!nn(s.lat)||s.lat<-90||s.lat>90)e.push(p+"lat must be a number from -90 to 90.");
-if(!nn(s.lon)||s.lon<-180||s.lon>180)e.push(p+"lon must be a number from -180 to 180.");
-if(!s.metrics||typeof s.metrics!=="object")e.push(p+"metrics object is required.");else MK.forEach(function(m){var v=s.metrics[m[1]];if(v!==N&&v!==undefined&&(!nn(v)||v<0))e.push(p+"metrics."+m[1]+" must be a number of 0 or more, or null.");if(v===undefined)e.push(p+"metrics."+m[1]+" is missing (use null if not available).")});
-if(!s.scores||typeof s.scores!=="object")e.push(p+"scores object is required.");else["G","E","H"].forEach(function(k){var v=s.scores[k];if(v===undefined)e.push(p+"scores."+k+" is missing (use null if not available).");else if(v!==N&&(!nn(v)||v<0||v>100))e.push(p+"scores."+k+" must be from 0 to 100, or null.")});
-if(!s.conf||typeof s.conf!=="object")e.push(p+"conf object is required.");else K.forEach(function(k){if(!(s.conf[k] in RANK))e.push(p+"conf."+k+" must be measured, literature, unverified or demo.")})})});
-if(d.weights){K.forEach(function(k){if(!nn(d.weights[k])||d.weights[k]<0)e.push("weights."+k+" must be a number of 0 or more.")})}
-if(e.length)throw new Error(e.slice(0,6).join(" ")+(e.length>6?" (+"+(e.length-6)+" more)":""))}
-function load(){fillSel($("eSel"),DATA.earth);fillSel($("pSel"),DATA.planet);if(DATA.weights)W=Object.assign({},DEF,DATA.weights);sliders();pickE(EP&&DATA.earth[EP]?EP:Object.keys(DATA.earth)[0]);pickP(DATA.planet[PT]?PT:Object.keys(DATA.planet)[0]);render();$("json").value=JSON.stringify(DATA,null,2)}
+ if(!META){$("res").innerHTML='<div class="warn">Comparison data could not be loaded ('+esc(DATA_ERR||"no data")+'). Open the site through a web server so that data/results_v2.json can be read.</div>';return}
+ var es=$("eSel").value,pt=$("pSel").value,a=SITES[es],r=resFor(es,pt),tw=0;CATS.forEach(function(k){tw+=W[k]});tw=tw||1;
+ CATS.forEach(function(k){$("wv"+k).textContent=Math.round(100*W[k]/tw)+"%"});
+ $("upd").textContent="Data generated: "+(META.generated?String(META.generated).replace("T"," ").slice(0,16):"date not given");
+ ["radar","tbl","why","notes"].forEach(function(i){$(i).innerHTML=""});
+ if(!r){LAST={earth:es,planet:pt,result:null};$("res").innerHTML='<div class="warn">No result for '+esc(a?a.name:es)+' and '+esc(PNAME[pt]||pt)+' exists in the data files. Nothing is estimated or filled in.</div>';return}
+ var c=calc(r),def=defaultW(),tot=def&&nn(r.Overall)?r.Overall:c.tot,cov=def&&nn(r.Coverage_pct)?r.Coverage_pct:c.cov;
+ LAST={earth:es,planet:pt,weights:Object.assign({},W),file_overall:r.Overall,recomputed_with_current_weights:c.tot,result:r};
+ var h='<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><div><div class="big">'+(tot===N?"n/a":Math.round(tot))+'</div><div class="mute">of 100'+(def?"":" (custom weights)")+'</div></div><div><b class="e">'+esc(a.name)+'</b><br><span class="mute">compared with</span><br><b class="p">'+esc(PNAME[pt]||pt)+'</b><br>'+badge(r.Confidence)+' <span class="mute">lowest confidence used</span></div></div>';
+ h+='<p class="mute" style="margin:8px 0 0">Status: <b>'+esc(r.Status)+'</b> &middot; coverage '+r1(cov)+'% of the weights</p>';
+ if(c.miss.length)h+='<div class="warn">Incomplete: no data for '+c.miss.join(", ")+'. These categories are left out of the total, not scored as zero.</div>';
+ if(String(r.Confidence).toLowerCase()==="demo"||String(r.Confidence).toLowerCase()==="unverified")h+='<div class="warn">This score uses '+esc(String(r.Confidence).toLowerCase())+' inputs (the Moon and Mars DEMs are placeholders). It is not a validated scientific conclusion.</div>';
+ CATS.forEach(function(k){var p=r.Category_scores[k],cf=r.Category_confidence&&r.Category_confidence[k];
+  h+='<div class="bt"><span>'+k+' '+(p===N?"":badge(cf))+'</span><span>'+(p===N?"No data":Math.round(p)+" / 100")+'</span></div><div class="track"><div class="fill" style="width:'+(p===N?0:p)+'%"></div></div>'});
+ $("res").innerHTML=h;
+ /* radar: only categories with data are plotted; with fewer than 3, points only */
+ var cx=120,cy=105,R=68,n=CATS.length,pts=[],ax="",dots="";
+ CATS.forEach(function(k,i){var an=-Math.PI/2+i*2*Math.PI/n,s=r.Category_scores[k],lx=cx+Math.cos(an)*(R+22),ly=cy+Math.sin(an)*(R+14)+4;
+  ax+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+Math.cos(an)*R)+'" y2="'+(cy+Math.sin(an)*R)+'" stroke="var(--line)"/><text x="'+lx+'" y="'+ly+'" text-anchor="middle">'+k+(s===N?" (no data)":"")+'</text>';
+  if(s!==N){var px=(cx+Math.cos(an)*R*s/100).toFixed(1),py=(cy+Math.sin(an)*R*s/100).toFixed(1);pts.push(px+","+py);dots+='<circle cx="'+px+'" cy="'+py+'" r="3.5" fill="var(--cy)"/>'}});
+ $("radar").innerHTML='<circle cx="120" cy="105" r="34" fill="none" stroke="var(--line)"/><circle cx="120" cy="105" r="68" fill="none" stroke="var(--line)"/>'+ax+(pts.length>=3?'<polygon points="'+pts.join(" ")+'" fill="var(--cy)" fill-opacity=".25" stroke="var(--cy)" stroke-width="2"/>':"")+dots;
+ $("radarnote").textContent=pts.length<3?"Fewer than 3 categories have data, so only points are shown (no polygon).":"";
+ /* parameter table */
+ var t='<tr><th>Category</th><th>Parameter</th><th class="e">Earth</th><th class="p">Planet</th><th>Score</th><th>Label</th><th>Basis</th></tr>',lim=[];
+ r.Parameters.forEach(function(p){var hyp=p.Basis==="Hypothesis";
+  t+='<tr><td>'+esc(p.Category)+'</td><td>'+esc(pl(p.Parameter))+'</td><td>'+fv(p.Earth_Value)+(p.Unit&&nn(p.Earth_Value)?' '+esc(p.Unit):"")+'</td><td>'+fv(p.Planet_Value)+(p.Unit&&nn(p.Planet_Value)?' '+esc(p.Unit):"")+'</td><td>'+r1(p.Score)+' '+ind(p.Score)+'</td><td>'+badge(p.Confidence)+'</td><td>'+(hyp?'<span class="part">Hypothesis, not in total</span>':esc(p.Basis||"n/a"))+'</td></tr>';
+  if(p.Limitation)lim.push('<li><b>'+esc(pl(p.Parameter))+':</b> '+esc(p.Limitation)+(p.Source_IDs?' <span class="mute">(sources: '+esc(p.Source_IDs.replace(/;/g,", "))+')</span>':"")+'</li>')});
+ $("tbl").innerHTML=t;$("lim").innerHTML=lim.length?'<h3 style="margin-top:12px">Limitations of individual parameters</h3><ul>'+lim.join("")+'</ul>':"";
+ /* holds / breaks down */
+ var w='';
+ if(r.Top_similarities&&r.Top_similarities.length)w+='<h3 class="sim" style="color:var(--ok)">Where the analogy holds (from the data)</h3><ul>'+r.Top_similarities.map(paramLine).join("")+'</ul>';
+ if(r.Top_differences&&r.Top_differences.length)w+='<h3 style="color:var(--bad);margin-top:10px">Where it breaks down (from the data)</h3><ul>'+r.Top_differences.map(paramLine).join("")+'</ul>';
+ if(r.Hypotheses&&r.Hypotheses.length)w+='<p class="mute">Hypothesis-level comparisons are listed separately and are not part of the total.</p>';
+ $("why").innerHTML=w;
+ var nt='';
+ if(r.Notes&&r.Notes.length)nt+='<h3>Notes from the analysis</h3><ul>'+r.Notes.map(function(x){return'<li>'+esc(en(x))+'</li>'}).join("")+'</ul>';
+ if(r.Sensitivity)nt+='<p class="mute">Sensitivity: changing each weight by \u00b120% moves the total between '+r1(r.Sensitivity.S_min)+' and '+r1(r.Sensitivity.S_max)+' (largest shift '+r1(r.Sensitivity.Max_shift)+').</p>';
+ var rk=META.rank_stability&&META.rank_stability[pt];
+ if(rk)nt+='<p class="mute">Ranking of Earth sites for '+esc(pt)+': '+rk.order.map(function(i){return esc(SNAME[sid(i)]||i)}).join(" > ")+' ('+(rk.stable?"stable":"not stable")+' under weight changes'+(rk.includes_incomplete?"; includes Incomplete results":"")+').</p>';
+ nt+='<p class="mute">'+META_NOTE+'</p>';
+ $("notes").innerHTML=nt}
+function validate(d){if(!d||typeof d!=="object"||!Array.isArray(d.results)||!d.meta)throw new Error('Needs "meta" and a "results" array.');
+ d.results.forEach(function(r,i){if(!r.Site_ID||!r.Planet_Target||!r.Category_scores)throw new Error("results["+i+"] needs Site_ID, Planet_Target and Category_scores.");CATS.forEach(function(c){var v=r.Category_scores[c];if(v!==N&&v!==undefined&&(!nn(v)||v<0||v>100))throw new Error("results["+i+"] "+c+" must be 0 to 100 or null.")})})}
+function fillSel(sel,items){var v=sel.value;sel.innerHTML="";items.forEach(function(it){var e=document.createElement("option");e.value=it[0];e.textContent=it[1];sel.appendChild(e)});if(v&&items.some(function(i){return i[0]===v}))sel.value=v}
+function load(){
+ var ids=Object.keys(SITES).filter(function(k){return RES.some(function(r){return sid(r.Site_ID)===k})});
+ fillSel($("eSel"),ids.map(function(k){return[k,SITES[k].name]}));
+ var pls=[];RES.forEach(function(r){if(pls.indexOf(r.Planet_Target)<0)pls.push(r.Planet_Target)});
+ fillSel($("pSel"),pls.map(function(p){return[p,PNAME[p]||p]}));
+ sliders();$("json").value=META?JSON.stringify({meta:META,results:RES},null,2):"";
+ if(META)render();else render()}
 $("eSel").onchange=render;$("pSel").onchange=render;$("cmp").onclick=function(){render();$("res").scrollIntoView({block:"nearest"})};
-$("rw").onclick=function(){W=Object.assign({},DEF,DATA.weights||{});sliders();render()};
-$("apply").onclick=function(){try{var d=JSON.parse($("json").value);validate(d);DATA=d;load();$("msg").style.color="var(--ok)";$("msg").textContent="Data applied."}catch(x){$("msg").style.color="var(--bad)";$("msg").textContent="Could not apply: "+x.message}};
+$("rw").onclick=function(){if(META&&META.weights)W=Object.keys(META.weights).reduce(function(o,k){o[k]=Math.round(META.weights[k]*100);return o},{});else W=Object.assign({},CAT_DEF_W);sliders();render()};
+$("apply").onclick=function(){try{var d=JSON.parse($("json").value);validate(d);META=d.meta;RES=d.results;load();$("msg").style.color="var(--ok)";$("msg").textContent="Data applied (this session only)."}catch(x){$("msg").style.color="var(--bad)";$("msg").textContent="Could not apply: "+x.message}};
 function out(txt,m){$("json").value=txt;$("json").select();try{navigator.clipboard.writeText(txt).then(function(){$("msg").textContent=m+" Copied to clipboard."},function(){$("msg").textContent=m+" Select the text and copy it."})}catch(x){$("msg").textContent=m+" Select the text and copy it."}$("msg").style.color="var(--mute)"}
-$("exp").onclick=function(){out(JSON.stringify(DATA,null,2),"Current data shown.")};
+$("exp").onclick=function(){out(JSON.stringify({meta:META,results:RES},null,2),"Current data shown.")};
 $("expc").onclick=function(){render();out(JSON.stringify(LAST,null,2),"Comparison result shown (this is output, not an input file).")};
-load();
-  
+
+/* ---------- Start ---------- */
+var leafE=initEarthMap();if(!leafE){$("eleaf").style.display="none";$("emapnote").textContent="The interactive map library could not be loaded, so the schematic plot is shown."}else $("emap").style.display="none";
+var leafP=initPlanetMap();if(!leafP)$("pmap").style.display="none";
+Promise.all([getJSON("sites.geojson"),getJSON("results_v2.json"),getJSON("earth_stats.json")]).then(function(d){build(d[0],d[1],d[2])}).catch(function(e){DATA_ERR=e.message;fallbackSites();$("einfo").innerHTML=""}).then(function(){
+ if(leafE&&EMAP&&!META){/* data failed: map has no AOIs; add demo markers */ earthList().forEach(function(s){L.circleMarker([s.lat,s.lon],{radius:6,color:"#f59e0b"}).addTo(EMAP).bindTooltip(s.name+" (demo coordinates)")});EMAP.setView([40.3,47.2],7)}
+ if(leafE&&META)initAois();
+ load();pickE(EP&&SITES[EP]?EP:Object.keys(SITES)[0]);pickP(PT);
+ if(DATA_ERR)$("einfo").insertAdjacentHTML("afterbegin",'<div class="warn">Data files could not be loaded ('+esc(DATA_ERR)+'). Showing demo coordinates only.</div>')});
+function initAois(){/* AOIs are added after the data has loaded */
+ var grp=L.featureGroup().addTo(EMAP);
+ Object.keys(SITES).forEach(function(k){var s=SITES[k];if(s.poly){var g=L.geoJSON(s.poly,{style:{color:"#22d3ee",weight:2,fillOpacity:.12}}).addTo(grp);var lay=g.getLayers()[0];ELAY[k]=lay;lay.bindTooltip(s.name,{sticky:true});lay.on("click",function(){pickE(k)})}
+  if(nn(s.lat)){var m=L.circleMarker([s.lat,s.lon],{radius:6,color:"#fff",weight:1,fillColor:"#22d3ee",fillOpacity:1}).addTo(grp);m.bindTooltip(s.name);m.on("click",function(){pickE(k)})}});
+ var gm=L.circleMarker([GANJA.lat,GANJA.lon],{radius:6,color:"#f59e0b",weight:2,fillColor:"#f59e0b",fillOpacity:.5,dashArray:"3 3"}).addTo(grp);gm.bindTooltip("Ganja caves (demo, unconfirmed)");gm.on("click",function(){pickE(GANJA.id)});
+ if(grp.getLayers().length)EMAP.fitBounds(grp.getBounds().pad(.15));
+ $("emapnote").textContent="Cyan outlines are the analysed areas (AOI) from sites.geojson. The orange dashed marker is a demo entry with unconfirmed coordinates. Terrain overlays (hillshade, slope) are not shown yet because their map bounds are not confirmed."}
+
 </script>
 </body>
 </html>
