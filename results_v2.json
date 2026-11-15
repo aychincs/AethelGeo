@@ -1,0 +1,778 @@
+{
+  "meta": {
+    "generated": "2026-11-15T01:14:10",
+    "weights": {
+      "Terrain": 0.25,
+      "Geology": 0.25,
+      "Environment": 0.2,
+      "Resources": 0.15,
+      "Operations": 0.15
+    },
+    "rank_stability": {
+      "Mars": {
+        "order": [
+          "AZ_GOBUSTAN_01",
+          "AZ_DASHKESAN_01",
+          "AZ_GOYGOL_01"
+        ],
+        "stable": true,
+        "changes_under": [],
+        "includes_incomplete": true
+      },
+      "Moon": {
+        "order": [
+          "AZ_DASHKESAN_01",
+          "AZ_GOYGOL_01"
+        ],
+        "stable": true,
+        "changes_under": [],
+        "includes_incomplete": true
+      }
+    },
+    "note": "Ümumi bal yalnız seçilmiş göstəricilər üzrə uyğunluğu ifadə edir. Incomplete nəticələr tam nəticələrlə birbaşa müqayisə olunmamalıdır."
+  },
+  "results": [
+    {
+      "Site_ID": "AZ_DASHKESAN_01",
+      "Planet_Target": "Mars",
+      "Overall": 62.0,
+      "Status": "Incomplete",
+      "Coverage_pct": 40.0,
+      "Confidence": "Demo",
+      "Category_scores": {
+        "Terrain": 57.6,
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": 69.3
+      },
+      "Category_confidence": {
+        "Terrain": "Demo",
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": "Demo"
+      },
+      "Top_differences": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 15.0,
+          "Earth_Value": 2321.2428,
+          "Planet_Value": 348.1602,
+          "Unit": "m"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 69.31,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 69.31,
+          "Earth_Value": 60.5277,
+          "Planet_Value": 91.2132,
+          "Unit": "%"
+        }
+      ],
+      "Top_similarities": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 88.52,
+          "Earth_Value": 7.8054,
+          "Planet_Value": 4.3603,
+          "Unit": "deg"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 69.31,
+          "Earth_Value": 60.5277,
+          "Planet_Value": 91.2132,
+          "Unit": "%"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 69.31,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        }
+      ],
+      "Hypotheses": [],
+      "Parameters": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 69.31,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 15.0,
+          "Earth_Value": 2321.2428,
+          "Planet_Value": 348.1602,
+          "Unit": "m",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 88.52,
+          "Earth_Value": 7.8054,
+          "Planet_Value": 4.3603,
+          "Unit": "deg",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 69.31,
+          "Earth_Value": 60.5277,
+          "Planet_Value": 91.2132,
+          "Unit": "%",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        }
+      ],
+      "Notes": [
+        "Planet DEM-i 3x kobudlaşdırıldı (180 m)",
+        "DEM sahələrinin ölçüsü 2x-dən çox fərqlənir: relyef müqayisəsi təsirlənə bilər",
+        "Buraxıldı (məlumat yoxdur): Environment/Mean_surface_temp_C",
+        "Buraxıldı (məlumat yoxdur): Environment/Diurnal_temp_range_C",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Geology/Skarn_minerals",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Geology/Intrusive_rock_types"
+      ],
+      "Sensitivity": {
+        "S_min": 61.4,
+        "S_max": 62.6,
+        "Max_shift": 0.6
+      }
+    },
+    {
+      "Site_ID": "AZ_GOBUSTAN_01",
+      "Planet_Target": "Mars",
+      "Overall": 79.0,
+      "Status": "Incomplete",
+      "Coverage_pct": 60.0,
+      "Confidence": "Demo",
+      "Category_scores": {
+        "Terrain": 75.3,
+        "Geology": 75.0,
+        "Environment": null,
+        "Resources": null,
+        "Operations": 91.8
+      },
+      "Category_confidence": {
+        "Terrain": "Demo",
+        "Geology": "Literature",
+        "Environment": null,
+        "Resources": null,
+        "Operations": "Demo"
+      },
+      "Top_differences": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 35.84,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        },
+        {
+          "Category": "Geology",
+          "Parameter": "Landform_types",
+          "Score": 75.0,
+          "Earth_Value": "cone;dome;flow structure;gryphon",
+          "Planet_Value": "cone;dome;flow structure",
+          "Unit": "Jaccard"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 91.78,
+          "Earth_Value": 99.4344,
+          "Planet_Value": 91.2132,
+          "Unit": "%"
+        }
+      ],
+      "Top_similarities": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 95.44,
+          "Earth_Value": 2.991,
+          "Planet_Value": 4.3603,
+          "Unit": "deg"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 94.57,
+          "Earth_Value": 368.1674,
+          "Planet_Value": 348.1602,
+          "Unit": "m"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 91.78,
+          "Earth_Value": 99.4344,
+          "Planet_Value": 91.2132,
+          "Unit": "%"
+        }
+      ],
+      "Hypotheses": [
+        {
+          "Category": "Geology",
+          "Parameter": "Formation_process",
+          "Score": 50.0,
+          "Earth_Value": "mud volcanism;overpressured fluid expulsion",
+          "Planet_Value": "mud volcanism",
+          "Unit": "Jaccard",
+          "Confidence": "Literature",
+          "Limitation": "Proposed interpretation of the Acidalia mounds. Alternatives such as spring mounds are discussed in the literature",
+          "Source_IDs": "NTRS-20090010218;Oehler-Allen-2010-Icarus"
+        }
+      ],
+      "Parameters": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 35.84,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 94.57,
+          "Earth_Value": 368.1674,
+          "Planet_Value": 348.1602,
+          "Unit": "m",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 95.44,
+          "Earth_Value": 2.991,
+          "Planet_Value": 4.3603,
+          "Unit": "deg",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 91.78,
+          "Earth_Value": 99.4344,
+          "Planet_Value": 91.2132,
+          "Unit": "%",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Geology",
+          "Parameter": "Landform_types",
+          "Score": 75.0,
+          "Earth_Value": "cone;dome;flow structure;gryphon",
+          "Planet_Value": "cone;dome;flow structure",
+          "Unit": "Jaccard",
+          "Confidence": "Literature",
+          "Source": "qualitative.csv",
+          "Basis": "Observed",
+          "Limitation": "Morphological resemblance only. The mud-volcano origin of the Acidalia mounds is an interpretation (see Formation_process)",
+          "Source_IDs": "NTRS-20100033209;NTRS-20090010218"
+        },
+        {
+          "Category": "Geology",
+          "Parameter": "Formation_process",
+          "Score": 50.0,
+          "Earth_Value": "mud volcanism;overpressured fluid expulsion",
+          "Planet_Value": "mud volcanism",
+          "Unit": "Jaccard",
+          "Confidence": "Literature",
+          "Source": "qualitative.csv",
+          "Basis": "Hypothesis",
+          "Limitation": "Proposed interpretation of the Acidalia mounds. Alternatives such as spring mounds are discussed in the literature",
+          "Source_IDs": "NTRS-20090010218;Oehler-Allen-2010-Icarus"
+        }
+      ],
+      "Notes": [
+        "Planet DEM-i 3x kobudlaşdırıldı (180 m)",
+        "DEM sahələrinin ölçüsü 2x-dən çox fərqlənir: relyef müqayisəsi təsirlənə bilər",
+        "Buraxıldı (məlumat yoxdur): Environment/Mean_surface_temp_C",
+        "Buraxıldı (məlumat yoxdur): Environment/Diurnal_temp_range_C",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Geology/Clay_minerals",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Resources/Fluids_and_hydrocarbons"
+      ],
+      "Sensitivity": {
+        "S_min": 78.4,
+        "S_max": 79.5,
+        "Max_shift": 0.6
+      }
+    },
+    {
+      "Site_ID": "AZ_DASHKESAN_01",
+      "Planet_Target": "Moon",
+      "Overall": 56.9,
+      "Status": "Incomplete",
+      "Coverage_pct": 40.0,
+      "Confidence": "Demo",
+      "Category_scores": {
+        "Terrain": 52.7,
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": 63.8
+      },
+      "Category_confidence": {
+        "Terrain": "Demo",
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": "Demo"
+      },
+      "Top_differences": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 10.34,
+          "Earth_Value": 2321.2428,
+          "Planet_Value": 240.0798,
+          "Unit": "m"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 61.07,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 63.77,
+          "Earth_Value": 60.5277,
+          "Planet_Value": 96.7593,
+          "Unit": "%"
+        }
+      ],
+      "Top_similarities": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 86.72,
+          "Earth_Value": 7.8054,
+          "Planet_Value": 3.8201,
+          "Unit": "deg"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 63.77,
+          "Earth_Value": 60.5277,
+          "Planet_Value": 96.7593,
+          "Unit": "%"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 61.07,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        }
+      ],
+      "Hypotheses": [],
+      "Parameters": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 61.07,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 10.34,
+          "Earth_Value": 2321.2428,
+          "Planet_Value": 240.0798,
+          "Unit": "m",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 86.72,
+          "Earth_Value": 7.8054,
+          "Planet_Value": 3.8201,
+          "Unit": "deg",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 63.77,
+          "Earth_Value": 60.5277,
+          "Planet_Value": 96.7593,
+          "Unit": "%",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        }
+      ],
+      "Notes": [
+        "Planet DEM-i 7x kobudlaşdırıldı (210 m)",
+        "DEM sahələrinin ölçüsü 2x-dən çox fərqlənir: relyef müqayisəsi təsirlənə bilər",
+        "Buraxıldı (məlumat yoxdur): Environment/Mean_surface_temp_C",
+        "Buraxıldı (məlumat yoxdur): Environment/Diurnal_temp_range_C",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Geology/Skarn_minerals"
+      ],
+      "Sensitivity": {
+        "S_min": 56.3,
+        "S_max": 57.5,
+        "Max_shift": 0.6
+      }
+    },
+    {
+      "Site_ID": "AZ_GOYGOL_01",
+      "Planet_Target": "Mars",
+      "Overall": 60.0,
+      "Status": "Incomplete",
+      "Coverage_pct": 40.0,
+      "Confidence": "Demo",
+      "Category_scores": {
+        "Terrain": 56.4,
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": 66.0
+      },
+      "Category_confidence": {
+        "Terrain": "Demo",
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": "Demo"
+      },
+      "Top_differences": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 15.33,
+          "Earth_Value": 2271.3046,
+          "Planet_Value": 348.1602,
+          "Unit": "m"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 65.96,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 65.96,
+          "Earth_Value": 57.1717,
+          "Planet_Value": 91.2132,
+          "Unit": "%"
+        }
+      ],
+      "Top_similarities": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 87.9,
+          "Earth_Value": 7.9893,
+          "Planet_Value": 4.3603,
+          "Unit": "deg"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 65.96,
+          "Earth_Value": 57.1717,
+          "Planet_Value": 91.2132,
+          "Unit": "%"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 65.96,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        }
+      ],
+      "Hypotheses": [],
+      "Parameters": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 65.96,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 15.33,
+          "Earth_Value": 2271.3046,
+          "Planet_Value": 348.1602,
+          "Unit": "m",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 87.9,
+          "Earth_Value": 7.9893,
+          "Planet_Value": 4.3603,
+          "Unit": "deg",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 65.96,
+          "Earth_Value": 57.1717,
+          "Planet_Value": 91.2132,
+          "Unit": "%",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        }
+      ],
+      "Notes": [
+        "Planet DEM-i 3x kobudlaşdırıldı (180 m)",
+        "DEM sahələrinin ölçüsü 2x-dən çox fərqlənir: relyef müqayisəsi təsirlənə bilər"
+      ],
+      "Sensitivity": {
+        "S_min": 59.5,
+        "S_max": 60.5,
+        "Max_shift": 0.5
+      }
+    },
+    {
+      "Site_ID": "AZ_GOYGOL_01",
+      "Planet_Target": "Moon",
+      "Overall": 54.9,
+      "Status": "Incomplete",
+      "Coverage_pct": 40.0,
+      "Confidence": "Demo",
+      "Category_scores": {
+        "Terrain": 51.6,
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": 60.4
+      },
+      "Category_confidence": {
+        "Terrain": "Demo",
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": "Demo"
+      },
+      "Top_differences": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 10.57,
+          "Earth_Value": 2271.3046,
+          "Planet_Value": 240.0798,
+          "Unit": "m"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 58.15,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 60.41,
+          "Earth_Value": 57.1717,
+          "Planet_Value": 96.7593,
+          "Unit": "%"
+        }
+      ],
+      "Top_similarities": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 86.1,
+          "Earth_Value": 7.9893,
+          "Planet_Value": 3.8201,
+          "Unit": "deg"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 60.41,
+          "Earth_Value": 57.1717,
+          "Planet_Value": 96.7593,
+          "Unit": "%"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 58.15,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        }
+      ],
+      "Hypotheses": [],
+      "Parameters": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 58.15,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 10.57,
+          "Earth_Value": 2271.3046,
+          "Planet_Value": 240.0798,
+          "Unit": "m",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 86.1,
+          "Earth_Value": 7.9893,
+          "Planet_Value": 3.8201,
+          "Unit": "deg",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 60.41,
+          "Earth_Value": 57.1717,
+          "Planet_Value": 96.7593,
+          "Unit": "%",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        }
+      ],
+      "Notes": [
+        "Planet DEM-i 7x kobudlaşdırıldı (210 m)",
+        "DEM sahələrinin ölçüsü 2x-dən çox fərqlənir: relyef müqayisəsi təsirlənə bilər",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Geology/Rock_types",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Geology/Surface_processes",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Resources/Subsurface_voids"
+      ],
+      "Sensitivity": {
+        "S_min": 54.5,
+        "S_max": 55.4,
+        "Max_shift": 0.5
+      }
+    }
+  ]
+}

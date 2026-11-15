@@ -1,0 +1,149 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "AZ_QOBUSTAN_01",
+        "kind": "earth_aoi"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              48.8,
+              39.875
+            ],
+            [
+              49.39,
+              39.875
+            ],
+            [
+              49.39,
+              40.325
+            ],
+            [
+              48.8,
+              40.325
+            ],
+            [
+              48.8,
+              39.875
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "AZ_QOBUSTAN_01",
+        "kind": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.3,
+          40.1
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "AZ_GOYGOL_01",
+        "kind": "earth_aoi"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.023,
+              40.175
+            ],
+            [
+              46.61105555555556,
+              40.175
+            ],
+            [
+              46.61105555555556,
+              40.625
+            ],
+            [
+              46.023,
+              40.625
+            ],
+            [
+              46.023,
+              40.175
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "AZ_GOYGOL_01",
+        "kind": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.317,
+          40.4
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "AZ_DASKESEN_01",
+        "kind": "earth_aoi"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              45.78,
+              40.294999999999995
+            ],
+            [
+              46.36805555555556,
+              40.294999999999995
+            ],
+            [
+              46.36805555555556,
+              40.745
+            ],
+            [
+              45.78,
+              40.745
+            ],
+            [
+              45.78,
+              40.294999999999995
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "AZ_DASKESEN_01",
+        "kind": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.073794,
+          40.520011
+        ]
+      }
+    }
+  ]
+}
