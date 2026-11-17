@@ -380,13 +380,25 @@ function validate(d){if(!d||typeof d!=="object"||!Array.isArray(d.results)||!d.m
  d.results.forEach(function(r,i){if(!r.Site_ID||!r.Planet_Target||!r.Category_scores)throw new Error("results["+i+"] needs Site_ID, Planet_Target and Category_scores.");CATS.forEach(function(c){var v=r.Category_scores[c];if(v!==N&&v!==undefined&&(!nn(v)||v<0||v>100))throw new Error("results["+i+"] "+c+" must be 0 to 100 or null.")})})}
 function fillSel(sel,items){var v=sel.value;sel.innerHTML="";items.forEach(function(it){var e=document.createElement("option");e.value=it[0];e.textContent=it[1];sel.appendChild(e)});if(v&&items.some(function(i){return i[0]===v}))sel.value=v}
 function load(){
- if (!Array.isArray(RES)) RES = []; // Əgər RES hələ yüklənməyibsə, xətanın qarşısını alır
- var ids=Object.keys(SITES).filter(function(k){return RES.some(function(r){return sid(r.Site_ID)===k})});
- fillSel($("eSel"),ids.map(function(k){return[k,SITES[k].name]}));
- var pls=[];RES.forEach(function(r){if(pls.indexOf(r.Planet_Target)<0)pls.push(r.Planet_Target)});
- fillSel($("pSel"),pls.map(function(p){return[p,PNAME[p]||p]}));
- sliders();$("json").value=META?JSON.stringify({meta:META,results:RES},null,2):"";
- if(META)render();else render()}
+ if (!Array.isArray(RES)) RES = [];
+ 
+ // Earth saytlarını doldururuq
+ var earthKeys = Object.keys(SITES);
+ if(earthKeys.length === 0){
+     earthKeys = ["AZ_QOBUSTAN_01", "AZ_GOYGOL_01", "AZ_DASKESEN_01"];
+ }
+ fillSel($("eSel"), earthKeys.map(function(k){ return [k, SITES[k] ? SITES[k].name : k]; }));
+
+ // Planet/Target saytlarını doldururuq
+ var pls = [];
+ RES.forEach(function(r){ if(r.Planet_Target && pls.indexOf(r.Planet_Target) < 0) pls.push(r.Planet_Target); });
+ if(pls.length === 0) pls = ["Mars", "Moon"];
+ fillSel($("pSel"), pls.map(function(p){ return [p, PNAME[p] || p]; }));
+
+ sliders();
+ $("json").value = META ? JSON.stringify({meta: META, results: RES}, null, 2) : "";
+ render();
+}
 $("eSel").onchange=render;$("pSel").onchange=render;$("cmp").onclick=function(){render();$("res").scrollIntoView({block:"nearest"})};
 $("rw").onclick=function(){if(META&&META.weights)W=Object.keys(META.weights).reduce(function(o,k){o[k]=Math.round(META.weights[k]*100);return o},{});else W=Object.assign({},CAT_DEF_W);sliders();render()};
 $("apply").onclick=function(){try{var d=JSON.parse($("json").value);validate(d);META=d.meta;RES=d.results;load();$("msg").style.color="var(--ok)";$("msg").textContent="Data applied (this session only)."}catch(x){$("msg").style.color="var(--bad)";$("msg").textContent="Could not apply: "+x.message}};
