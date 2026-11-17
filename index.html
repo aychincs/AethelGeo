@@ -346,12 +346,12 @@ function render(){
   h+='<div class="bt"><span>'+k+' '+(p===N?"":badge(cf))+'</span><span>'+(p===N?"No data":Math.round(p)+" / 100")+'</span></div><div class="track"><div class="fill" style="width:'+(p===N?0:p)+'%"></div></div>'});
  $("res").innerHTML=h;
  /* radar: only categories with data are plotted; with fewer than 3, points only */
- var cx=120,cy=105,R=68,n=CATS.length,pts=[],ax="",dots="";
+ var cx=120,cy=105,R=68,n=CATS.length,pts=[],ax="",dots="",spokes="";
  CATS.forEach(function(k,i){var an=-Math.PI/2+i*2*Math.PI/n,s=r.Category_scores[k],lx=cx+Math.cos(an)*(R+22),ly=cy+Math.sin(an)*(R+14)+4;
   ax+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+Math.cos(an)*R)+'" y2="'+(cy+Math.sin(an)*R)+'" stroke="var(--line)"/><text x="'+lx+'" y="'+ly+'" text-anchor="middle">'+k+(s===N?" (no data)":"")+'</text>';
-  if(s!==N){var px=(cx+Math.cos(an)*R*s/100).toFixed(1),py=(cy+Math.sin(an)*R*s/100).toFixed(1);pts.push(px+","+py);dots+='<circle cx="'+px+'" cy="'+py+'" r="3.5" fill="var(--cy)"/>'}});
- $("radar").innerHTML='<circle cx="120" cy="105" r="34" fill="none" stroke="var(--line)"/><circle cx="120" cy="105" r="68" fill="none" stroke="var(--line)"/>'+ax+(pts.length>=3?'<polygon points="'+pts.join(" ")+'" fill="var(--cy)" fill-opacity=".25" stroke="var(--cy)" stroke-width="2"/>':"")+dots;
- $("radarnote").textContent=pts.length<3?"Fewer than 3 categories have data, so only points are shown (no polygon).":"";
+  if(s!==N){spokes+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+Math.cos(an)*R*s/100).toFixed(1)+'" y2="'+(cy+Math.sin(an)*R*s/100).toFixed(1)+'" stroke="var(--cy)" stroke-width="4" stroke-linecap="round"/>';var px=(cx+Math.cos(an)*R*s/100).toFixed(1),py=(cy+Math.sin(an)*R*s/100).toFixed(1);pts.push(px+","+py);dots+='<circle cx="'+px+'" cy="'+py+'" r="3.5" fill="var(--cy)"/>'}});
+ $("radar").innerHTML='<circle cx="120" cy="105" r="34" fill="none" stroke="var(--line)"/><circle cx="120" cy="105" r="68" fill="none" stroke="var(--line)"/>'+ax+(pts.length>=3?'<polygon points="'+pts.join(" ")+'" fill="var(--cy)" fill-opacity=".25" stroke="var(--cy)" stroke-width="2"/>':spokes)+dots;
+ $("radarnote").textContent=pts.length<3?"Only "+pts.length+" of "+n+" categories have data, so each is shown as a bar from the centre instead of a filled shape. Missing categories are not scored as zero.":"";
  /* parameter table */
  var t='<tr><th>Category</th><th>Parameter</th><th class="e">Earth</th><th class="p">Planet</th><th>Score</th><th>Label</th><th>Basis</th></tr>',lim=[];
  r.Parameters.forEach(function(p){var hyp=p.Basis==="Hypothesis";
