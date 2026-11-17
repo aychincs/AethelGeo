@@ -1,113 +1,778 @@
 {
   "meta": {
-    "schema_version": "3.0.0",
-    "coordinate_convention": "IAU 2000 Planetocentric Latitude (-90 to +90) and East Longitude (0 to 360 E, with -180 to +180 equivalent for GIS mapping)."
+    "generated": "2026-11-15T01:14:10",
+    "weights": {
+      "Terrain": 0.25,
+      "Geology": 0.25,
+      "Environment": 0.2,
+      "Resources": 0.15,
+      "Operations": 0.15
+    },
+    "rank_stability": {
+      "Mars": {
+        "order": [
+          "AZ_GOBUSTAN_01",
+          "AZ_DASHKESAN_01",
+          "AZ_GOYGOL_01"
+        ],
+        "stable": true,
+        "changes_under": [],
+        "includes_incomplete": true
+      },
+      "Moon": {
+        "order": [
+          "AZ_DASHKESAN_01",
+          "AZ_GOYGOL_01"
+        ],
+        "stable": true,
+        "changes_under": [],
+        "includes_incomplete": true
+      }
+    },
+    "note": "Ümumi bal yalnız seçilmiş göstəricilər üzrə uyğunluğu ifadə edir. Incomplete nəticələr tam nəticələrlə birbaşa müqayisə olunmamalıdır."
   },
-  "targets": [
+  "results": [
     {
-      "target_id": "MOON_SHACKLETON_01",
-      "body": "Moon",
-      "name": "Shackleton Crater & South Pole Rim",
-      "coordinates": {
-        "lat": -89.67,
-        "lon_east_360": 129.78,
-        "lon_gis_180": 129.78,
-        "rim_reference_lat": -89.9,
-        "rim_reference_lon": 129.2
+      "Site_ID": "AZ_DASHKESAN_01",
+      "Planet_Target": "Mars",
+      "Overall": 62.0,
+      "Status": "Incomplete",
+      "Coverage_pct": 40.0,
+      "Confidence": "Demo",
+      "Category_scores": {
+        "Terrain": 57.6,
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": 69.3
       },
-      "geological_setting": "Lunar South Pole-Aitken basin margin; anorthositic highland crust with permanently shadowed crater floor (<40 K) and near-persistently sunlit rim peaks.",
-      "landform_types": ["impact crater", "steep scarp", "ridge"],
-      "datasets": {
-        "imagery_tiles": "NASA Trek LRO WAC Mosaic Global 303ppd v02 (~100 m/px)",
-        "altimetry_reference": "LRO Lunar Orbiter Laser Altimeter (LOLA)"
+      "Category_confidence": {
+        "Terrain": "Demo",
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": "Demo"
       },
-      "literature_metrics": {
-        "crater_diameter_km": { "value": 21.0, "provenance": "literature", "citation": "Zuber et al. (2012), Nature 486" },
-        "crater_depth_km": { "value": 4.2, "provenance": "literature", "citation": "Zuber et al. (2012), Nature 486" },
-        "interior_wall_slope_deg": { "value": 30.5, "provenance": "literature", "citation": "Zuber et al. (2012), Nature 486 (~30-31 deg)" },
-        "aoi_relief_p95_p5_m": { "value": null, "provenance": "unavailable", "note": "Standardized 200 m LOLA AOI raster not yet extracted; pairwise engine uses labeled Demo lunar DEM." }
-      },
-      "limitations": [
-        "Airless ultra-high vacuum (~10^-12 torr), 1/6 g gravity, and space-weathered agglutinitic regolith cannot be reproduced on Earth.",
-        "Extreme cryogenic thermal contrast (~40 K permanently shadowed interior vs. sunlit rim) exceeds any terrestrial environment."
-      ]
+      "Top_differences": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 15.0,
+          "Earth_Value": 2321.2428,
+          "Planet_Value": 348.1602,
+          "Unit": "m"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 69.31,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 69.31,
+          "Earth_Value": 60.5277,
+          "Planet_Value": 91.2132,
+          "Unit": "%"
+        }
+      ],
+      "Top_similarities": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 88.52,
+          "Earth_Value": 7.8054,
+          "Planet_Value": 4.3603,
+          "Unit": "deg"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 69.31,
+          "Earth_Value": 60.5277,
+          "Planet_Value": 91.2132,
+          "Unit": "%"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 69.31,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        }
+      ],
+      "Hypotheses": [],
+      "Parameters": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 69.31,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 15.0,
+          "Earth_Value": 2321.2428,
+          "Planet_Value": 348.1602,
+          "Unit": "m",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 88.52,
+          "Earth_Value": 7.8054,
+          "Planet_Value": 4.3603,
+          "Unit": "deg",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 69.31,
+          "Earth_Value": 60.5277,
+          "Planet_Value": 91.2132,
+          "Unit": "%",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        }
+      ],
+      "Notes": [
+        "Planet DEM-i 3x kobudlaşdırıldı (180 m)",
+        "DEM sahələrinin ölçüsü 2x-dən çox fərqlənir: relyef müqayisəsi təsirlənə bilər",
+        "Buraxıldı (məlumat yoxdur): Environment/Mean_surface_temp_C",
+        "Buraxıldı (məlumat yoxdur): Environment/Diurnal_temp_range_C",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Geology/Skarn_minerals",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Geology/Intrusive_rock_types"
+      ],
+      "Sensitivity": {
+        "S_min": 61.4,
+        "S_max": 62.6,
+        "Max_shift": 0.6
+      }
     },
     {
-      "target_id": "MOON_TRANQUILLITATIS_01",
-      "body": "Moon",
-      "name": "Mare Tranquillitatis (Apollo 11 & Tranquillitatis Pit)",
-      "coordinates": {
-        "lat": 8.335,
-        "lon_east_360": 33.222,
-        "lon_gis_180": 33.222,
-        "apollo11_lat": 0.6741,
-        "apollo11_lon": 23.473
+      "Site_ID": "AZ_GOBUSTAN_01",
+      "Planet_Target": "Mars",
+      "Overall": 79.0,
+      "Status": "Incomplete",
+      "Coverage_pct": 60.0,
+      "Confidence": "Demo",
+      "Category_scores": {
+        "Terrain": 75.3,
+        "Geology": 75.0,
+        "Environment": null,
+        "Resources": null,
+        "Operations": 91.8
       },
-      "geological_setting": "Nearside lunar mare basin; Late Imbrian high-titanium basaltic lava plains (~3.6-3.9 Ga) featuring wrinkle ridges, small impact craters, and the Tranquillitatis collapse skylight pit (~100 m diameter).",
-      "landform_types": ["lava flow", "ash plain", "impact crater", "collapse pit"],
-      "datasets": {
-        "imagery_tiles": "NASA Trek LRO WAC Mosaic Global 303ppd v02 (~100 m/px)",
-        "altimetry_reference": "LRO LOLA & LROC NAC (Wagner & Robinson, 2014)"
+      "Category_confidence": {
+        "Terrain": "Demo",
+        "Geology": "Literature",
+        "Environment": null,
+        "Resources": null,
+        "Operations": "Demo"
       },
-      "literature_metrics": {
-        "mean_elevation_m": { "value": -1800, "provenance": "literature", "citation": "Smith et al. (2010), GRL (LOLA datum)" },
-        "regional_slope_deg": { "value": 3.5, "provenance": "literature", "citation": "Rosenburg et al. (2011), JGR (<2-5 deg at km baselines)" },
-        "aoi_relief_p95_p5_m": { "value": null, "provenance": "unavailable", "note": "Standardized 200 m LOLA AOI raster not yet extracted; pairwise engine uses labeled Demo lunar DEM." }
-      },
-      "limitations": [
-        "Note: Marius Hills (~14.0 N, 303.2 E in Oceanus Procellarum) is a separate complex ~2,400 km west and is not conflated with Mare Tranquillitatis.",
-        "Anhydrous, vacuum-weathered high-Ti mare basalt differs from hydrous palagonitic terrestrial basalts."
-      ]
+      "Top_differences": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 35.84,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        },
+        {
+          "Category": "Geology",
+          "Parameter": "Landform_types",
+          "Score": 75.0,
+          "Earth_Value": "cone;dome;flow structure;gryphon",
+          "Planet_Value": "cone;dome;flow structure",
+          "Unit": "Jaccard"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 91.78,
+          "Earth_Value": 99.4344,
+          "Planet_Value": 91.2132,
+          "Unit": "%"
+        }
+      ],
+      "Top_similarities": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 95.44,
+          "Earth_Value": 2.991,
+          "Planet_Value": 4.3603,
+          "Unit": "deg"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 94.57,
+          "Earth_Value": 368.1674,
+          "Planet_Value": 348.1602,
+          "Unit": "m"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 91.78,
+          "Earth_Value": 99.4344,
+          "Planet_Value": 91.2132,
+          "Unit": "%"
+        }
+      ],
+      "Hypotheses": [
+        {
+          "Category": "Geology",
+          "Parameter": "Formation_process",
+          "Score": 50.0,
+          "Earth_Value": "mud volcanism;overpressured fluid expulsion",
+          "Planet_Value": "mud volcanism",
+          "Unit": "Jaccard",
+          "Confidence": "Literature",
+          "Limitation": "Proposed interpretation of the Acidalia mounds. Alternatives such as spring mounds are discussed in the literature",
+          "Source_IDs": "NTRS-20090010218;Oehler-Allen-2010-Icarus"
+        }
+      ],
+      "Parameters": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 35.84,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 94.57,
+          "Earth_Value": 368.1674,
+          "Planet_Value": 348.1602,
+          "Unit": "m",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 95.44,
+          "Earth_Value": 2.991,
+          "Planet_Value": 4.3603,
+          "Unit": "deg",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 91.78,
+          "Earth_Value": 99.4344,
+          "Planet_Value": 91.2132,
+          "Unit": "%",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Geology",
+          "Parameter": "Landform_types",
+          "Score": 75.0,
+          "Earth_Value": "cone;dome;flow structure;gryphon",
+          "Planet_Value": "cone;dome;flow structure",
+          "Unit": "Jaccard",
+          "Confidence": "Literature",
+          "Source": "qualitative.csv",
+          "Basis": "Observed",
+          "Limitation": "Morphological resemblance only. The mud-volcano origin of the Acidalia mounds is an interpretation (see Formation_process)",
+          "Source_IDs": "NTRS-20100033209;NTRS-20090010218"
+        },
+        {
+          "Category": "Geology",
+          "Parameter": "Formation_process",
+          "Score": 50.0,
+          "Earth_Value": "mud volcanism;overpressured fluid expulsion",
+          "Planet_Value": "mud volcanism",
+          "Unit": "Jaccard",
+          "Confidence": "Literature",
+          "Source": "qualitative.csv",
+          "Basis": "Hypothesis",
+          "Limitation": "Proposed interpretation of the Acidalia mounds. Alternatives such as spring mounds are discussed in the literature",
+          "Source_IDs": "NTRS-20090010218;Oehler-Allen-2010-Icarus"
+        }
+      ],
+      "Notes": [
+        "Planet DEM-i 3x kobudlaşdırıldı (180 m)",
+        "DEM sahələrinin ölçüsü 2x-dən çox fərqlənir: relyef müqayisəsi təsirlənə bilər",
+        "Buraxıldı (məlumat yoxdur): Environment/Mean_surface_temp_C",
+        "Buraxıldı (məlumat yoxdur): Environment/Diurnal_temp_range_C",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Geology/Clay_minerals",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Resources/Fluids_and_hydrocarbons"
+      ],
+      "Sensitivity": {
+        "S_min": 78.4,
+        "S_max": 79.5,
+        "Max_shift": 0.6
+      }
     },
     {
-      "target_id": "MARS_JEZERO_01",
-      "body": "Mars",
-      "name": "Jezero Crater (Western Fan-Delta & Paleolake)",
-      "coordinates": {
-        "lat": 18.38,
-        "lon_east_360": 77.58,
-        "lon_gis_180": 77.58
+      "Site_ID": "AZ_DASHKESAN_01",
+      "Planet_Target": "Moon",
+      "Overall": 56.9,
+      "Status": "Incomplete",
+      "Coverage_pct": 40.0,
+      "Confidence": "Demo",
+      "Category_scores": {
+        "Terrain": 52.7,
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": 63.8
       },
-      "geological_setting": "Western Isidis Planitia margin; ~45 km Noachian-Hesperian paleolake impact basin preserving fluvio-deltaic sandstones/mudstones, Mg-carbonates, olivine cumulates, and smectite clays.",
-      "landform_types": ["impact crater", "alluvial fan", "inverted channel", "butte"],
-      "datasets": {
-        "imagery_tiles": "NASA Trek MGS MOLA Color Shaded Relief Global 463m",
-        "altimetry_reference": "MGS MOLA & MRO HiRISE/CTX (Goudge et al., 2015; Farley et al., 2020)"
+      "Category_confidence": {
+        "Terrain": "Demo",
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": "Demo"
       },
-      "literature_metrics": {
-        "crater_diameter_km": { "value": 45.0, "provenance": "literature", "citation": "Goudge et al. (2015), JGR Planets 120(4)" },
-        "crater_floor_elevation_m": { "value": -2570, "provenance": "literature", "citation": "Farley et al. (2020), Space Sci. Rev. 216" },
-        "aoi_relief_p95_p5_m": { "value": null, "provenance": "unavailable", "note": "Standardized 180 m MOLA/CTX AOI raster not yet extracted; pairwise engine uses labeled Demo Mars DEM." }
-      },
-      "limitations": [
-        "Thin CO2 atmosphere (~610 Pa), 0.38 g gravity, and ionizing surface radiation cannot be simulated in terrestrial deserts.",
-        "Jezero's mafic/ultramafic olivine-carbonate mineralogy differs from quartz-dominated terrestrial fluvial sandstones."
-      ]
+      "Top_differences": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 10.34,
+          "Earth_Value": 2321.2428,
+          "Planet_Value": 240.0798,
+          "Unit": "m"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 61.07,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 63.77,
+          "Earth_Value": 60.5277,
+          "Planet_Value": 96.7593,
+          "Unit": "%"
+        }
+      ],
+      "Top_similarities": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 86.72,
+          "Earth_Value": 7.8054,
+          "Planet_Value": 3.8201,
+          "Unit": "deg"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 63.77,
+          "Earth_Value": 60.5277,
+          "Planet_Value": 96.7593,
+          "Unit": "%"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 61.07,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        }
+      ],
+      "Hypotheses": [],
+      "Parameters": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 61.07,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 10.34,
+          "Earth_Value": 2321.2428,
+          "Planet_Value": 240.0798,
+          "Unit": "m",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 86.72,
+          "Earth_Value": 7.8054,
+          "Planet_Value": 3.8201,
+          "Unit": "deg",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 63.77,
+          "Earth_Value": 60.5277,
+          "Planet_Value": 96.7593,
+          "Unit": "%",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        }
+      ],
+      "Notes": [
+        "Planet DEM-i 7x kobudlaşdırıldı (210 m)",
+        "DEM sahələrinin ölçüsü 2x-dən çox fərqlənir: relyef müqayisəsi təsirlənə bilər",
+        "Buraxıldı (məlumat yoxdur): Environment/Mean_surface_temp_C",
+        "Buraxıldı (məlumat yoxdur): Environment/Diurnal_temp_range_C",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Geology/Skarn_minerals"
+      ],
+      "Sensitivity": {
+        "S_min": 56.3,
+        "S_max": 57.5,
+        "Max_shift": 0.6
+      }
     },
     {
-      "target_id": "MARS_ACIDALIA_01",
-      "body": "Mars",
-      "name": "Southern Acidalia Planitia (Pitted Mound Field)",
-      "coordinates": {
-        "lat": 49.8,
-        "lon_east_360": 339.3,
-        "lon_gis_180": -20.7
+      "Site_ID": "AZ_GOYGOL_01",
+      "Planet_Target": "Mars",
+      "Overall": 60.0,
+      "Status": "Incomplete",
+      "Coverage_pct": 40.0,
+      "Confidence": "Demo",
+      "Category_scores": {
+        "Terrain": 56.4,
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": 66.0
       },
-      "geological_setting": "Northern lowlands (Vastitas Borealis Formation); Late Hesperian-Amazonian fine-grained plains containing thousands of kilometer-scale pitted cones and domes interpreted as mud volcanoes or spring mounds.",
-      "landform_types": ["cone", "dome", "flow structure"],
-      "datasets": {
-        "imagery_tiles": "NASA Trek MGS MOLA Color Shaded Relief Global 463m",
-        "altimetry_reference": "MGS MOLA & MRO HiRISE (Oehler & Allen, 2010)"
+      "Category_confidence": {
+        "Terrain": "Demo",
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": "Demo"
       },
-      "literature_metrics": {
-        "regional_elevation_m": { "value": -4500, "provenance": "literature", "citation": "Oehler & Allen (2010), Icarus 208(2)" },
-        "mound_height_range_m": { "value": 60, "provenance": "literature", "citation": "Oehler & Allen (2010), Icarus 208(2) (~20-100 m)" },
-        "aoi_relief_p95_p5_m": { "value": null, "provenance": "unavailable", "note": "Standardized 180 m MOLA/CTX AOI raster not yet extracted; pairwise engine uses labeled Demo Mars DEM." }
+      "Top_differences": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 15.33,
+          "Earth_Value": 2271.3046,
+          "Planet_Value": 348.1602,
+          "Unit": "m"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 65.96,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 65.96,
+          "Earth_Value": 57.1717,
+          "Planet_Value": 91.2132,
+          "Unit": "%"
+        }
+      ],
+      "Top_similarities": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 87.9,
+          "Earth_Value": 7.9893,
+          "Planet_Value": 4.3603,
+          "Unit": "deg"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 65.96,
+          "Earth_Value": 57.1717,
+          "Planet_Value": 91.2132,
+          "Unit": "%"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 65.96,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        }
+      ],
+      "Hypotheses": [],
+      "Parameters": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 65.96,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 15.33,
+          "Earth_Value": 2271.3046,
+          "Planet_Value": 348.1602,
+          "Unit": "m",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 87.9,
+          "Earth_Value": 7.9893,
+          "Planet_Value": 4.3603,
+          "Unit": "deg",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 65.96,
+          "Earth_Value": 57.1717,
+          "Planet_Value": 91.2132,
+          "Unit": "%",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        }
+      ],
+      "Notes": [
+        "Planet DEM-i 3x kobudlaşdırıldı (180 m)",
+        "DEM sahələrinin ölçüsü 2x-dən çox fərqlənir: relyef müqayisəsi təsirlənə bilər"
+      ],
+      "Sensitivity": {
+        "S_min": 59.5,
+        "S_max": 60.5,
+        "Max_shift": 0.5
+      }
+    },
+    {
+      "Site_ID": "AZ_GOYGOL_01",
+      "Planet_Target": "Moon",
+      "Overall": 54.9,
+      "Status": "Incomplete",
+      "Coverage_pct": 40.0,
+      "Confidence": "Demo",
+      "Category_scores": {
+        "Terrain": 51.6,
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": 60.4
       },
-      "limitations": [
-        "Whether Acidalia pitted cones formed via subsurface mud volcanism, periglacial pingos, or spring mounds remains an active scientific hypothesis.",
-        "Current ambient Martian surface temperature (~-60°C) and low atmospheric pressure prevent liquid mud extrusion today."
-      ]
+      "Category_confidence": {
+        "Terrain": "Demo",
+        "Geology": null,
+        "Environment": null,
+        "Resources": null,
+        "Operations": "Demo"
+      },
+      "Top_differences": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 10.57,
+          "Earth_Value": 2271.3046,
+          "Planet_Value": 240.0798,
+          "Unit": "m"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 58.15,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 60.41,
+          "Earth_Value": 57.1717,
+          "Planet_Value": 96.7593,
+          "Unit": "%"
+        }
+      ],
+      "Top_similarities": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 86.1,
+          "Earth_Value": 7.9893,
+          "Planet_Value": 3.8201,
+          "Unit": "deg"
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 60.41,
+          "Earth_Value": 57.1717,
+          "Planet_Value": 96.7593,
+          "Unit": "%"
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 58.15,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap"
+        }
+      ],
+      "Hypotheses": [],
+      "Parameters": [
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_distribution",
+          "Score": 58.15,
+          "Earth_Value": null,
+          "Planet_Value": null,
+          "Unit": "% overlap",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Relief_p95_p5_m",
+          "Score": 10.57,
+          "Earth_Value": 2271.3046,
+          "Planet_Value": 240.0798,
+          "Unit": "m",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Terrain",
+          "Parameter": "Slope_std_deg",
+          "Score": 86.1,
+          "Earth_Value": 7.9893,
+          "Planet_Value": 3.8201,
+          "Unit": "deg",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        },
+        {
+          "Category": "Operations",
+          "Parameter": "Traversable_area_slope<15deg_pct",
+          "Score": 60.41,
+          "Earth_Value": 57.1717,
+          "Planet_Value": 96.7593,
+          "Unit": "%",
+          "Confidence": "Demo",
+          "Source": "DEM",
+          "Basis": "Observed",
+          "Limitation": null,
+          "Source_IDs": null
+        }
+      ],
+      "Notes": [
+        "Planet DEM-i 7x kobudlaşdırıldı (210 m)",
+        "DEM sahələrinin ölçüsü 2x-dən çox fərqlənir: relyef müqayisəsi təsirlənə bilər",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Geology/Rock_types",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Geology/Surface_processes",
+        "Buraxıldı (Earth_Items və ya Planet_Items boşdur): Resources/Subsurface_voids"
+      ],
+      "Sensitivity": {
+        "S_min": 54.5,
+        "S_max": 55.4,
+        "Max_shift": 0.5
+      }
     }
   ]
 }
