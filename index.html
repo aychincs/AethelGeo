@@ -380,6 +380,7 @@ function validate(d){if(!d||typeof d!=="object"||!Array.isArray(d.results)||!d.m
  d.results.forEach(function(r,i){if(!r.Site_ID||!r.Planet_Target||!r.Category_scores)throw new Error("results["+i+"] needs Site_ID, Planet_Target and Category_scores.");CATS.forEach(function(c){var v=r.Category_scores[c];if(v!==N&&v!==undefined&&(!nn(v)||v<0||v>100))throw new Error("results["+i+"] "+c+" must be 0 to 100 or null.")})})}
 function fillSel(sel,items){var v=sel.value;sel.innerHTML="";items.forEach(function(it){var e=document.createElement("option");e.value=it[0];e.textContent=it[1];sel.appendChild(e)});if(v&&items.some(function(i){return i[0]===v}))sel.value=v}
 function load(){
+ if (!Array.isArray(RES)) RES = []; // Əgər RES hələ yüklənməyibsə, onu boş massiv edirik ki, xəta verməsin
  var ids=Object.keys(SITES).filter(function(k){return RES.some(function(r){return sid(r.Site_ID)===k})});
  fillSel($("eSel"),ids.map(function(k){return[k,SITES[k].name]}));
  var pls=[];RES.forEach(function(r){if(pls.indexOf(r.Planet_Target)<0)pls.push(r.Planet_Target)});
