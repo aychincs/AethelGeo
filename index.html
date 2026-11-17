@@ -103,7 +103,7 @@ section h2:before{content:"";width:6px;height:24px;border-radius:3px;background:
 closely, and where the analogy breaks down. Every similarity score shows how it was
 built and how reliable each input is</p>
 <div class="row"><a class="btn pri" href="#earth">Explore Locations</a><a class="btn" href="#global">Global Reference Sites</a><a class="btn" href="#compare">Start Comparing</a></div>
-<div class="stats"><div class="stat"><b>3</b><span>Analysed areas in Azerbaijan</span></div><div class="stat"><b>6</b><span>Global reference analogue sites</span></div><div class="stat"><b>2</b><span>Moon and Mars targets</span></div><div class="stat"><b>5</b><span>Scoring categories, all labelled by reliability</span></div></div>
+<div class="stats"><div class="stat"><b>3</b><span>Analysed areas in Azerbaijan</span></div><div class="stat"><b>6</b><span>Global reference analogue sites</span></div><div class="stat"><b>4</b><span>Moon and Mars targets</span></div><div class="stat"><b>5</b><span>Scoring categories, all labelled by reliability</span></div></div>
 <svg viewBox="0 0 640 150" width="100%" style="max-width:640px;margin:18px 0" role="img" aria-label="Schematic of Earth, Moon and Mars, not to scale">
 <line x1="60" y1="70" x2="580" y2="70" stroke="var(--line)" stroke-dasharray="4 5"/>
 <circle cx="110" cy="70" r="46" fill="#0e4f66" stroke="var(--cy)" stroke-width="2"/><circle cx="270" cy="70" r="14" fill="#5b6b82" stroke="#9fb0c7"/><circle cx="470" cy="70" r="26" fill="#7a3b1c" stroke="var(--or)" stroke-width="2"/>
@@ -130,7 +130,7 @@ built and how reliable each input is</p>
 
 <section id="planets">
 <h2>Moon &amp; Mars Explorer</h2>
-<p class="lead">Planetary comparison sites. Site locations and descriptions come from published sources; terrain metrics show no data until they are extracted from LOLA and MOLA. The Moon site (Shackleton crater rim) and the Mars site (Acidalia Planitia) are candidate
+<p class="lead">Planetary comparison sites. Site locations and descriptions come from published sources; terrain metrics show no data until they are extracted from LOLA and MOLA. The four targets (Shackleton crater and Mare Tranquillitatis on the Moon, Jezero crater and Acidalia Planitia on Mars) are candidate
 comparison targets. Their boundaries are not final</p>
 <div class="tabs" id="ptabs"></div>
 <div class="g2"><div class="card" id="pinfo"></div><div><div id="pmap" role="application" aria-label="Moon and Mars map"></div><div class="ph" id="pph" style="display:none;margin-top:10px"></div><p class="mute" style="margin:6px 0 0">Candidate comparison targets, not final selections. Markers are approximate. Imagery: NASA Trek (Moon: LRO WAC mosaic, Mars: MOLA shaded relief).</p><div class="card" style="margin-top:14px"><h3>Why it interests habitat research</h3><p id="pwhy" style="margin:0"></p></div></div></div>
@@ -197,6 +197,88 @@ comparison targets. Their boundaries are not final</p>
 <footer>Conceptual research prototype. Not affiliated with or endorsed by NASA.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script type="application/json" id="ptargets">{
+  "meta": {
+    "schema_version": "3.0.0",
+    "coordinate_convention": "IAU 2000 Planetocentric Latitude (-90 to +90) and East Longitude (0 to 360 E, with -180 to +180 equivalent for GIS mapping)."
+  },
+  "targets": [
+    {
+      "target_id": "MOON_SHACKLETON_01",
+      "body": "Moon",
+      "name": "Shackleton Crater & South Pole Rim",
+      "coordinates": {"lat": -89.67, "lon_east_360": 129.78, "lon_gis_180": 129.78, "rim_reference_lat": -89.9, "rim_reference_lon": 129.2},
+      "geological_setting": "Lunar South Pole-Aitken basin margin; anorthositic highland crust with permanently shadowed crater floor (<40 K) and near-persistently sunlit rim peaks.",
+      "landform_types": ["impact crater", "steep scarp", "ridge"],
+      "datasets": {"imagery_tiles": "NASA Trek LRO WAC Mosaic Global 303ppd v02 (~100 m/px)", "altimetry_reference": "LRO Lunar Orbiter Laser Altimeter (LOLA)"},
+      "literature_metrics": {
+        "crater_diameter_km": {"value": 21.0, "provenance": "literature", "citation": "Zuber et al. (2012), Nature 486"},
+        "crater_depth_km": {"value": 4.2, "provenance": "literature", "citation": "Zuber et al. (2012), Nature 486"},
+        "interior_wall_slope_deg": {"value": 30.5, "provenance": "literature", "citation": "Zuber et al. (2012), Nature 486 (~30-31 deg)"},
+        "aoi_relief_p95_p5_m": {"value": null, "provenance": "unavailable", "note": "Standardized 200 m LOLA AOI raster not yet extracted; pairwise engine uses labeled Demo lunar DEM."}
+      },
+      "limitations": [
+        "Airless ultra-high vacuum (~10^-12 torr), 1/6 g gravity, and space-weathered agglutinitic regolith cannot be reproduced on Earth.",
+        "Extreme cryogenic thermal contrast (~40 K permanently shadowed interior vs. sunlit rim) exceeds any terrestrial environment."
+      ]
+    },
+    {
+      "target_id": "MOON_TRANQUILLITATIS_01",
+      "body": "Moon",
+      "name": "Mare Tranquillitatis (Apollo 11 & Tranquillitatis Pit)",
+      "coordinates": {"lat": 8.335, "lon_east_360": 33.222, "lon_gis_180": 33.222, "apollo11_lat": 0.6741, "apollo11_lon": 23.473},
+      "geological_setting": "Nearside lunar mare basin; Late Imbrian high-titanium basaltic lava plains (~3.6-3.9 Ga) featuring wrinkle ridges, small impact craters, and the Tranquillitatis collapse skylight pit (~100 m diameter).",
+      "landform_types": ["lava flow", "ash plain", "impact crater", "collapse pit"],
+      "datasets": {"imagery_tiles": "NASA Trek LRO WAC Mosaic Global 303ppd v02 (~100 m/px)", "altimetry_reference": "LRO LOLA & LROC NAC (Wagner & Robinson, 2014)"},
+      "literature_metrics": {
+        "mean_elevation_m": {"value": -1800, "provenance": "literature", "citation": "Smith et al. (2010), GRL (LOLA datum)"},
+        "regional_slope_deg": {"value": 3.5, "provenance": "literature", "citation": "Rosenburg et al. (2011), JGR (<2-5 deg at km baselines)"},
+        "aoi_relief_p95_p5_m": {"value": null, "provenance": "unavailable", "note": "Standardized 200 m LOLA AOI raster not yet extracted; pairwise engine uses labeled Demo lunar DEM."}
+      },
+      "limitations": [
+        "Note: Marius Hills (~14.0 N, 303.2 E in Oceanus Procellarum) is a separate complex ~2,400 km west and is not conflated with Mare Tranquillitatis.",
+        "Anhydrous, vacuum-weathered high-Ti mare basalt differs from hydrous palagonitic terrestrial basalts."
+      ]
+    },
+    {
+      "target_id": "MARS_JEZERO_01",
+      "body": "Mars",
+      "name": "Jezero Crater (Western Fan-Delta & Paleolake)",
+      "coordinates": {"lat": 18.38, "lon_east_360": 77.58, "lon_gis_180": 77.58},
+      "geological_setting": "Western Isidis Planitia margin; ~45 km Noachian-Hesperian paleolake impact basin preserving fluvio-deltaic sandstones/mudstones, Mg-carbonates, olivine cumulates, and smectite clays.",
+      "landform_types": ["impact crater", "alluvial fan", "inverted channel", "butte"],
+      "datasets": {"imagery_tiles": "NASA Trek MGS MOLA Color Shaded Relief Global 463m", "altimetry_reference": "MGS MOLA & MRO HiRISE/CTX (Goudge et al., 2015; Farley et al., 2020)"},
+      "literature_metrics": {
+        "crater_diameter_km": {"value": 45.0, "provenance": "literature", "citation": "Goudge et al. (2015), JGR Planets 120(4)"},
+        "crater_floor_elevation_m": {"value": -2570, "provenance": "literature", "citation": "Farley et al. (2020), Space Sci. Rev. 216"},
+        "aoi_relief_p95_p5_m": {"value": null, "provenance": "unavailable", "note": "Standardized 180 m MOLA/CTX AOI raster not yet extracted; pairwise engine uses labeled Demo Mars DEM."}
+      },
+      "limitations": [
+        "Thin CO2 atmosphere (~610 Pa), 0.38 g gravity, and ionizing surface radiation cannot be simulated in terrestrial deserts.",
+        "Jezero's mafic/ultramafic olivine-carbonate mineralogy differs from quartz-dominated terrestrial fluvial sandstones."
+      ]
+    },
+    {
+      "target_id": "MARS_ACIDALIA_01",
+      "body": "Mars",
+      "name": "Southern Acidalia Planitia (Pitted Mound Field)",
+      "coordinates": {"lat": 49.8, "lon_east_360": 339.3, "lon_gis_180": -20.7},
+      "geological_setting": "Northern lowlands (Vastitas Borealis Formation); Late Hesperian-Amazonian fine-grained plains containing thousands of kilometer-scale pitted cones and domes interpreted as mud volcanoes or spring mounds.",
+      "landform_types": ["cone", "dome", "flow structure"],
+      "datasets": {"imagery_tiles": "NASA Trek MGS MOLA Color Shaded Relief Global 463m", "altimetry_reference": "MGS MOLA & MRO HiRISE (Oehler & Allen, 2010)"},
+      "literature_metrics": {
+        "regional_elevation_m": {"value": -4500, "provenance": "literature", "citation": "Oehler & Allen (2010), Icarus 208(2)"},
+        "mound_height_range_m": {"value": 60, "provenance": "literature", "citation": "Oehler & Allen (2010), Icarus 208(2) (~20-100 m)"},
+        "aoi_relief_p95_p5_m": {"value": null, "provenance": "unavailable", "note": "Standardized 180 m MOLA/CTX AOI raster not yet extracted; pairwise engine uses labeled Demo Mars DEM."}
+      },
+      "limitations": [
+        "Whether Acidalia pitted cones formed via subsurface mud volcanism, periglacial pingos, or spring mounds remains an active scientific hypothesis.",
+        "Current ambient Martian surface temperature (~-60°C) and low atmospheric pressure prevent liquid mud extrusion today."
+      ]
+    }
+  ]
+}
+</script>
 <script>
 var N=null;
 /* ---------- Config (no secrets in the repository) ---------- */
@@ -206,8 +288,9 @@ var CFG={
  /* NASA Trek layers. Layer names, file extension and native zoom must be checked in a browser. */
  TREK:{
   Moon:{url:"https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/{z}/{y}/{x}.jpg",nz:7,attr:"Moon: LRO WAC mosaic, NASA/GSFC/Arizona State University, via NASA Trek"},
-  Mars:{url:"https://trek.nasa.gov/tiles/Mars/EQ/Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/{z}/{y}/{x}.jpg",nz:6,attr:"Mars: Viking MDIM 2.1 colour mosaic, NASA/USGS, via NASA Trek"}
- }
+  Mars:{url:"https://trek.nasa.gov/tiles/Mars/EQ/Mars_MGS_MOLA_ClrShade_merge_global_463m/1.0.0/default/default028mm/{z}/{y}/{x}.jpg",nz:6,attr:"Mars: MOLA colour shaded relief, NASA/MOLA Science Team, via NASA Trek"}
+ },
+ TREK_ALT:{Mars:{url:"https://trek.nasa.gov/tiles/Mars/EQ/Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/{z}/{y}/{x}.jpg",nz:6,attr:"Mars: Viking MDIM 2.1 colour mosaic, NASA/USGS, via NASA Trek"}}
 };
 /* Results use AZ_DASHKESAN_01 and AZ_GOBUSTAN_01; the geo files use AZ_DASKESEN_01 and AZ_QOBUSTAN_01.
    The team confirmed these are the same sites. */
@@ -221,11 +304,14 @@ var PLABEL={Slope_distribution:"Slope distribution overlap",Relief_p95_p5_m:"Rel
  "Traversable_area_slope<15deg_pct":"Traversable area (slope < 15\u00b0)",Landform_types:"Landform types",Formation_process:"Formation process"};
 /* Existing demo entries kept from the original prototype (not in the data files). */
 var GANJA={id:"ganja_caves",name:"Ganja caves",lat:40.68,lon:46.36,demo:true,note:"Demo entry from the original prototype. Coordinates and origin of the caves are not confirmed, and not shown to be a lava tube. Not in the analysis data, so it has no comparison result."};
-var PLAN={
- acidalia:{name:"Acidalia Planitia (Mars)",body:"Mars",lat:49.76,lon:339.26,metrics:{slope_mean_deg:null,relief_m:null,roughness_m:null},note:"Large plain in the northern lowlands, about 3,360 km across (USGS Gazetteer centre).",why:"Literature: Oehler and Allen (2010, Icarus 208, 636-657) mapped more than 18,000 circular mounds in southern Acidalia Planitia and proposed that many are mud volcanoes. This is a debated interpretation. NASA-affiliated researchers have also studied mud volcanoes in Azerbaijan as terrestrial analogues for such mounds, which links this Mars target to the Gobustan area. The analogy concerns the landform type; it does not make Gobustan equivalent to Acidalia."},
- lunar:{name:"Shackleton crater rim (Moon)",body:"Moon",lat:-89.67,lon:129.78,metrics:{slope_mean_deg:null,relief_m:null,roughness_m:null},note:"Impact crater at the lunar south pole, about 21 km wide and 4.2 km deep (LOLA).",why:"Literature: Zuber et al. (2012, Nature 486, 378-381) used LOLA topography to study Shackleton. Its rim receives near-continuous sunlight while the interior is permanently shadowed, which matters for power and for possible ice. Catalogue coordinates differ slightly between sources."}};
+var PLAN={};
+(function(){var FB=[{target_id:"MARS_ACIDALIA_01",body:"Mars",name:"Southern Acidalia Planitia (Pitted Mound Field)",coordinates:{lat:49.8,lon_east_360:339.3,lon_gis_180:-20.7},geological_setting:"Northern lowlands plain with thousands of pitted cones and domes interpreted as mud volcanoes or spring mounds.",landform_types:["cone","dome","flow structure"],datasets:{},literature_metrics:{},limitations:["Target data file could not be read; this is a reduced fallback entry."]},{target_id:"MOON_SHACKLETON_01",body:"Moon",name:"Shackleton Crater & South Pole Rim",coordinates:{lat:-89.67,lon_east_360:129.78,lon_gis_180:129.78},geological_setting:"Impact crater at the lunar south pole.",landform_types:["impact crater"],datasets:{},literature_metrics:{},limitations:["Target data file could not be read; this is a reduced fallback entry."]}],T=[];
+ try{T=JSON.parse(document.getElementById("ptargets").textContent).targets||[]}catch(e){}
+ if(!T.length)T=FB;
+ T.forEach(function(t){var c=t.coordinates||{};PLAN[t.target_id]={id:t.target_id,name:t.name,body:t.body,lat:c.lat,lon:nn0(c.lon_gis_180)?c.lon_gis_180:(c.lon_east_360>180?c.lon_east_360-360:c.lon_east_360),t:t,why:(t.geological_setting||"")+" Limitations: "+(t.limitations||[]).join(" ")}});
+ function nn0(x){return typeof x==="number"&&isFinite(x)}})();
 var MK=[["Mean slope (deg)","slope_mean_deg"],["Relief (m)","relief_m"],["Roughness (m)","roughness_m"]];
-var SITES={},RES=[],META=null,STATS=null,DATA_ERR="",W=Object.assign({},CAT_DEF_W),LAST=null,EP="",PT="acidalia";
+var SITES={},RES=[],META=null,STATS=null,DATA_ERR="",W=Object.assign({},CAT_DEF_W),LAST=null,EP="",PT="MARS_ACIDALIA_01";
 
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -250,7 +336,10 @@ function resFor(siteId,planet){return RES.filter(function(r){return sid(r.Site_I
 /* ---------- Data loading ---------- */
 function getJSON(f){return fetch(CFG.DATA+f).then(function(r){if(!r.ok)throw new Error(f+" HTTP "+r.status);return r.json()})}
 function build(geo,res,stats){
- STATS=stats;META=res.meta;RES=res.results;
+ if(Array.isArray(res))res={meta:{},results:res};
+ if(!res||typeof res!=="object"||!Array.isArray(res.results))throw new Error('results_v2.json must contain a "results" list (found: '+(res&&typeof res==="object"?Object.keys(res).join(", ")||"empty object":typeof res)+")");
+ if(!geo||!Array.isArray(geo.features))throw new Error("sites.geojson must contain a features list");
+ STATS=stats;META=res.meta||{};RES=res.results;
  geo.features.forEach(function(f){var id=f.properties.id,s=SITES[id]||(SITES[id]={id:id,name:SNAME[id]||id});
   if(f.properties.kind==="earth_aoi")s.poly=f;
   if(f.properties.kind==="center"){s.lon=f.geometry.coordinates[0];s.lat=f.geometry.coordinates[1]}});
@@ -300,12 +389,20 @@ function initEarthMap(){
 
 /* ---------- Moon & Mars Explorer ---------- */
 var PMAP=null,PBASE=null,PMARK={},PBODY="";
-function pcard(s){var h='<h3 style="color:var(--or)">'+esc(s.name)+'</h3><p class="mute" style="margin:0 0 8px">Coordinates: '+s.lat+', '+s.lon+' (approximate)</p><div class="tw"><table>';
- MK.forEach(function(m){h+='<tr><td>'+m[0]+'</td><td>'+val(s.metrics[m[1]])+(nn(s.metrics[m[1]])?' '+badge("demo"):'')+'</td></tr>'});
- return h+'</table></div><p class="mute">'+esc(s.note)+'</p><div class="warn">Demo values. Candidate comparison target, not a final selection. No boundary data is available yet.</div>'}
+function pcard(s){var t=s.t,c=t.coordinates||{};
+ var h='<h3 style="color:var(--or)">'+esc(s.name)+'</h3><p class="mute" style="margin:0 0 8px">'+esc(s.body)+' &middot; lat '+c.lat+'&deg;, east longitude '+c.lon_east_360+'&deg; ('+c.lon_gis_180+'&deg; on the map)</p><p style="margin:0 0 8px">'+esc(t.geological_setting||"")+'</p>';
+ if(t.landform_types&&t.landform_types.length)h+='<p class="mute" style="margin:0 0 8px">Landforms: '+t.landform_types.map(esc).join(", ")+'</p>';
+ var lm=t.literature_metrics||{},ks=Object.keys(lm);
+ if(ks.length){h+='<div class="tw"><table><tr><th>Metric</th><th>Value</th><th>Source</th></tr>';ks.forEach(function(k){var m=lm[k]||{};h+='<tr><td>'+esc(k.replace(/_/g," "))+'</td><td>'+(nn(m.value)?m.value:'no data')+' '+badge(m.provenance)+'</td><td class="mute">'+esc(m.citation||m.note||"")+'</td></tr>'});h+='</table></div>'}
+ var d=t.datasets||{};
+ if(d.imagery_tiles||d.altimetry_reference)h+='<p class="mute" style="margin:8px 0 0">Imagery: '+esc(d.imagery_tiles||"n/a")+'<br>Altimetry: '+esc(d.altimetry_reference||"n/a")+'</p>';
+ return h+'<div class="warn">Candidate comparison target, not a final selection. The AOI relief values are not extracted yet. Comparison scores use body-level demo DEMs, not this specific target.</div>'}
 function setBody(b){if(!PMAP||PBODY===b)return;PBODY=b;if(PBASE)PMAP.removeLayer(PBASE);var c=CFG.TREK[b],loaded=0,err=0;
- PBASE=L.tileLayer(c.url,{tileSize:256,noWrap:true,maxNativeZoom:c.nz,maxZoom:c.nz+1,minZoom:0,attribution:c.attr+" (NASA imagery; not endorsed by NASA)"});
- PBASE.on("tileload",function(){loaded++});PBASE.on("tileerror",function(){err++});PBASE.addTo(PMAP);
+ var swapped=false;
+ function mkL(c){var l=L.tileLayer(c.url,{tileSize:256,noWrap:true,maxNativeZoom:c.nz,maxZoom:c.nz+1,minZoom:0,attribution:c.attr+" (NASA imagery; not endorsed by NASA)"});
+  l.on("tileload",function(){loaded++});
+  l.on("tileerror",function(){err++;if(!loaded&&err>=6&&!swapped&&CFG.TREK_ALT[b]&&PBODY===b){swapped=true;PMAP.removeLayer(l);PBASE=mkL(CFG.TREK_ALT[b]);PBASE.addTo(PMAP)}});return l}
+ PBASE=mkL(c);PBASE.addTo(PMAP);
  $("pph").style.display="none";
  setTimeout(function(){if(PBODY===b&&!loaded){$("pph").style.display="";$("pph").innerHTML=b+' tiles could not be loaded from NASA Trek ('+err+' errors). The NASA server may be busy or blocked on this network; the site markers and data below still work. Try reloading.'}},8000)}
 function nl(x){return x>180?x-360:x}
@@ -314,7 +411,7 @@ function initPlanetMap(){
  try{PMAP=L.map("pmap",{crs:L.CRS.EPSG4326,center:[0,0],zoom:1,minZoom:0,maxZoom:7,maxBounds:[[-90,-180],[90,180]],scrollWheelZoom:false,worldCopyJump:false});
   Object.keys(PLAN).forEach(function(k){var s=PLAN[k];PMARK[k]=L.circleMarker([s.lat,nl(s.lon)],{radius:8,color:"#fff",weight:2,fillColor:"#f59e0b",fillOpacity:.9}).addTo(PMAP).bindTooltip(s.name);PMARK[k].on("click",function(){pickP(k)})});
   return true}catch(e){return false}}
-function pickP(k){if(!PLAN[k])k="acidalia";PT=k;var s=PLAN[k];
+function pickP(k){if(!PLAN[k])k=Object.keys(PLAN)[0];PT=k;var s=PLAN[k];
  $("ptabs").innerHTML="";Object.keys(PLAN).forEach(function(id){var b=document.createElement("button");b.type="button";b.textContent=PLAN[id].name;if(id===k)b.className="on";b.onclick=function(){pickP(id)};$("ptabs").appendChild(b)});
  $("pinfo").innerHTML=pcard(s)+'<button class="pri" id="useP" type="button">Compare '+s.body+' results</button>';
  $("useP").onclick=function(){$("pSel").value=s.body;go("compare")};
