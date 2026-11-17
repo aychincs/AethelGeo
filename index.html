@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AethelGeo Analogue Explorer | NASA Space Apps 2026</title> 
 <meta
-name="description" content="Comparing candidate Earth sites in Azerbaijan
+name="description" content="Comparing candidate Earth sites in Azerbaijan and reference analogue sites worldwide
 with Moon and Mars targets by terrain and other characteristics, with
 every input labelled by reliability.">
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
@@ -64,31 +64,68 @@ footer{max-width:1080px;margin:40px auto 0;padding:20px 16px 40px;color:var(--mu
 .g2>*,.g3>*{min-width:0}
 #eleaf,#pmap{height:380px;position:relative;z-index:0;border-radius:10px;border:1px solid var(--line);background:#07101f}
 .leaflet-container{font:inherit}.leaflet-tooltip{background:var(--panel);color:var(--ink);border-color:var(--line)}
+
+/* --- design upgrade --- */
+#home{max-width:none;padding:0 16px 24px;background:radial-gradient(1200px 500px at 85% -10%,rgba(34,211,238,.16),transparent 60%),radial-gradient(900px 500px at 0% 20%,rgba(245,158,11,.10),transparent 60%);position:relative;overflow:hidden}
+#home:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 62%,#9fd,transparent),radial-gradient(1.4px 1.4px at 47% 25%,#fff,transparent),radial-gradient(1px 1px at 63% 78%,#fff,transparent),radial-gradient(1.2px 1.2px at 78% 40%,#9fd,transparent),radial-gradient(1px 1px at 90% 70%,#fff,transparent),radial-gradient(1px 1px at 8% 85%,#fff,transparent),radial-gradient(1.3px 1.3px at 35% 90%,#fff,transparent)}
+.hero{max-width:1080px;margin:0 auto;padding:64px 0 8px;position:relative}
+.hero h1{font-size:clamp(38px,8vw,72px);letter-spacing:.02em;background:linear-gradient(90deg,#fff,var(--cy) 60%,var(--tq));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cy);border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin-bottom:14px;background:rgba(16,30,56,.7)}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin:22px 0}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:transform .2s,border-color .2s}
+.stat:hover{transform:translateY(-3px);border-color:var(--cy)}
+.stat b{display:block;font:600 34px/1.1 "Iowan Old Style",Georgia,serif;color:var(--cy)}
+.stat span{font-size:13px;color:var(--mute)}
+.btn.pri{box-shadow:0 0 22px rgba(34,211,238,.35)}
+.card{background:linear-gradient(170deg,var(--panel),#0d1a33);box-shadow:0 8px 28px rgba(0,0,0,.25)}
+section h2{display:flex;align-items:center;gap:10px}
+section h2:before{content:"";width:6px;height:24px;border-radius:3px;background:linear-gradient(var(--cy),var(--tq))}
+#home h2:before{display:none}
+#gmap{height:420px;position:relative;z-index:0;border-radius:12px;border:1px solid var(--line);background:#07101f}
+.gl{display:grid;gap:12px;grid-template-columns:1fr;margin-top:14px}
+@media(min-width:720px){.gl{grid-template-columns:repeat(3,1fr)}}
+.gc{cursor:pointer;text-align:left;font-weight:400;display:block;width:100%}
+.gc.on{border-color:var(--or)}
+.gc b{color:var(--ink);display:block;margin-bottom:2px}
+.tag{font-size:12px;color:var(--or)}
 </style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
 <body>
-<nav aria-label="Main"><b>AETHELGEO</b><a href="#home">Home</a><a href="#earth">Earth Explorer</a><a href="#planets">Moon &amp; Mars Explorer</a><a href="#compare">Site Comparison</a><a href="#habitat">3D Habitat</a><a href="#method">Methodology &amp; Data</a><a href="#about">About the Project</a></nav>
+<nav aria-label="Main"><b>AETHELGEO</b><a href="#home">Home</a><a href="#earth">Earth Explorer</a><a href="#global">Global Sites</a><a href="#planets">Moon &amp; Mars Explorer</a><a href="#compare">Site Comparison</a><a href="#habitat">3D Habitat</a><a href="#method">Methodology &amp; Data</a><a href="#about">About the Project</a></nav>
 
-<section id="home">
+<section id="home"><div class="hero">
+<span class="eyebrow">NASA Space Apps Challenge 2026</span>
 <h1>AETHELGEO Analogue Explorer</h1>
 <p style="font-size:20px;color:var(--cy);margin:0 0 12px">Exploring Terrestrial Analogues for Lunar and Martian Habitats</p>
-<p class="lead">We ask which places in Azerbaijan resemble candidate Moon and Mars sites, how
+<p class="lead">We ask which places on Earth, starting with Azerbaijan and set against well-known analogue sites worldwide, resemble candidate Moon and Mars sites, how
 closely, and where the analogy breaks down. Every similarity score shows how it was
 built and how reliable each input is</p>
-<div class="row"><a class="btn pri" href="#earth">Explore Locations</a><a class="btn" href="#compare">Start Comparing</a></div>
+<div class="row"><a class="btn pri" href="#earth">Explore Locations</a><a class="btn" href="#global">Global Reference Sites</a><a class="btn" href="#compare">Start Comparing</a></div>
+<div class="stats"><div class="stat"><b>3</b><span>Analysed areas in Azerbaijan</span></div><div class="stat"><b>6</b><span>Global reference analogue sites</span></div><div class="stat"><b>2</b><span>Moon and Mars targets</span></div><div class="stat"><b>5</b><span>Scoring categories, all labelled by reliability</span></div></div>
 <svg viewBox="0 0 640 150" width="100%" style="max-width:640px;margin:18px 0" role="img" aria-label="Schematic of Earth, Moon and Mars, not to scale">
 <line x1="60" y1="70" x2="580" y2="70" stroke="var(--line)" stroke-dasharray="4 5"/>
 <circle cx="110" cy="70" r="46" fill="#0e4f66" stroke="var(--cy)" stroke-width="2"/><circle cx="270" cy="70" r="14" fill="#5b6b82" stroke="#9fb0c7"/><circle cx="470" cy="70" r="26" fill="#7a3b1c" stroke="var(--or)" stroke-width="2"/>
-<text x="110" y="138" text-anchor="middle">Earth: Azerbaijan sites</text><text x="270" y="108" text-anchor="middle">Moon: Lunar Highlands</text><text x="470" y="118" text-anchor="middle">Mars: Acidalia Planitia</text>
+<text x="110" y="138" text-anchor="middle">Earth: Azerbaijan + global sites</text><text x="270" y="108" text-anchor="middle">Moon: Lunar Highlands</text><text x="470" y="118" text-anchor="middle">Mars: Acidalia Planitia</text>
 <text x="320" y="18" text-anchor="middle">Schematic only, not to scale</text></svg>
 <div class="card"><h3>Why terrestrial analogues matter</h3><p style="margin:0">Testing equipment and habitat ideas on the Moon or Mars is expensive and rare. Places on Earth that resemble parts of those worlds in terrain, geology or environment let researchers practise and test cheaply. The harder question is which places really resemble which, and by how much. This tool makes that comparison explicit and shows its limits.</p></div>
-</section>
+</div></section>
 
 <section id="earth">
 <h2>Earth Explorer</h2>
 <p class="lead">Candidate analogue sites in Azerbaijan. Select an outline or marker to see its data and how reliable each part is.</p>
 <div class="g2"><div class="card"><div id="eleaf" role="application" aria-label="Terrain map of candidate sites"></div><svg id="emap" viewBox="0 0 400 270" width="100%" role="group" aria-label="Plot of site coordinates"></svg><p class="mute" style="margin:6px 0 0" id="emapnote">Loading map...</p></div><div class="card" id="einfo"></div></div>
+</section>
+
+<section id="global">
+<h2>Global Reference Sites</h2>
+<p class="lead">Azerbaijan is not tested in isolation. These places are widely reported as Moon or Mars analogues, so they give the Azerbaijan results a wider frame. They are context only: no terrain statistics or similarity scores have been derived for them yet, and nothing here is a result.</p>
+<div class="tabs" id="gtabs"></div>
+<div class="card" style="padding:10px"><div id="gmap" role="application" aria-label="World map of reference analogue sites"></div></div>
+<p class="mute" id="gnote" style="margin:6px 0 0">Cyan marker: the Azerbaijan areas analysed in this project. Orange markers: global reference sites.</p>
+<div class="gl" id="glist"></div>
+<div class="warn">All entries below are labelled unverified: general knowledge, to be checked against cited sources before use. Coordinates are approximate.</div>
 </section>
 
 <section id="planets">
@@ -155,7 +192,7 @@ comparison targets. Their boundaries are not final</p>
 <tr><td><a href="https://dataspace.copernicus.eu" target="_blank" rel="noopener">Copernicus Data Space</a></td><td>Sentinel imagery of Azerbaijan</td><td class="part">not integrated</td></tr></table></div></div>
 </section>
 
-<section id="about"><h2>About the Project</h2><p class="lead">AETHELGEO is a student team project for the NASA Space Apps Challenge 2026, challenge “Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars”. All current numbers are demo values and are not scientific results. What we built during the hackathon: We developed the research and comparison content of our interface prototype by bringing together geological studies, regional geological maps and Earth observation references for Dashkasan, Goygol, the Ganja surroundings and Gobustan. Our research drew on materials from the Institute of Geology and Geophysics of AMEA, published studies on the Dashkasan skarn-iron deposits, official Azerbaijani geological and environmental sources, and satellite imagery from Copernicus Sentinel-2 and Google Earth. For planetary context, we consulted NASA and USGS resources, including lunar and Martian terrain references and Mars orbital imagery. We also integrated our Blender-created 3D habitat model into the website and clarified the comparison methodology, data reliability labels and scientific limitations. AI tools assisted with code and drafting.</p></section>
+<section id="about"><h2>About the Project</h2><p class="lead">AETHELGEO is a student team project for the NASA Space Apps Challenge 2026, challenge “Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars”. All current numbers are demo values and are not scientific results. What we built during the hackathon: We developed the research and comparison content of our interface prototype by bringing together geological studies, regional geological maps and Earth observation references for Dashkasan, Goygol, the Ganja surroundings and Gobustan, and added a set of globally reported reference analogue sites (Iceland, Canada, Chile, Hawaii, Utah, Sicily) as unverified context. Our research drew on materials from the Institute of Geology and Geophysics of AMEA, published studies on the Dashkasan skarn-iron deposits, official Azerbaijani geological and environmental sources, and satellite imagery from Copernicus Sentinel-2 and Google Earth. For planetary context, we consulted NASA and USGS resources, including lunar and Martian terrain references and Mars orbital imagery. We also integrated our Blender-created 3D habitat model into the website and clarified the comparison methodology, data reliability labels and scientific limitations. AI tools assisted with code and drafting.</p></section>
 <footer>Conceptual research prototype. Not affiliated with or endorsed by NASA.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -364,5 +401,34 @@ function initAois(){/* AOIs are added after the data has loaded */
  $("emapnote").textContent="Cyan outlines are the analysed areas (AOI) from sites.geojson. The orange dashed marker is a demo entry with unconfirmed coordinates. Terrain overlays (hillshade, slope) are not shown yet because their map bounds are not confirmed."}
 
 </script>
+<script>
+(function(){
+var G=[
+{n:"Askja, Iceland",la:65.03,lo:-16.75,b:"Moon",t:"Volcanic highland with basalt and ash terrain. Reported as a site where Apollo astronauts trained in the 1960s."},
+{n:"Haughton impact crater, Devon Island, Canada",la:75.37,lo:-89.68,b:"Mars",t:"Polar impact crater with a cold, dry, rocky setting. Reported as the site of the Haughton-Mars Project."},
+{n:"Atacama Desert (Yungay area), Chile",la:-24.08,lo:-69.9,b:"Mars",t:"One of the driest places on Earth. Widely used as a Mars analogue for dryness and low microbial life."},
+{n:"Mauna Kea, Hawaii, USA",la:19.82,lo:-155.47,b:"Moon",t:"Basaltic volcanic terrain with fine dusty soils. Reported for lunar resource and rover field tests."},
+{n:"Mars Desert Research Station, Utah, USA",la:38.41,lo:-110.79,b:"Mars",t:"Red, layered desert terrain. Reported as a habitat simulation site run by the Mars Society."},
+{n:"Mount Etna, Sicily, Italy",la:37.75,lo:15.0,b:"Moon",t:"Active basaltic volcano. Reported as a location for lunar-analogue robotics demonstrations."}];
+var F="All",SEL=-1,M=null,MK=[];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function vis(g){return F==="All"||g.b===F}
+function list(){var h="";G.forEach(function(g,i){if(!vis(g))return;h+='<button type="button" class="card gc'+(i===SEL?' on':'')+'" data-i="'+i+'"><b>'+esc(g.n)+'</b><span class="tag">Analogue for: '+g.b+'</span> <span class="badge c-unverified">unverified</span><p class="mute" style="margin:6px 0 0">'+esc(g.t)+'</p><p class="mute" style="margin:6px 0 0">'+g.la+', '+g.lo+' &middot; no data derived yet</p></button>'});
+ $("glist").innerHTML=h;$("glist").querySelectorAll(".gc").forEach(function(b){b.onclick=function(){pick(+b.getAttribute("data-i"))}})}
+function tabs(){var h="";["All","Moon","Mars"].forEach(function(t){h+='<button type="button"'+(t===F?' class="on"':'')+' data-t="'+t+'">'+(t==="All"?"All sites":t+" analogues")+'</button>'});
+ $("gtabs").innerHTML=h;$("gtabs").querySelectorAll("button").forEach(function(b){b.onclick=function(){F=b.getAttribute("data-t");SEL=-1;tabs();list();marks()}})}
+function marks(){if(!M)return;MK.forEach(function(m){M.removeLayer(m)});MK=[];
+ G.forEach(function(g,i){if(!vis(g))return;var m=L.circleMarker([g.la,g.lo],{radius:i===SEL?10:7,color:"#fff",weight:i===SEL?3:1,fillColor:"#f59e0b",fillOpacity:.95}).addTo(M).bindTooltip(g.n);m.on("click",function(){pick(i)});MK.push(m)})}
+function pick(i){SEL=i;list();marks();if(M)M.flyTo([G[i].la,G[i].lo],4,{duration:1.2})}
+tabs();list();
+if(window.L){try{M=L.map("gmap",{scrollWheelZoom:false,worldCopyJump:true,minZoom:1}).setView([30,10],2);
+ L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:12,subdomains:"abc",attribution:'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'}).addTo(M);
+ L.circleMarker([40.3,47.2],{radius:9,color:"#fff",weight:2,fillColor:"#22d3ee",fillOpacity:1}).addTo(M).bindTooltip("Azerbaijan: analysed areas (this project)");
+ marks()}catch(e){$("gmap").style.display="none";$("gnote").textContent="The map could not be loaded; the site list below still works."}}
+else{$("gmap").style.display="none";$("gnote").textContent="The map library could not be loaded; the site list below still works."}
+})();
+</script>
+
 </body>
 </html>
