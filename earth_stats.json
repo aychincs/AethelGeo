@@ -1,32 +1,427 @@
 {
-  "qobustan": {
-    "z_min": -42.4898796081543,
-    "z_max": 650.3046264648438,
-    "relief_m": 692.7944946289062,
-    "slope_mean": 1.9587420225143433,
-    "slope_std": 2.990957021713257,
-    "pct_below_10deg": 96.9596657560662,
-    "resolution_m": 200,
-    "utm_epsg": 32639
+  "meta": {
+    "schema_version": "3.0.0",
+    "crs": "EPSG:4326",
+    "provenance_definitions": {
+      "measured": "Directly calculated from gridded DEM datasets (NASADEM 200 m in earth_stats.json / results_v2.json).",
+      "literature": "Reported in peer-reviewed scientific publications or official NASA/USGS mission records.",
+      "unavailable": "Not yet extracted from gridded rasters or absent from verified citations; stored as null and never estimated."
+    }
   },
-  "goygol": {
-    "z_min": 282.4759826660156,
-    "z_max": 3657.66357421875,
-    "relief_m": 3375.1875,
-    "slope_mean": 13.967012405395508,
-    "slope_std": 7.989294528961182,
-    "pct_below_10deg": 35.23663629766992,
-    "resolution_m": 200,
-    "utm_epsg": 32638
-  },
-  "daskesen": {
-    "z_min": 287.7337951660156,
-    "z_max": 3464.940185546875,
-    "relief_m": 3177.206298828125,
-    "slope_mean": 13.230952262878418,
-    "slope_std": 7.805395603179932,
-    "pct_below_10deg": 38.1507180893981,
-    "resolution_m": 200,
-    "utm_epsg": 32638
-  }
+  "sites": [
+    {
+      "site_id": "AZ_QOBUSTAN_01",
+      "name": "Gobustan Mud Volcano Field",
+      "country": "Azerbaijan",
+      "continent": "Asia",
+      "region_level": "A",
+      "region_label": "Level A: South Caucasus & Surrounding Regions",
+      "coordinates": { "lat": 40.1, "lon": 49.3 },
+      "geological_category": "Mud Volcanism & Sedimentary Breccia",
+      "geology": {
+        "tectonic_setting": "South Caspian Basin fold-and-thrust belt",
+        "lithology": ["mud breccia", "shale", "claystone", "sandstone"],
+        "key_formations": ["Maykop Series (Oligocene-Miocene)", "Quaternary mud-volcano edifices"],
+        "landform_types": ["cone", "dome", "flow structure", "gryphon"],
+        "observed_processes": ["mud volcanism", "overpressured fluid expulsion"]
+      },
+      "terrain_metrics": {
+        "dataset": "NASADEM (NASA/LP DAAC)",
+        "resolution_m": 200,
+        "utm_epsg": 32639,
+        "z_min_m": { "value": -42.49, "provenance": "measured" },
+        "z_max_m": { "value": 650.3, "provenance": "measured" },
+        "relief_total_m": { "value": 692.79, "provenance": "measured" },
+        "relief_p95_p5_m": { "value": 368.17, "provenance": "measured" },
+        "slope_mean_deg": { "value": 1.96, "provenance": "measured" },
+        "slope_std_deg": { "value": 2.99, "provenance": "measured" },
+        "pct_slope_lt_10deg": { "value": 96.96, "provenance": "measured" },
+        "pct_slope_lt_15deg": { "value": 99.43, "provenance": "measured" }
+      },
+      "planetary_links": [
+        {
+          "target_id": "MARS_ACIDALIA_01",
+          "analogue_scope": "Geomorphology & subsurface fluid-expulsion processes",
+          "confidence": "literature",
+          "evidence": "Kilometer-scale pitted cones and lobate breccia flows share morphological characteristics with mounds in southern Acidalia Planitia.",
+          "limitations": "High terrestrial atmospheric pressure, active hydrocarbon/methane seepage, and coastal humidity differ sharply from cold, hyper-arid Martian conditions.",
+          "citations": ["Oehler & Allen (2010), Icarus 208(2)", "NTRS-20090010218", "NTRS-20100033209"]
+        }
+      ],
+      "field_testing_assessment": {
+        "traversable_area_lt_15deg_pct": { "value": 99.43, "provenance": "measured" },
+        "documented_analogue_campaign": "Regional geological field investigations (Institute of Geology and Geophysics of ANAS / AMEA)",
+        "documented_hazards": "Active gas/mud seepage vents and unconsolidated wet mud-breccia crusts.",
+        "environmental_fidelity_limit": "Semi-arid coastal climate; does not replicate extraterrestrial vacuum, thin CO2 atmosphere, radiation, or reduced gravity."
+      }
+    },
+    {
+      "site_id": "AZ_DASHKESAN_01",
+      "name": "Dashkasan Skarn & Intrusive Complex",
+      "country": "Azerbaijan",
+      "continent": "Asia",
+      "region_level": "A",
+      "region_label": "Level A: South Caucasus & Surrounding Regions",
+      "coordinates": { "lat": 40.520011, "lon": 46.073794 },
+      "geological_category": "Hydrothermal Alteration & Contact Metamorphism",
+      "geology": {
+        "tectonic_setting": "Somkheto-Karabakh tectonic zone, Lesser Caucasus",
+        "lithology": ["magnetite-garnet skarn", "granitoid", "hornfels", "alunite-pyrophyllite altered tuff"],
+        "key_formations": ["Upper Jurassic volcanogenic-carbonate sequence", "Dashkasan multiphase granitoid pluton"],
+        "landform_types": ["mountain massif", "incised valley", "intrusive ridge"],
+        "observed_processes": ["contact metasomatism", "hydrothermal alteration", "fluvial incision"]
+      },
+      "terrain_metrics": {
+        "dataset": "NASADEM (NASA/LP DAAC)",
+        "resolution_m": 200,
+        "utm_epsg": 32638,
+        "z_min_m": { "value": 287.73, "provenance": "measured" },
+        "z_max_m": { "value": 3464.94, "provenance": "measured" },
+        "relief_total_m": { "value": 3177.21, "provenance": "measured" },
+        "relief_p95_p5_m": { "value": 2321.24, "provenance": "measured" },
+        "slope_mean_deg": { "value": 13.23, "provenance": "measured" },
+        "slope_std_deg": { "value": 7.81, "provenance": "measured" },
+        "pct_slope_lt_10deg": { "value": 38.15, "provenance": "measured" },
+        "pct_slope_lt_15deg": { "value": 60.53, "provenance": "measured" }
+      },
+      "planetary_links": [
+        {
+          "target_id": "MARS_JEZERO_01",
+          "analogue_scope": "Hydrothermal sulfate/phyllosilicate alteration & iron-oxide resource prospecting",
+          "confidence": "literature",
+          "evidence": "Hydrothermal alunite, chlorite, epidote, and iron-oxide assemblages provide mineralogical testbeds for orbital/in-situ mineral mapping.",
+          "limitations": "Calc-silicate skarns require thick marine carbonate host rocks and prolonged magmatic fluid circulation absent on the Moon and rare on Mars.",
+          "citations": ["Regional skarn-iron studies, Institute of Geology and Geophysics of ANAS / AMEA"]
+        }
+      ],
+      "field_testing_assessment": {
+        "traversable_area_lt_15deg_pct": { "value": 60.53, "provenance": "measured" },
+        "documented_analogue_campaign": "Mineralogical and remote-sensing reference site (AETHELGEO regional survey)",
+        "documented_hazards": "Steep mountain relief (>3,177 m total relief) and legacy open-pit mining excavations.",
+        "environmental_fidelity_limit": "Montane temperate climate with vegetative cover; high relief limits flat-plain rover analogies."
+      }
+    },
+    {
+      "site_id": "AZ_GOYGOL_01",
+      "name": "Goygol – Murovdag Alpine Massif",
+      "country": "Azerbaijan",
+      "continent": "Asia",
+      "region_level": "A",
+      "region_label": "Level A: South Caucasus & Surrounding Regions",
+      "coordinates": { "lat": 40.4, "lon": 46.317 },
+      "geological_category": "High-Relief Crystalline & Volcanic-Sedimentary Massif",
+      "geology": {
+        "tectonic_setting": "Northern slope of Murovdag Range, Lesser Caucasus",
+        "lithology": ["basaltic andesite", "tuff", "limestone", "crystalline basement"],
+        "key_formations": ["Middle-Upper Jurassic volcanic-sedimentary strata", "Holocene rockslide-dammed lake basins"],
+        "landform_types": ["alpine ridge", "steep scarp", "talus slope", "dammed basin"],
+        "observed_processes": ["mass wasting", "fluvial erosion", "glacial/periglacial sculpting"]
+      },
+      "terrain_metrics": {
+        "dataset": "NASADEM (NASA/LP DAAC)",
+        "resolution_m": 200,
+        "utm_epsg": 32638,
+        "z_min_m": { "value": 282.48, "provenance": "measured" },
+        "z_max_m": { "value": 3657.66, "provenance": "measured" },
+        "relief_total_m": { "value": 3375.19, "provenance": "measured" },
+        "relief_p95_p5_m": { "value": 2271.3, "provenance": "measured" },
+        "slope_mean_deg": { "value": 13.97, "provenance": "measured" },
+        "slope_std_deg": { "value": 7.99, "provenance": "measured" },
+        "pct_slope_lt_10deg": { "value": 35.24, "provenance": "measured" },
+        "pct_slope_lt_15deg": { "value": 57.17, "provenance": "measured" }
+      },
+      "planetary_links": [
+        {
+          "target_id": "MOON_SHACKLETON_01",
+          "analogue_scope": "Steep-slope terrain navigation & high-relief scarp stress-testing",
+          "confidence": "measured",
+          "evidence": "High local relief (3,375 m) and steep mean slopes (13.97°) provide demanding topographic gradients for slope-hazard sensors.",
+          "limitations": "Dense forest below treeline, freshwater lakes, and active hydrological weathering preclude environmental or regolith analogy.",
+          "citations": ["NASADEM 200 m terrain extraction (earth_stats.json)"]
+        }
+      ],
+      "field_testing_assessment": {
+        "traversable_area_lt_15deg_pct": { "value": 57.17, "provenance": "measured" },
+        "documented_analogue_campaign": "Topographic slope-gradient benchmark (AETHELGEO regional survey)",
+        "documented_hazards": "Steep alpine scarps, rockfall talus, and protected national park environmental restrictions.",
+        "environmental_fidelity_limit": "Forested alpine ecosystem; relevant only for steep-terrain sensor/mobility testing."
+      }
+    },
+    {
+      "site_id": "TR_NEMRUT_01",
+      "name": "Nemrut Caldera & Volcanic Complex",
+      "country": "Turkey",
+      "continent": "Asia",
+      "region_level": "A",
+      "region_label": "Level A: South Caucasus & Surrounding Regions",
+      "coordinates": { "lat": 38.65, "lon": 42.23 },
+      "geological_category": "Collapse Caldera & Pyroclastic/Obsidian Volcanism",
+      "geology": {
+        "tectonic_setting": "East Anatolian Volcanic Province / Bitlis-Zagros collision zone",
+        "lithology": ["peralkaline trachyte", "rhyolitic obsidian", "basaltic scoria", "ignimbrite"],
+        "key_formations": ["Nemrut Quaternary caldera (~8.5 x 7 km)", "Post-caldera lava domes and pyroclastic cones"],
+        "landform_types": ["caldera", "lava flow", "pyroclastic cone", "ash plain"],
+        "observed_processes": ["caldera collapse", "explosive pyroclastic volcanism", "effusive lava emplacement"]
+      },
+      "terrain_metrics": {
+        "dataset": "Published literature (Ulusoy et al., 2008); gridded AOI DEM pending",
+        "resolution_m": null,
+        "utm_epsg": null,
+        "z_min_m": { "value": 2247, "provenance": "literature", "note": "Caldera lake surface elevation (Ulusoy et al., 2008)" },
+        "z_max_m": { "value": 2948, "provenance": "literature", "note": "Caldera summit rim elevation (Ulusoy et al., 2008)" },
+        "relief_total_m": { "value": 701, "provenance": "literature", "note": "Rim-to-lake elevation difference (Ulusoy et al., 2008)" },
+        "relief_p95_p5_m": { "value": null, "provenance": "unavailable" },
+        "slope_mean_deg": { "value": null, "provenance": "unavailable" },
+        "slope_std_deg": { "value": null, "provenance": "unavailable" },
+        "pct_slope_lt_10deg": { "value": null, "provenance": "unavailable" },
+        "pct_slope_lt_15deg": { "value": null, "provenance": "unavailable" }
+      },
+      "planetary_links": [
+        {
+          "target_id": "MOON_TRANQUILLITATIS_01",
+          "analogue_scope": "Volcanic collapse depressions, pyroclastic deposits & glassy tephra",
+          "confidence": "literature",
+          "evidence": "Caldera collapse morphology and glassy volcanic tephra provide structural analogies to lunar volcanic pits and pyroclastic mantles.",
+          "limitations": "Peralkaline silicic compositions are more chemically evolved than lunar/Martian tholeiitic basalts, and the eastern caldera holds a freshwater lake.",
+          "citations": ["Ulusoy et al. (2008), J. Volcanol. Geotherm. Res. 174(4)"]
+        }
+      ],
+      "field_testing_assessment": {
+        "traversable_area_lt_15deg_pct": { "value": null, "provenance": "unavailable" },
+        "documented_analogue_campaign": "Volcanological & structural mapping studies (Ulusoy et al., 2008)",
+        "documented_hazards": "Steep inner caldera walls, loose obsidian/pumice scree, and seasonal snowpack at >2,200 m elevation.",
+        "environmental_fidelity_limit": "Sub-alpine continental climate with caldera lake; lacks airless lunar regolith weathering."
+      }
+    },
+    {
+      "site_id": "CL_ATACAMA_01",
+      "name": "Yungay Core, Atacama Desert",
+      "country": "Chile",
+      "continent": "South America",
+      "region_level": "B",
+      "region_label": "Level B: International Planetary Analogue Environments",
+      "coordinates": { "lat": -24.0833, "lon": -69.9167 },
+      "geological_category": "Hyper-Arid Evaporitic & Alluvial Desert",
+      "geology": {
+        "tectonic_setting": "Central Depression forearc basin, Northern Chile",
+        "lithology": ["alluvial gravel", "nitrate-sulfate-chloride evaporites", "perchlorate-bearing regolith"],
+        "key_formations": ["Miocene-Pleistocene alluvial fans", "Nitrate/sulfate duricrusts"],
+        "landform_types": ["alluvial fan", "desert pavement", "playa crust"],
+        "observed_processes": ["hyper-arid salt accumulation", "eolian deflation", "photochemical oxidation"]
+      },
+      "terrain_metrics": {
+        "dataset": "Published literature (Navarro-Gonzalez et al., 2003; McKay et al., 2003); gridded AOI DEM pending",
+        "resolution_m": null,
+        "utm_epsg": null,
+        "z_min_m": { "value": 960, "provenance": "literature", "note": "Yungay basin floor (~960-1050 m; Navarro-Gonzalez et al., 2003)" },
+        "z_max_m": { "value": 1050, "provenance": "literature", "note": "Yungay basin floor (~960-1050 m; Navarro-Gonzalez et al., 2003)" },
+        "relief_total_m": { "value": null, "provenance": "unavailable" },
+        "relief_p95_p5_m": { "value": null, "provenance": "unavailable" },
+        "slope_mean_deg": { "value": null, "provenance": "unavailable" },
+        "slope_std_deg": { "value": null, "provenance": "unavailable" },
+        "pct_slope_lt_10deg": { "value": null, "provenance": "unavailable" },
+        "pct_slope_lt_15deg": { "value": null, "provenance": "unavailable" }
+      },
+      "planetary_links": [
+        {
+          "target_id": "MARS_JEZERO_01",
+          "analogue_scope": "Hyper-arid soil chemistry, sulfate/perchlorate salts & astrobiology",
+          "confidence": "literature",
+          "evidence": "Mean annual precipitation <2 mm/yr, oxidized sulfate/perchlorate soils, and ultra-low microbial biomass benchmark Martian surface chemistry.",
+          "limitations": "Dominated by felsic/andesitic alluvial sediments rather than primary Martian basaltic crust; lacks Martian sub-zero temperatures (~-60°C) and thin CO2 atmosphere.",
+          "citations": ["Navarro-Gonzalez et al. (2003), Science 302", "McKay et al. (2003), Astrobiology 3(2)"]
+        }
+      ],
+      "field_testing_assessment": {
+        "traversable_area_lt_15deg_pct": { "value": null, "provenance": "unavailable" },
+        "documented_analogue_campaign": "NASA astrobiology, rover autonomy, and life-detection field trials (Navarro-Gonzalez et al., 2003)",
+        "documented_hazards": "Extreme UV irradiance, hyper-arid dehydration, and fine dust.",
+        "environmental_fidelity_limit": "Earth atmospheric pressure (~900 hPa at 1,000 m) and diurnal temperatures above freezing differ from Mars."
+      }
+    },
+    {
+      "site_id": "IS_ASKJA_01",
+      "name": "Askja Volcanic System & Dyngjufjöll",
+      "country": "Iceland",
+      "continent": "Europe",
+      "region_level": "B",
+      "region_label": "Level B: International Planetary Analogue Environments",
+      "coordinates": { "lat": 65.0333, "lon": -16.75 },
+      "geological_category": "Basaltic Caldera, Tephra Sheet & Glaciovolcanic Terrain",
+      "geology": {
+        "tectonic_setting": "Northern Volcanic Zone divergent plate boundary, Iceland",
+        "lithology": ["tholeiitic basalt", "basaltic pumice/tephra", "hyaloclastite"],
+        "key_formations": ["Askja nested calderas", "1875 rhyolitic/basaltic tephra sheets", "Dyngjufjöll hyaloclastite ridges"],
+        "landform_types": ["caldera", "lava flow", "ash plain", "hyaloclastite ridge"],
+        "observed_processes": ["basaltic effusive volcanism", "subglacial eruption", "eolian ash reworking"]
+      },
+      "terrain_metrics": {
+        "dataset": "Published literature (Hartmann et al., 2003); gridded AOI DEM pending",
+        "resolution_m": null,
+        "utm_epsg": null,
+        "z_min_m": { "value": 1050, "provenance": "literature", "note": "Askja caldera floor (~1050-1100 m; Hartmann et al., 2003)" },
+        "z_max_m": { "value": 1510, "provenance": "literature", "note": "Dyngjufjöll rim peaks (~1510 m; Hartmann et al., 2003)" },
+        "relief_total_m": { "value": null, "provenance": "unavailable" },
+        "relief_p95_p5_m": { "value": null, "provenance": "unavailable" },
+        "slope_mean_deg": { "value": null, "provenance": "unavailable" },
+        "slope_std_deg": { "value": null, "provenance": "unavailable" },
+        "pct_slope_lt_10deg": { "value": null, "provenance": "unavailable" },
+        "pct_slope_lt_15deg": { "value": null, "provenance": "unavailable" }
+      },
+      "planetary_links": [
+        {
+          "target_id": "MOON_TRANQUILLITATIS_01",
+          "analogue_scope": "Basaltic lava flows, ash/tephra regolith & Apollo geological field training",
+          "confidence": "literature",
+          "evidence": "Unvegetated basaltic lavas and tephra plains served as NASA Apollo astronaut field training grounds and Martian volcano-ice analogue sites.",
+          "limitations": "High subarctic precipitation/snowmelt and active hydrothermal degassing weather volcanic glass faster than on the anhydrous Moon.",
+          "citations": ["Hartmann et al. (2003), Icarus 162(2)"]
+        }
+      ],
+      "field_testing_assessment": {
+        "traversable_area_lt_15deg_pct": { "value": null, "provenance": "unavailable" },
+        "documented_analogue_campaign": "NASA Apollo 15/17 astronaut geology training and Mars gully/volcanism field campaigns (Hartmann et al., 2003)",
+        "documented_hazards": "Subarctic weather shifts, glacial meltwater crossings, and geothermal steam vents.",
+        "environmental_fidelity_limit": "Wet subarctic climate; lacks lunar vacuum and cryogenic diurnal extremes."
+      }
+    },
+    {
+      "site_id": "US_MDRS_01",
+      "name": "San Rafael Swell / MDRS Region, Utah",
+      "country": "United States",
+      "continent": "North America",
+      "region_level": "B",
+      "region_label": "Level B: International Planetary Analogue Environments",
+      "coordinates": { "lat": 38.4064, "lon": -110.7919 },
+      "geological_category": "Fluvial-Lacustrine Sandstone, Mudstone & Inverted Channels",
+      "geology": {
+        "tectonic_setting": "Colorado Plateau / San Rafael Swell eastern flank",
+        "lithology": ["quartzose sandstone", "smectite/illite mudstone", "gypsum"],
+        "key_formations": ["Upper Jurassic Morrison Formation (Brushy Basin & Salt Wash Members)", "Mancos Shale"],
+        "landform_types": ["inverted channel", "butte", "badland", "alluvial plain"],
+        "observed_processes": ["fluvial deposition", "differential wind/water erosion", "evaporite veining"]
+      },
+      "terrain_metrics": {
+        "dataset": "Published literature (Clarke et al., 2012); gridded AOI DEM pending",
+        "resolution_m": null,
+        "utm_epsg": null,
+        "z_min_m": { "value": 1370, "provenance": "literature", "note": "MDRS surrounding plains (~1370-1450 m; Clarke et al., 2012)" },
+        "z_max_m": { "value": 1450, "provenance": "literature", "note": "MDRS surrounding plains (~1370-1450 m; Clarke et al., 2012)" },
+        "relief_total_m": { "value": null, "provenance": "unavailable" },
+        "relief_p95_p5_m": { "value": null, "provenance": "unavailable" },
+        "slope_mean_deg": { "value": null, "provenance": "unavailable" },
+        "slope_std_deg": { "value": null, "provenance": "unavailable" },
+        "pct_slope_lt_10deg": { "value": null, "provenance": "unavailable" },
+        "pct_slope_lt_15deg": { "value": null, "provenance": "unavailable" }
+      },
+      "planetary_links": [
+        {
+          "target_id": "MARS_JEZERO_01",
+          "analogue_scope": "Inverted fluvial paleochannels, phyllosilicate mudstones & crewed habitat operations",
+          "confidence": "literature",
+          "evidence": "Exhumed sinuous sandstone paleochannels and smectite-bearing mudstones mirror Martian fluvial-deltaic stratigraphy.",
+          "limitations": "Quartz-rich continental sandstones and sparse desert vegetation differ mineralogically and biologically from Martian basaltic-derived sediments.",
+          "citations": ["Clarke et al. (2012), Int. J. Astrobiol."]
+        }
+      ],
+      "field_testing_assessment": {
+        "traversable_area_lt_15deg_pct": { "value": null, "provenance": "unavailable" },
+        "documented_analogue_campaign": "Mars Desert Research Station (MDRS) crewed EVA, geology, and human-factors simulations (Clarke et al., 2012)",
+        "documented_hazards": "Flash-flood arroyos, summer heat, and bentonite clay swelling when wet.",
+        "environmental_fidelity_limit": "Warm semi-arid terrestrial desert with breathable atmosphere and biosphere."
+      }
+    },
+    {
+      "site_id": "US_MAUNAKEA_01",
+      "name": "Mauna Kea Volcanic Tephra & Summit",
+      "country": "United States",
+      "continent": "North America",
+      "region_level": "B",
+      "region_label": "Level B: International Planetary Analogue Environments",
+      "coordinates": { "lat": 19.8207, "lon": -155.4681 },
+      "geological_category": "Basaltic Shield Volcano, Cinder Cones & Palagonitic Tephra",
+      "geology": {
+        "tectonic_setting": "Hawaiian intraplate oceanic hotspot shield volcano",
+        "lithology": ["hawaiite", "alkali basalt", "palagonitic tephra", "volcanic ash"],
+        "key_formations": ["Pleistocene Laupahoehoe Volcanics cinder cones", "Palagonitic tephra deposits (JSC-1/JSC Mars-1 source)"],
+        "landform_types": ["cone", "lava flow", "ash plain", "periglacial talus"],
+        "observed_processes": ["basaltic explosive/effusive volcanism", "palagonitization", "alpine periglacial sorting"]
+      },
+      "terrain_metrics": {
+        "dataset": "Published literature (Allen et al., 1998); gridded AOI DEM pending",
+        "resolution_m": null,
+        "utm_epsg": null,
+        "z_min_m": { "value": 2800, "provenance": "literature", "note": "Upper tephra analogue test zone (~2800-4207 m; Allen et al., 1998)" },
+        "z_max_m": { "value": 4207, "provenance": "literature", "note": "Mauna Kea summit elevation (4207 m)" },
+        "relief_total_m": { "value": null, "provenance": "unavailable" },
+        "relief_p95_p5_m": { "value": null, "provenance": "unavailable" },
+        "slope_mean_deg": { "value": null, "provenance": "unavailable" },
+        "slope_std_deg": { "value": null, "provenance": "unavailable" },
+        "pct_slope_lt_10deg": { "value": null, "provenance": "unavailable" },
+        "pct_slope_lt_15deg": { "value": null, "provenance": "unavailable" }
+      },
+      "planetary_links": [
+        {
+          "target_id": "MOON_TRANQUILLITATIS_01",
+          "analogue_scope": "Basaltic regolith simulants (JSC-1/JSC Mars-1), ISRU & rover mobility",
+          "confidence": "literature",
+          "evidence": "Mauna Kea volcanic ash and palagonitic tephra were used by NASA to produce JSC-1 lunar and JSC Mars-1 Martian regolith simulants.",
+          "limitations": "Terrestrial palagonite contains hydrated alteration phases from atmospheric moisture, unlike anhydrous space-weathered lunar regolith.",
+          "citations": ["Allen et al. (1998), LPSC XXIX Abstract #1690"]
+        }
+      ],
+      "field_testing_assessment": {
+        "traversable_area_lt_15deg_pct": { "value": null, "provenance": "unavailable" },
+        "documented_analogue_campaign": "NASA / PISCES regolith excavation, oxygen extraction ISRU, and rover field tests",
+        "documented_hazards": "High-altitude hypoxia (>2,800–4,200 m), fine abrasive basaltic dust, and cultural/environmental site protections.",
+        "environmental_fidelity_limit": "High-altitude terrestrial atmosphere (~600 hPa at summit); lacks lunar vacuum and 1/6 g gravity."
+      }
+    },
+    {
+      "site_id": "CA_HAUGHTON_01",
+      "name": "Haughton Impact Structure, Devon Island",
+      "country": "Canada",
+      "continent": "North America",
+      "region_level": "B",
+      "region_label": "Level B: International Planetary Analogue Environments",
+      "coordinates": { "lat": 75.37, "lon": -89.68 },
+      "geological_category": "Polar Complex Impact Crater & Periglacial Desert",
+      "geology": {
+        "tectonic_setting": "Canadian Arctic Archipelago stable platform",
+        "lithology": ["carbonate-rich impact melt breccia", "shocked gneiss", "dolomite", "limestone"],
+        "key_formations": ["~23 Ma Haughton impact structure (~23 km diameter)", "Haughton Formation lacustrine sediments"],
+        "landform_types": ["impact crater", "breccia sheet", "patterned ground", "incised valley"],
+        "observed_processes": ["hypervelocity impact cratering", "post-impact hydrothermalism", "periglacial freeze-thaw"]
+      },
+      "terrain_metrics": {
+        "dataset": "Published literature (Osinski et al., 2005; Lee & Osinski, 2005); gridded AOI DEM pending",
+        "resolution_m": null,
+        "utm_epsg": null,
+        "z_min_m": { "value": 150, "provenance": "literature", "note": "Crater interior floor (~150-450 m; Osinski et al., 2005)" },
+        "z_max_m": { "value": 450, "provenance": "literature", "note": "Crater rim remnants (~450 m; Osinski et al., 2005)" },
+        "relief_total_m": { "value": null, "provenance": "unavailable" },
+        "relief_p95_p5_m": { "value": null, "provenance": "unavailable" },
+        "slope_mean_deg": { "value": null, "provenance": "unavailable" },
+        "slope_std_deg": { "value": null, "provenance": "unavailable" },
+        "pct_slope_lt_10deg": { "value": null, "provenance": "unavailable" },
+        "pct_slope_lt_15deg": { "value": null, "provenance": "unavailable" }
+      },
+      "planetary_links": [
+        {
+          "target_id": "MARS_JEZERO_01",
+          "analogue_scope": "Complex impact crater morphology, hydrothermal pipes & polar periglacial terrain",
+          "confidence": "literature",
+          "evidence": "Well-preserved ~23 km complex impact crater in a cold polar desert (mean annual temp ~-16°C) with post-impact hydrothermal structures.",
+          "limitations": "Target stratigraphy is dominated by thick Paleozoic marine limestones/dolomites rather than Martian mafic/basaltic crust.",
+          "citations": ["Osinski et al. (2005), Meteorit. Planet. Sci. 40(12)", "Lee & Osinski (2005), Meteorit. Planet. Sci. 40(12)"]
+        }
+      ],
+      "field_testing_assessment": {
+        "traversable_area_lt_15deg_pct": { "value": null, "provenance": "unavailable" },
+        "documented_analogue_campaign": "Haughton-Mars Project (HMP) EVA, spacesuit, drone, and rover field campaigns (Lee & Osinski, 2005)",
+        "documented_hazards": "Arctic polar temperatures (~-16°C mean annual), remote air-only logistics, and permafrost active layer.",
+        "environmental_fidelity_limit": "Polar terrestrial atmosphere and carbonate bedrock; does not replicate Martian CO2 pressure or 0.38 g gravity."
+      }
+    }
+  ]
 }
