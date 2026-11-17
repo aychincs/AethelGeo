@@ -290,19 +290,13 @@ function initEarthMap(){
  try{
   EMAP=L.map("eleaf",{scrollWheelZoom:false});
   var base,loaded=0;
-  
-  // OpenTopoMap əvəzinə qaranlıq dizaynınıza uyğun və daha stabil olan CartoDB Dark tile istifadə edirik:
-  base = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-  });
-
-  base.on("tileload",function(){loaded++});
-  base.addTo(EMAP);
+  if(CFG.STADIA_KEY){base=L.tileLayer("https://tiles.stadiamaps.com/tiles/stamen_terrain/{z}/{x}/{y}{r}.png?api_key="+encodeURIComponent(CFG.STADIA_KEY),{maxZoom:18,attribution:'&copy; <a href="https://stadiamaps.com/">Stadia Maps</a> &copy; <a href="https://stamen.com/">Stamen Design</a> &copy; <a href="https://openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'})}
+  else{base=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,subdomains:"abc",attribution:'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'})}
+  base.on("tileload",function(){loaded++});base.addTo(EMAP);
   EMAP.setView([40.3,47.2],7);
   $("emapnote").textContent="Loading site outlines...";
-  return true;
-}catch(e){return false}}
+  setTimeout(function(){if(!loaded){$("emap").style.display="";$("emapnote").textContent="Basemap tiles could not be loaded, so the schematic plot is shown as well."}},8000);
+  return true}catch(e){return false}}
 
 /* ---------- Moon & Mars Explorer ---------- */
 var PMAP=null,PBASE=null,PMARK={},PBODY="";
@@ -380,25 +374,12 @@ function validate(d){if(!d||typeof d!=="object"||!Array.isArray(d.results)||!d.m
  d.results.forEach(function(r,i){if(!r.Site_ID||!r.Planet_Target||!r.Category_scores)throw new Error("results["+i+"] needs Site_ID, Planet_Target and Category_scores.");CATS.forEach(function(c){var v=r.Category_scores[c];if(v!==N&&v!==undefined&&(!nn(v)||v<0||v>100))throw new Error("results["+i+"] "+c+" must be 0 to 100 or null.")})})}
 function fillSel(sel,items){var v=sel.value;sel.innerHTML="";items.forEach(function(it){var e=document.createElement("option");e.value=it[0];e.textContent=it[1];sel.appendChild(e)});if(v&&items.some(function(i){return i[0]===v}))sel.value=v}
 function load(){
- if (!Array.isArray(RES)) RES = [];
- 
- // Earth saytlarını doldururuq
- var earthKeys = Object.keys(SITES);
- if(earthKeys.length === 0){
-     earthKeys = ["AZ_QOBUSTAN_01", "AZ_GOYGOL_01", "AZ_DASKESEN_01"];
- }
- fillSel($("eSel"), earthKeys.map(function(k){ return [k, SITES[k] ? SITES[k].name : k]; }));
-
- // Planet/Target saytlarını doldururuq
- var pls = [];
- RES.forEach(function(r){ if(r.Planet_Target && pls.indexOf(r.Planet_Target) < 0) pls.push(r.Planet_Target); });
- if(pls.length === 0) pls = ["Mars", "Moon"];
- fillSel($("pSel"), pls.map(function(p){ return [p, PNAME[p] || p]; }));
-
- sliders();
- $("json").value = META ? JSON.stringify({meta: META, results: RES}, null, 2) : "";
- render();
-}
+ var ids=Object.keys(SITES).filter(function(k){return RES.some(function(r){return sid(r.Site_ID)===k})});
+ fillSel($("eSel"),ids.map(function(k){return[k,SITES[k].name]}));
+ var pls=[];RES.forEach(function(r){if(pls.indexOf(r.Planet_Target)<0)pls.push(r.Planet_Target)});
+ fillSel($("pSel"),pls.map(function(p){return[p,PNAME[p]||p]}));
+ sliders();$("json").value=META?JSON.stringify({meta:META,results:RES},null,2):"";
+ if(META)render();else render()}
 $("eSel").onchange=render;$("pSel").onchange=render;$("cmp").onclick=function(){render();$("res").scrollIntoView({block:"nearest"})};
 $("rw").onclick=function(){if(META&&META.weights)W=Object.keys(META.weights).reduce(function(o,k){o[k]=Math.round(META.weights[k]*100);return o},{});else W=Object.assign({},CAT_DEF_W);sliders();render()};
 $("apply").onclick=function(){try{var d=JSON.parse($("json").value);validate(d);META=d.meta;RES=d.results;load();$("msg").style.color="var(--ok)";$("msg").textContent="Data applied (this session only)."}catch(x){$("msg").style.color="var(--bad)";$("msg").textContent="Could not apply: "+x.message}};
